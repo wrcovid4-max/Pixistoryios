@@ -36,3 +36,25 @@ struct CatalogDevice:Decodable,Identifiable{let name:String;let brand:String;let
  var createdAt:Date
  init(role:String,text:String,createdAt:Date = .now){id=UUID().uuidString;self.role=role;self.text=text;self.createdAt=createdAt}
 }
+
+struct DeviceUpgrade:Codable,Identifiable {
+ var id:String=UUID().uuidString
+ var date:Date = .now
+ var from:String
+ var to:String
+ var note:String
+}
+extension DeviceRecord {
+ var upgradeEntries:[DeviceUpgrade] {
+  (try? JSONDecoder().decode([DeviceUpgrade].self,from:Data(upgradesJSON.utf8))) ?? []
+ }
+}
+@Model final class DeviceFileRecord {
+ @Attribute(.unique) var id:String
+ var deviceId:String
+ var displayName:String
+ var mime:String
+ var data:Data
+ var addedAt:Date
+ init(deviceId:String,displayName:String,mime:String,data:Data){id=UUID().uuidString;self.deviceId=deviceId;self.displayName=displayName;self.mime=mime;self.data=data;addedAt = .now}
+}

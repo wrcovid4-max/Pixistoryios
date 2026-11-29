@@ -35,11 +35,62 @@ struct ContentView:View {
  }
 }
 struct DeviceDetailView:View {
- @Bindable var device:DeviceRecord;var onEdit:()->Void;var onDelete:()->Void
- var body:some View{Form{Section{HStack{Spacer();Image(systemName:"iphone.gen3").font(.system(size:72)).foregroundStyle(.secondary);Spacer()}.padding()}
- Section("Device"){LabeledContent("Name",value:device.name);LabeledContent("Brand",value:device.brand);LabeledContent("Model",value:device.model);LabeledContent("Type",value:device.deviceType.label);LabeledContent("Status",value:device.deviceStatus.label);LabeledContent("Condition",value:device.deviceCondition.label);if !device.assetTag.isEmpty{LabeledContent("Asset tag",value:device.assetTag)}}
- Section("Specifications"){if let y=device.releaseYear{LabeledContent("Release year",value:String(y))};if !device.androidVersion.isEmpty{LabeledContent("Android version",value:device.androidVersion)};if let a=device.apiLevel{LabeledContent("API level",value:String(a))};if !device.securityPatch.isEmpty{LabeledContent("Security patch",value:device.securityPatch)};if let s=device.storageGb{LabeledContent("Storage",value:"\(s) GB")};if let r=device.ramGb{LabeledContent("RAM",value:"\(r) GB")};if !device.colorName.isEmpty{LabeledContent("Colour",value:device.colorName)};if !device.buildNumber.isEmpty{LabeledContent("Build",value:device.buildNumber)};if !device.serial.isEmpty{LabeledContent("Serial",value:device.serial)}}
- if !device.notes.isEmpty{Section("Notes"){Text(device.notes)}}
- Section{Button("Edit device",systemImage:"pencil",action:onEdit);Button("Move to deleted",systemImage:"trash",role:.destructive,action:onDelete)}
- }.navigationTitle(device.name.isEmpty ? "Device":device.name).navigationBarTitleDisplayMode(.inline)}
+ @Environment(\.modelContext) private var context
+ @Bindable var device:DeviceRecord
+ var onEdit:()->Void
+ var onDelete:()->Void
+ @Query private var allFiles:[DeviceFileRecord]
+ @State private var importing=false
+ @State private var showUpgrade=false
+ private var files:[DeviceFileRecord]{allFiles.filter{$0.deviceId==device.id}.sorted{$0.addedAt>$1.addedAt}}
+ var body:some View {
+  Form {
+   Section{HStack{Spacer();Image(systemName:"iphone.gen3").font(.system(size:72)).foregroundStyle(.secondary);Spacer()}.padding()}
+   Section("Device"){LabeledContent("Name",value:device.name);LabeledContent("Brand",value:device.brand);LabeledContent("Model",value:device.model);LabeledContent("Type",value:device.deviceType.label);LabeledContent("Status",value:device.deviceStatus.label);LabeledContent("Condition",value:device.deviceCondition.label);if !device.assetTag.isEmpty{LabeledContent("Asset tag",value:device.assetTag)}}
+   Section("Specifications"){if let y=device.releaseYear{LabeledContent("Release year",value:String(y))};if !device.androidVersion.isEmpty{LabeledContent("Android version",value:device.androidVersion)};if let a=device.apiLevel{LabeledContent("API level",value:String(a))};if !device.securityPatch.isEmpty{LabeledContent("Security patch",value:device.securityPatch)};if let s=device.storageGb{LabeledContent("Storage",value:"\(s) GB")};if let r=device.ramGb{LabeledContent("RAM",value:"\(r) GB")};if !device.colorName.isEmpty{LabeledContent("Colour",value:device.colorName)};if !device.buildNumber.isEmpty{LabeledContent("Build",value:device.buildNumber)};if !device.serial.isEmpty{LabeledContent("Serial",value:device.serial)}}
+   Section("Upgrade history") {
+    if device.upgradeEntries.isEmpty{Text("No upgrades recorded").foregroundStyle(.secondary)}
+    ForEach(device.upgradeEntries){u in VStack(alignment:.leading,spacing:4){Text("\(u.from) → \(u.to)").font(.headline);Text(u.date.formatted(date:.abbreviated,time:.omitted)).font(.caption).foregroundStyle(.secondary);if !u.note.isEmpty{Text(u.note).font(.subheadline)}}}
+    Button("Log an upgrade",systemImage:"arrow.up.circle"){showUpgrade=true}
+   }
+   Section("Attachments") {
+    if files.isEmpty{Text("No attached files").foregroundStyle(.secondary)}
+    ForEach(files){file in HStack{Image(systemName:"doc");VStack(alignment:.leading){Text(file.displayName).lineLimit(1);Text(file.addedAt.formatted(date:.abbreviated,time:.shortened)).font(.caption).foregroundStyle(.secondary)};Spacer();ShareLink(item:file.data,preview:SharePreview(file.displayName)){Image(systemName:"square.and.arrow.up")}}}
+    .onDelete{offsets in offsets.map{files[$0]}.forEach(context.delete);try? context.save()}
+    Button("Attach files",systemImage:"paperclip"){importing=true}
+   }
+   if !device.notes.isEmpty{Section("Notes"){Text(device.notes)}}
+   Section{Button("Edit device",systemImage:"pencil",action:onEdit);Button("Move to deleted",systemImage:"trash",role:.destructive,action:onDelete)}
+  }
+  .navigationTitle(device.name.isEmpty ? "Device":device.name)
+  .navigationBarTitleDisplayMode(.inline)
+  .fileImporter(isPresented:$importing,allowedContentTypes:[.item],allowsMultipleSelection:true){result in
+   guard case .success(let urls)=result else{return}
+   for url in urls {
+    let access=url.startAccessingSecurityScopedResource()
+    defer{if access{url.stopAccessingSecurityScopedResource()}}
+    if let data=try? Data(contentsOf:url){context.insert(DeviceFileRecord(deviceId:device.id,displayName:url.lastPathComponent,mime:"application/octet-stream",data:data))}
+   }
+   try? context.save()
+  }
+  .sheet(isPresented:$showUpgrade){UpgradeEntryEditor(currentVersion:device.androidVersion){entry in
+   var entries=device.upgradeEntries;entries.append(entry)
+   if let data=try? JSONEncoder().encode(entries),let json=String(data:data,encoding:.utf8){device.upgradesJSON=json;device.androidVersion=entry.to;device.updatedAt = .now;try? context.save()}
+  }}
+ }
+}
+private struct UpgradeEntryEditor:View {
+ @Environment(\.dismiss) private var dismiss
+ @State private var date=Date()
+ @State private var from:String
+ @State private var to=""
+ @State private var note=""
+ let onSave:(DeviceUpgrade)->Void
+ init(currentVersion:String,onSave:@escaping(DeviceUpgrade)->Void){_from=State(initialValue:currentVersion);self.onSave=onSave}
+ var body:some View {
+  NavigationStack{Form{TextField("From version",text:$from);TextField("To version",text:$to);DatePicker("Date",selection:$date,displayedComponents:.date);TextField("Notes",text:$note,axis:.vertical).lineLimit(2...5)}
+   .navigationTitle("Log upgrade")
+   .toolbar{ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}};ToolbarItem(placement:.confirmationAction){Button("Save"){onSave(DeviceUpgrade(date:date,from:from,to:to,note:note));dismiss()}.disabled(to.trimmingCharacters(in:.whitespaces).isEmpty)}}
+  }
+ }
 }

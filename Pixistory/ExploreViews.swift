@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import PencilKit
+import PencilKit\nimport UIKit
 struct ShelfView:View {
  let devices:[DeviceRecord];private let columns=[GridItem(.adaptive(minimum:170),spacing:14)]
  var body:some View{ScrollView{LazyVGrid(columns:columns,spacing:14){ForEach(devices){d in VStack(alignment:.leading,spacing:7){if let data=d.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFill().frame(height:120).clipped()}else{Image(systemName:"iphone.gen3").font(.system(size:44)).frame(maxWidth:.infinity).frame(height:120).background(.quaternary)};Text(d.name).font(.headline);Text(d.brand).font(.caption).foregroundStyle(.secondary);Text(d.deviceStatus.label).font(.caption2).padding(6).background(.thinMaterial,in:Capsule())}.padding(10).background(.background,in:RoundedRectangle(cornerRadius:16)).overlay(RoundedRectangle(cornerRadius:16).stroke(.quaternary))}}.padding()}.navigationTitle("Shelf")}
@@ -8,7 +8,7 @@ struct ShelfView:View {
 struct AnalysisView:View {
  let devices:[DeviceRecord]
  var body:some View{List{Section("Collection overview"){LabeledContent("Total devices",value:"\(devices.count)");LabeledContent("Owned",value:"\(devices.filter{$0.deviceStatus == .owned}.count)");LabeledContent("Wishlist",value:"\(devices.filter{$0.deviceStatus == .wishlist}.count)");LabeledContent("Sold / gone",value:"\(devices.filter{$0.deviceStatus == .sold}.count)");LabeledContent("Favourites",value:"\(devices.filter{$0.favorite}.count)")}
- Section("By category"){ForEach(DeviceType.allCases){type in let n=devices.filter{$0.deviceType == type}.count;if n>0{HStack{Text(type.label);Spacer();Text("\(n)").foregroundStyle(.secondary)}}}}}.navigationTitle("Analysis")}
+ Section("By category"){ForEach(DeviceType.allCases){type in let n=devices.filter{$0.deviceType == type}.count;if n>0{HStack{Text(type.label);Spacer();Text("\(n)").foregroundStyle(.secondary)}}}}\n Section("Collection insights"){LabeledContent("Total storage",value:"\(devices.compactMap{$0.storageGb}.reduce(0,+)) GB");LabeledContent("Total RAM",value:"\(devices.compactMap{$0.ramGb}.reduce(0,+)) GB");LabeledContent("Recorded upgrades",value:"\(devices.reduce(0){$0+$1.upgradeEntries.count})");if let oldest=devices.filter({$0.releaseYear != nil}).min(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Oldest device",value:"\(oldest.name) (\(oldest.releaseYear!))")};if let newest=devices.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}}}.navigationTitle("Analysis")}
 }
 struct PixelDropsView:View {
  @State private var drops:[PixelDrop]=[];@State private var failed=false
