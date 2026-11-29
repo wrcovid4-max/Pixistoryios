@@ -5,8 +5,17 @@ enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="
 struct ContentView:View {
  @Environment(\.modelContext) private var context
  @Query(filter:#Predicate<DeviceRecord>{!$0.deleted},sort:\DeviceRecord.name) private var devices:[DeviceRecord]
- @State private var section:AppSection? = .devices;@State private var selection:String?;@State private var search="";@State private var showNew=false;@State private var editing:DeviceRecord?
- private var filtered:[DeviceRecord]{devices.filter{search.isEmpty || [$0.name,$0.brand,$0.model,$0.assetTag].contains{$0.localizedCaseInsensitiveContains(search)}}}
+ @State private var section:AppSection? = .devices;@State private var selection:String?;@State private var search="";@State private var showNew=false;@State private var editing:DeviceRecord?;@State private var statusFilter="All";@State private var typeFilter="All";@State private var sortOrder="Name"
+ private var filtered:[DeviceRecord] {
+  let matching=devices.filter{d in
+   let statusOK:Bool
+   switch statusFilter {case "Owned":statusOK=d.deviceStatus == .owned;case "Wishlist":statusOK=d.deviceStatus == .wishlist;case "Sold":statusOK=d.deviceStatus == .sold;case "Favourites":statusOK=d.favorite;default:statusOK=true}
+   let typeOK=typeFilter == "All" || d.type == typeFilter
+   let queryOK=search.isEmpty || [d.name,d.brand,d.model,d.assetTag,d.serial,d.groupName,d.notes,d.androidVersion].contains{$0.localizedCaseInsensitiveContains(search)}
+   return statusOK && typeOK && queryOK
+  }
+  switch sortOrder {case "Newest":return matching.sorted{($0.releaseYear ?? 0)>($1.releaseYear ?? 0)};case "Oldest":return matching.sorted{($0.releaseYear ?? Int.max)<($1.releaseYear ?? Int.max)};case "Recently added":return matching.sorted{$0.createdAt>$1.createdAt};default:return matching.sorted{$0.name.localizedStandardCompare($1.name) == .orderedAscending}}
+ }
  private var selected:DeviceRecord?{devices.first{$0.id==selection}}
  var body:some View {
   NavigationSplitView {
@@ -22,8 +31,17 @@ struct ContentView:View {
  @ViewBuilder private var contentColumn:some View {
   switch section ?? .devices {
   case .devices:
-   List(selection:$selection){ForEach(filtered){d in NavigationLink(value:d.id){HStack(spacing:12){Image(systemName:d.deviceType == .phone ? "iphone":"shippingbox").font(.title2).frame(width:40,height:44).background(.quaternary,in:RoundedRectangle(cornerRadius:10));VStack(alignment:.leading){Text(d.name.isEmpty ? "Unnamed device":d.name).font(.headline);Text([d.brand,d.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.secondary)};Spacer();if d.favorite{Image(systemName:"star.fill").foregroundStyle(.yellow)}}.padding(.vertical,3)}.tag(d.id)}}
-   .searchable(text:$search,prompt:"Search your devices").navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}}}
+   VStack(spacing:0) {
+    Picker("Status",selection:$statusFilter){ForEach(["All","Owned","Wishlist","Sold","Favourites"],id:\.self){Text($0).tag($0)}}.pickerStyle(.segmented).padding(.horizontal).padding(.top,8)
+    HStack {
+     Menu("Type: \(typeFilter == "All" ? "All" : (DeviceType(rawValue:typeFilter)?.label ?? typeFilter))") {Button("All types"){typeFilter="All"};ForEach(DeviceType.allCases){type in Button(type.label){typeFilter=type.rawValue}}}
+     Spacer()
+     Menu("Sort: \(sortOrder)") {ForEach(["Name","Newest","Oldest","Recently added"],id:\.self){option in Button(option){sortOrder=option}}}
+    }.font(.subheadline).padding(.horizontal,16).padding(.vertical,6)
+    List(selection:$selection){ForEach(filtered){d in NavigationLink(value:d.id){HStack(spacing:12){Image(systemName:d.deviceType == .phone ? "iphone":"shippingbox").font(.title2).frame(width:40,height:44).background(.quaternary,in:RoundedRectangle(cornerRadius:10));VStack(alignment:.leading){Text(d.name.isEmpty ? "Unnamed device":d.name).font(.headline);Text([d.brand,d.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.secondary)};Spacer();if d.favorite{Image(systemName:"star.fill").foregroundStyle(.yellow)}}.padding(.vertical,3)}.tag(d.id)}}
+    .searchable(text:$search,prompt:"Search your devices")
+   }
+   .navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}}}
   case .shelf:ShelfView(devices:devices)
   case .drops:PixelDropsView()
   case .catalog:CatalogView{item in let d=DeviceRecord(name:item.name,brand:item.brand,type:DeviceType(rawValue:item.type) ?? .phone);context.insert(d);selection=d.id;section = .devices}
