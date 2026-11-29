@@ -30,7 +30,7 @@ struct ContentView:View {
   .sheet(isPresented:$showNew){DeviceEditorView(device:DeviceRecord(currency:defaultCurrency),isNew:true)}
   .sheet(item:$editing){DeviceEditorView(device:$0,isNew:false)}
   .onChange(of:section){_,s in if s != .devices{selection=nil}}
-  .task{await NewsAlerts.check()}
+  .task{_ = await NewsAlerts.check()}
   .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))
   .environment(\.layoutDirection,appLanguage == "ur" ? .rightToLeft : .leftToRight)
  }

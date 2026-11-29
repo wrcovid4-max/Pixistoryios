@@ -2210,6 +2210,36 @@
           }
         }
       }
+    },
+    "Pixistory checks for new stories periodically when iOS grants background refresh time. Keep Background App Refresh enabled in iOS Settings for the best chance of timely updates. You can also refresh by opening the app. The first check records existing entries without sending old alerts.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جب iOS پس منظر میں ریفریش کی اجازت دیتا ہے تو پکس اسٹوری نئی خبریں چیک کرتی ہے۔ بروقت اپ ڈیٹس کے لیے iOS Settings میں Background App Refresh فعال رکھیں۔ ایپ کھولنے پر بھی چیک کیا جاتا ہے۔ پہلی بار موجودہ خبروں کا ریکارڈ بنایا جاتا ہے، پرانی اطلاعات نہیں بھیجی جاتیں۔"
+          }
+        }
+      }
+    },
+    "Availability in %@": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ میں دستیابی"
+          }
+        }
+      }
+    },
+    "Data retrieved: %@": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈیٹا حاصل کرنے کی تاریخ: %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
