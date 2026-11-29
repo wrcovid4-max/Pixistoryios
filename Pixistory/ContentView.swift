@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+import CoreImage.CIFilterBuiltins
 enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="Shelf",drops="Pixel Drops",catalog="Discover",features="Features",askPixi="Ask Pixi",analysis="Analysis",drawings="Drawings",settings="Settings";var id:String{rawValue};var symbol:String{switch self{case .devices:"iphone.gen3";case .shelf:"square.grid.2x2";case .drops:"sparkles";case .catalog:"magnifyingglass";case .features:"globe";case .askPixi:"sparkles";case .analysis:"chart.bar.xaxis";case .drawings:"pencil.tip.crop.circle";case .settings:"gearshape"}}}
 struct ContentView:View {
  @Environment(\.modelContext) private var context
@@ -66,6 +67,7 @@ struct DeviceDetailView:View {
   Form {
    Section{HStack{Spacer();Image(systemName:"iphone.gen3").font(.system(size:72)).foregroundStyle(.secondary);Spacer()}.padding()}
    Section("Device"){LabeledContent("Name",value:device.name);LabeledContent("Brand",value:device.brand);LabeledContent("Model",value:device.model);LabeledContent("Type",value:device.deviceType.label);LabeledContent("Status",value:device.deviceStatus.label);LabeledContent("Condition",value:device.deviceCondition.label);if !device.assetTag.isEmpty{LabeledContent("Asset tag",value:device.assetTag)}}
+   if !device.assetTag.isEmpty { Section("Asset tag") { Text(device.assetTag).font(.headline).textSelection(.enabled); if let image=assetBarcode(device.assetTag){Image(uiImage:image).resizable().interpolation(.none).scaledToFit().frame(height:72).frame(maxWidth:.infinity)} } }
    Section("Specifications"){if let y=device.releaseYear{LabeledContent("Release year",value:String(y))};if !device.androidVersion.isEmpty{LabeledContent("Android version",value:device.androidVersion)};if let a=device.apiLevel{LabeledContent("API level",value:String(a))};if !device.securityPatch.isEmpty{LabeledContent("Security patch",value:device.securityPatch)};if let s=device.storageGb{LabeledContent("Storage",value:"\(s) GB")};if let r=device.ramGb{LabeledContent("RAM",value:"\(r) GB")};if !device.colorName.isEmpty{LabeledContent("Colour",value:device.colorName)};if !device.buildNumber.isEmpty{LabeledContent("Build",value:device.buildNumber)};if !device.serial.isEmpty{LabeledContent("Serial",value:device.serial)}}
    if let pixel=PixelKnowledgeStore.match(name:device.name,model:device.model){Section("Google device history"){PixelInsightsView(model:pixel)}}
    Section("Upgrade history") {
@@ -113,4 +115,14 @@ private struct UpgradeEntryEditor:View {
    .toolbar{ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}};ToolbarItem(placement:.confirmationAction){Button("Save"){onSave(DeviceUpgrade(date:date,from:from,to:to,note:note));dismiss()}.disabled(to.trimmingCharacters(in:.whitespaces).isEmpty)}}
   }
  }
+}
+
+private func assetBarcode(_ value:String)->UIImage? {
+ let filter=CIFilter.code128BarcodeGenerator()
+ filter.message=Data(value.utf8)
+ filter.quietSpace=10
+ guard let output=filter.outputImage?.transformed(by:CGAffineTransform(scaleX:3,y:3)) else{return nil}
+ let context=CIContext()
+ guard let cg=context.createCGImage(output,from:output.extent) else{return nil}
+ return UIImage(cgImage:cg)
 }
