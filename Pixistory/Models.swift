@@ -84,3 +84,19 @@ enum PixelKnowledgeStore {
   return data?.models.first{m in candidates.contains(norm(m.name))}
  }
 }
+
+
+struct AndroidReleaseOption:Identifiable {
+ let api:Int;let version:String;let name:String;let year:Int
+ var id:Int{api}
+}
+enum AndroidVersionCatalog {
+ static let releases:[AndroidReleaseOption] = [
+  .init(api:7,version:"2.1",name:"Eclair",year:2009),.init(api:8,version:"2.2",name:"Froyo",year:2010),.init(api:9,version:"2.3",name:"Gingerbread",year:2010),.init(api:10,version:"2.3.3",name:"Gingerbread",year:2011),
+  .init(api:14,version:"4.0",name:"Ice Cream Sandwich",year:2011),.init(api:15,version:"4.0.3",name:"Ice Cream Sandwich",year:2011),.init(api:16,version:"4.1",name:"Jelly Bean",year:2012),.init(api:17,version:"4.2",name:"Jelly Bean",year:2012),.init(api:18,version:"4.3",name:"Jelly Bean",year:2013),.init(api:19,version:"4.4",name:"KitKat",year:2013),
+  .init(api:21,version:"5.0",name:"Lollipop",year:2014),.init(api:22,version:"5.1",name:"Lollipop",year:2015),.init(api:23,version:"6.0",name:"Marshmallow",year:2015),.init(api:24,version:"7.0",name:"Nougat",year:2016),.init(api:25,version:"7.1",name:"Nougat",year:2016),.init(api:26,version:"8.0",name:"Oreo",year:2017),.init(api:27,version:"8.1",name:"Oreo",year:2017),.init(api:28,version:"9",name:"Pie",year:2018),
+  .init(api:29,version:"10",name:"Android 10",year:2019),.init(api:30,version:"11",name:"Android 11",year:2020),.init(api:31,version:"12",name:"Android 12",year:2021),.init(api:32,version:"12L",name:"Android 12L",year:2022),.init(api:33,version:"13",name:"Android 13",year:2022),.init(api:34,version:"14",name:"Android 14",year:2023),.init(api:35,version:"15",name:"Android 15",year:2024),.init(api:36,version:"16",name:"Android 16",year:2025),.init(api:37,version:"17",name:"Android 17",year:2026)
+ ]
+ static func api(for version:String)->Int?{releases.first{$0.version.caseInsensitiveCompare(version.trimmingCharacters(in:.whitespacesAndNewlines)) == .orderedSame}?.api}
+ static func version(for api:Int)->String?{releases.first{$0.api==api}?.version}
+}
