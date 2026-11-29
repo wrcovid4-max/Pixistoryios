@@ -69,7 +69,7 @@ struct PixelModelData:Decodable,Identifiable {
  let specs:[String:String];let faults:[PixelFaultData];let latestApi:Int?;let officialUrl:String?;let officialIsStore:Bool?
  let ifixitScore:Double?;let ifixitUrl:String?;let ifixitNote:String?;let specsUrl:String?;let launch:PixelLaunchData?
 }
-struct PixelFaultData:Decodable { let en:String?;let ur:String?;let official:Bool?;var display:String{en ?? ur ?? ""} }
+struct PixelFaultData:Decodable { let en:String?;let ur:String?;let official:Bool?;var display:String{let language=UserDefaults.standard.string(forKey:"appLanguage") ?? "en";return language == "ur" ? (ur ?? en ?? "") : (en ?? ur ?? "")} }
 struct PixelLaunchData:Decodable {
  let date:String;let event:LocalizedText;let place:LocalizedText;let presenter:LocalizedText;let query:String
 }
