@@ -15,8 +15,37 @@ struct AnalysisView:View {
  Section("Collection insights"){LabeledContent("Total storage",value:"\(devices.compactMap{$0.storageGb}.reduce(0,+)) GB");LabeledContent("Total RAM",value:"\(devices.compactMap{$0.ramGb}.reduce(0,+)) GB");LabeledContent("Recorded upgrades",value:"\(devices.reduce(0){$0+$1.upgradeEntries.count})");if let oldest=devices.filter({$0.releaseYear != nil}).min(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Oldest device",value:"\(oldest.name) (\(oldest.releaseYear!))")};if let newest=devices.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}}}.navigationTitle("Analysis")}
 }
 struct PixelDropsView:View {
- @State private var drops:[PixelDrop]=[];@State private var failed=false
- var body:some View{List(drops.sorted{$0.date>$1.date}){drop in NavigationLink{List{Section{Text(drop.summary.display)};if let tie=drop.tie{Section("Android release"){Text(tie.display)}};Section("What's included"){ForEach(Array(drop.features.enumerated()),id:\.offset){_,f in Label(f.display,systemImage:"sparkle")}};if let ds=drop.devices,!ds.isEmpty{Section("Devices"){Text(ds.joined(separator:", "))}};if let note=drop.note{Section("Note"){Text(note.display)}}}.navigationTitle(drop.title.display)}label:{VStack(alignment:.leading,spacing:5){Text(drop.title.display).font(.headline);Text(drop.date).font(.caption).foregroundStyle(.secondary);Text(drop.summary.display).font(.subheadline).lineLimit(3)}}}.navigationTitle("Pixel Drops").overlay{if drops.isEmpty{ContentUnavailableView(failed ? "Could not load Pixel Drops":"Loading Pixel Drops",systemImage:"sparkles")}}.task{guard let u=Bundle.main.url(forResource:"pixel_drops",withExtension:"json"),let data=try? Data(contentsOf:u),let file=try? JSONDecoder().decode(PixelDropsFile.self,from:data)else{failed=true;return};drops=file.drops}}
+ @Query(filter:#Predicate<DeviceRecord>{!$0.deleted}) private var devices:[DeviceRecord]
+ @State private var drops:[PixelDrop]=[]
+ @State private var failed=false
+ @State private var query=""
+ private var ownedIDs:Set<String>{Set(devices.filter{$0.deviceStatus == .owned}.compactMap{PixelKnowledgeStore.match(name:$0.name,model:$0.model)?.id})}
+ private var filtered:[PixelDrop]{drops.filter{query.isEmpty || $0.title.display.localizedCaseInsensitiveContains(query) || $0.summary.display.localizedCaseInsensitiveContains(query) || $0.date.localizedCaseInsensitiveContains(query) || $0.features.contains{$0.display.localizedCaseInsensitiveContains(query)} || $0.devices.contains{PixelKnowledgeStore.data?.models.first(where:{$0.id==$0})?.name.localizedCaseInsensitiveContains(query) == true}}}
+ var body:some View {
+  List(filtered.sorted{$0.date>$1.date}){drop in
+   NavigationLink{PixelDropDetailView(drop:drop,ownedIDs:ownedIDs)}label:{
+    VStack(alignment:.leading,spacing:5){Text(drop.title.display).font(.headline);Text(drop.date).font(.caption).foregroundStyle(.secondary);Text(drop.summary.display).font(.subheadline).lineLimit(3);if !ownedIDs.isDisjoint(with:Set(drop.devices ?? [])){Label("Includes devices in your collection",systemImage:"checkmark.circle.fill").font(.caption).foregroundStyle(.secondary)}}
+   }
+  }.searchable(text:$query,prompt:"Search Pixel Drops").navigationTitle("Pixel Drops").overlay{if drops.isEmpty{ContentUnavailableView(failed ? "Could not load Pixel Drops":"Loading Pixel Drops",systemImage:"sparkles")}}.task{guard let u=Bundle.main.url(forResource:"pixel_drops",withExtension:"json"),let data=try? Data(contentsOf:u),let file=try? JSONDecoder().decode(PixelDropsFile.self,from:data)else{failed=true;return};drops=file.drops}
+ }
+}
+private struct PixelDropDetailView:View {
+ let drop:PixelDrop;let ownedIDs:Set<String>
+ var body:some View {
+  List {
+   Section{Text(drop.summary.display);if let tie=drop.tie{LabeledContent("Android release",value:tie.display)};LabeledContent("Release date",value:drop.date)}
+   if let note=drop.note{Section("Note"){Text(note.display)}}
+   Section("What's included"){ForEach(Array(drop.features.enumerated()),id:\\.offset){_,feature in Label(feature.display,systemImage:"sparkle")}}
+   Section("Supported devices") {
+    if let ids=drop.devices,!ids.isEmpty {
+     ForEach(ids,id:\\.self){id in
+      let model=PixelKnowledgeStore.data?.models.first{$0.id==id}
+      HStack{Text(model?.name ?? id);Spacer();if ownedIDs.contains(id){Label("In your collection",systemImage:"checkmark.circle.fill").font(.caption).foregroundStyle(.secondary)}}
+     }
+    }
+   }
+  }.navigationTitle(drop.title.display)
+ }
 }
 struct CatalogView:View {
  var onAdd:(CatalogDevice)->Void;@State private var items:[CatalogDevice]=[];@State private var query=""
