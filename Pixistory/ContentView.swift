@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UniformTypeIdentifiers
 enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="Shelf",drops="Pixel Drops",catalog="Discover",features="Features",askPixi="Ask Pixi",analysis="Analysis",drawings="Drawings",settings="Settings";var id:String{rawValue};var symbol:String{switch self{case .devices:"iphone.gen3";case .shelf:"square.grid.2x2";case .drops:"sparkles";case .catalog:"magnifyingglass";case .features:"globe";case .askPixi:"sparkles";case .analysis:"chart.bar.xaxis";case .drawings:"pencil.tip.crop.circle";case .settings:"gearshape"}}}
 struct ContentView:View {
  @Environment(\.modelContext) private var context

@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
-import PencilKit\nimport UIKit
+import PencilKit
+import UIKit
 struct ShelfView:View {
  let devices:[DeviceRecord];private let columns=[GridItem(.adaptive(minimum:170),spacing:14)]
  var body:some View{ScrollView{LazyVGrid(columns:columns,spacing:14){ForEach(devices){d in VStack(alignment:.leading,spacing:7){if let data=d.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFill().frame(height:120).clipped()}else{Image(systemName:"iphone.gen3").font(.system(size:44)).frame(maxWidth:.infinity).frame(height:120).background(.quaternary)};Text(d.name).font(.headline);Text(d.brand).font(.caption).foregroundStyle(.secondary);Text(d.deviceStatus.label).font(.caption2).padding(6).background(.thinMaterial,in:Capsule())}.padding(10).background(.background,in:RoundedRectangle(cornerRadius:16)).overlay(RoundedRectangle(cornerRadius:16).stroke(.quaternary))}}.padding()}.navigationTitle("Shelf")}
@@ -8,7 +9,8 @@ struct ShelfView:View {
 struct AnalysisView:View {
  let devices:[DeviceRecord]
  var body:some View{List{Section("Collection overview"){LabeledContent("Total devices",value:"\(devices.count)");LabeledContent("Owned",value:"\(devices.filter{$0.deviceStatus == .owned}.count)");LabeledContent("Wishlist",value:"\(devices.filter{$0.deviceStatus == .wishlist}.count)");LabeledContent("Sold / gone",value:"\(devices.filter{$0.deviceStatus == .sold}.count)");LabeledContent("Favourites",value:"\(devices.filter{$0.favorite}.count)")}
- Section("By category"){ForEach(DeviceType.allCases){type in let n=devices.filter{$0.deviceType == type}.count;if n>0{HStack{Text(type.label);Spacer();Text("\(n)").foregroundStyle(.secondary)}}}}\n Section("Collection insights"){LabeledContent("Total storage",value:"\(devices.compactMap{$0.storageGb}.reduce(0,+)) GB");LabeledContent("Total RAM",value:"\(devices.compactMap{$0.ramGb}.reduce(0,+)) GB");LabeledContent("Recorded upgrades",value:"\(devices.reduce(0){$0+$1.upgradeEntries.count})");if let oldest=devices.filter({$0.releaseYear != nil}).min(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Oldest device",value:"\(oldest.name) (\(oldest.releaseYear!))")};if let newest=devices.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}}}.navigationTitle("Analysis")}
+ Section("By category"){ForEach(DeviceType.allCases){type in let n=devices.filter{$0.deviceType == type}.count;if n>0{HStack{Text(type.label);Spacer();Text("\(n)").foregroundStyle(.secondary)}}}}
+ Section("Collection insights"){LabeledContent("Total storage",value:"\(devices.compactMap{$0.storageGb}.reduce(0,+)) GB");LabeledContent("Total RAM",value:"\(devices.compactMap{$0.ramGb}.reduce(0,+)) GB");LabeledContent("Recorded upgrades",value:"\(devices.reduce(0){$0+$1.upgradeEntries.count})");if let oldest=devices.filter({$0.releaseYear != nil}).min(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Oldest device",value:"\(oldest.name) (\(oldest.releaseYear!))")};if let newest=devices.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}}}.navigationTitle("Analysis")}
 }
 struct PixelDropsView:View {
  @State private var drops:[PixelDrop]=[];@State private var failed=false
@@ -36,7 +38,49 @@ struct PencilCanvas:UIViewRepresentable {
  func updateUIView(_ view:PKCanvasView,context:Context){}
 }
 struct SettingsView:View {
- @Environment(\.modelContext) private var context;@Query private var devices:[DeviceRecord]
- var body:some View{Form{Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit")};Section("Data"){ShareLink(item:exportData){Label("Export collection JSON",systemImage:"square.and.arrow.up")};Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}}}.navigationTitle("Settings")}
- private var exportData:Data{let rows=devices.map{["id":$0.id,"name":$0.name,"brand":$0.brand,"model":$0.model,"type":$0.type,"status":$0.status,"notes":$0.notes]};return (try? JSONSerialization.data(withJSONObject:rows,options:[.prettyPrinted,.sortedKeys])) ?? Data()}
+ @Environment(\.modelContext) private var context
+ @Query private var devices:[DeviceRecord]
+ @Query private var drawings:[SavedDrawing]
+ @Query private var messages:[ChatMessageRecord]
+ @Query private var files:[DeviceFileRecord]
+ var body:some View {
+  Form {
+   Section("Pixistory") {
+    LabeledContent("Platform",value:"iOS and iPadOS")
+    LabeledContent("Storage",value:"SwiftData")
+    LabeledContent("Apple Pencil",value:"PencilKit")
+    LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")
+   }
+   Section("Export collection") {
+    ShareLink(item:exportJSON,preview:SharePreview("Pixistory collection.json")){Label("Export JSON",systemImage:"curlybraces")}
+    ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")}
+    ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}
+   }
+   Section("Data management") {
+    LabeledContent("Saved drawings",value:"\(drawings.count)")
+    LabeledContent("Attachments",value:"\(files.count)")
+    LabeledContent("Ask Pixi messages",value:"\(messages.count)")
+    Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}
+   }
+  }.navigationTitle("Settings")
+ }
+ private var exportJSON:Data {
+  let rows=devices.map{d -> [String:Any] in
+   ["id":d.id,"name":d.name,"brand":d.brand,"model":d.model,"type":d.type,"status":d.status,"releaseYear":d.releaseYear as Any? ?? NSNull(),"apiLevel":d.apiLevel as Any? ?? NSNull(),"androidVersion":d.androidVersion,"securityPatch":d.securityPatch,"buildNumber":d.buildNumber,"serial":d.serial,"colorHex":d.colorHex,"colorName":d.colorName,"storageGb":d.storageGb as Any? ?? NSNull(),"ramGb":d.ramGb as Any? ?? NSNull(),"price":d.price as Any? ?? NSNull(),"currency":d.currency,"condition":d.condition,"notes":d.notes,"groupName":d.groupName,"favorite":d.favorite,"assetTag":d.assetTag,"customFieldsJSON":d.customFieldsJSON,"upgradesJSON":d.upgradesJSON,"deleted":d.deleted,"photoBase64":d.photoData?.base64EncodedString() ?? ""]
+  }
+  return (try? JSONSerialization.data(withJSONObject:["format":"Pixistory backup","version":1,"exportedAt":ISO8601DateFormatter().string(from:Date()),"devices":rows],options:[.prettyPrinted,.sortedKeys])) ?? Data()
+ }
+ private var exportCSV:String {
+  let header="Name,Brand,Model,Type,Status,Release year,Android version,API level,Security patch,Storage GB,RAM GB,Price,Currency,Condition,Asset tag,Notes"
+  let rows=devices.map{d in [d.name,d.brand,d.model,d.type,d.status,d.releaseYear.map(String.init) ?? "",d.androidVersion,d.apiLevel.map(String.init) ?? "",d.securityPatch,d.storageGb.map(String.init) ?? "",d.ramGb.map(String.init) ?? "",d.price.map(String.init) ?? "",d.currency,d.condition,d.assetTag,d.notes].map(csv).joined(separator:",")}
+  return ([header]+rows).joined(separator:"
+")
+ }
+ private var exportText:String {
+  devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)
+\($0.notes)"}.joined(separator:"
+
+")
+ }
+ private func csv(_ value:String)->String{"\""+value.replacingOccurrences(of:"\"",with:"\"\"")+"\""}
 }
