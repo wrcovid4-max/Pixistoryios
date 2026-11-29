@@ -1,0 +1,500 @@
+[
+ {
+  "name": "Pixel Watch",
+  "brand": "Google",
+  "type": "WATCH",
+  "year": 2022
+ },
+ {
+  "name": "Pixel Watch 2",
+  "brand": "Google",
+  "type": "WATCH",
+  "year": 2023
+ },
+ {
+  "name": "Pixel Watch 3",
+  "brand": "Google",
+  "type": "WATCH",
+  "year": 2024
+ },
+ {
+  "name": "Pixel Watch 4",
+  "brand": "Google",
+  "type": "WATCH",
+  "year": 2025
+ },
+ {
+  "name": "Pixel Buds Pro",
+  "brand": "Google",
+  "type": "EARBUDS",
+  "year": 2022
+ },
+ {
+  "name": "Pixel Buds Pro 2",
+  "brand": "Google",
+  "type": "EARBUDS",
+  "year": 2024
+ },
+ {
+  "name": "Pixel",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2016,
+  "api": 25,
+  "kid": "pixel_1"
+ },
+ {
+  "name": "Pixel XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2016,
+  "api": 25,
+  "kid": "pixel_1_xl"
+ },
+ {
+  "name": "Pixel 2",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2017,
+  "api": 26,
+  "kid": "pixel_2"
+ },
+ {
+  "name": "Pixel 2 XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2017,
+  "api": 26,
+  "kid": "pixel_2_xl"
+ },
+ {
+  "name": "Pixel 3",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2018,
+  "api": 28,
+  "kid": "pixel_3"
+ },
+ {
+  "name": "Pixel 3 XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2018,
+  "api": 28,
+  "kid": "pixel_3_xl"
+ },
+ {
+  "name": "Pixel 3a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2019,
+  "api": 28,
+  "kid": "pixel_3a"
+ },
+ {
+  "name": "Pixel 3a XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2019,
+  "api": 28,
+  "kid": "pixel_3a_xl"
+ },
+ {
+  "name": "Pixel 4",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2019,
+  "api": 29,
+  "kid": "pixel_4"
+ },
+ {
+  "name": "Pixel 4 XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2019,
+  "api": 29,
+  "kid": "pixel_4_xl"
+ },
+ {
+  "name": "Pixel 4a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2020,
+  "api": 29,
+  "kid": "pixel_4a"
+ },
+ {
+  "name": "Pixel 4a (5G)",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2020,
+  "api": 30,
+  "kid": "pixel_4a_5g"
+ },
+ {
+  "name": "Pixel 5",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2020,
+  "api": 30,
+  "kid": "pixel_5"
+ },
+ {
+  "name": "Pixel 5a (5G)",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2021,
+  "api": 30,
+  "kid": "pixel_5a"
+ },
+ {
+  "name": "Pixel 6",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2021,
+  "api": 31,
+  "kid": "pixel_6"
+ },
+ {
+  "name": "Pixel 6 Pro",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2021,
+  "api": 31,
+  "kid": "pixel_6_pro"
+ },
+ {
+  "name": "Pixel 6a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2022,
+  "api": 31,
+  "kid": "pixel_6a"
+ },
+ {
+  "name": "Pixel 7",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2022,
+  "api": 33,
+  "kid": "pixel_7"
+ },
+ {
+  "name": "Pixel 7 Pro",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2022,
+  "api": 33,
+  "kid": "pixel_7_pro"
+ },
+ {
+  "name": "Pixel 7a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2023,
+  "api": 33,
+  "kid": "pixel_7a"
+ },
+ {
+  "name": "Pixel Fold",
+  "brand": "Google",
+  "type": "FOLDABLE",
+  "year": 2023,
+  "api": 33,
+  "kid": "pixel_fold"
+ },
+ {
+  "name": "Pixel Tablet",
+  "brand": "Google",
+  "type": "TABLET",
+  "year": 2023,
+  "api": 33,
+  "kid": "pixel_tablet"
+ },
+ {
+  "name": "Pixel 8",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2023,
+  "api": 34,
+  "kid": "pixel_8"
+ },
+ {
+  "name": "Pixel 8 Pro",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2023,
+  "api": 34,
+  "kid": "pixel_8_pro"
+ },
+ {
+  "name": "Pixel 8a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2024,
+  "api": 34,
+  "kid": "pixel_8a"
+ },
+ {
+  "name": "Pixel 9",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2024,
+  "api": 34,
+  "kid": "pixel_9"
+ },
+ {
+  "name": "Pixel 9 Pro",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2024,
+  "api": 34,
+  "kid": "pixel_9_pro"
+ },
+ {
+  "name": "Pixel 9 Pro XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2024,
+  "api": 34,
+  "kid": "pixel_9_pro_xl"
+ },
+ {
+  "name": "Pixel 9 Pro Fold",
+  "brand": "Google",
+  "type": "FOLDABLE",
+  "year": 2024,
+  "api": 34,
+  "kid": "pixel_9_pro_fold"
+ },
+ {
+  "name": "Pixel 9a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2025,
+  "api": 35,
+  "kid": "pixel_9a"
+ },
+ {
+  "name": "Pixel 10",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2025,
+  "api": 36,
+  "kid": "pixel_10"
+ },
+ {
+  "name": "Pixel 10 Pro",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2025,
+  "api": 36,
+  "kid": "pixel_10_pro"
+ },
+ {
+  "name": "Pixel 10 Pro XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2025,
+  "api": 36,
+  "kid": "pixel_10_pro_xl"
+ },
+ {
+  "name": "Pixel 10 Pro Fold",
+  "brand": "Google",
+  "type": "FOLDABLE",
+  "year": 2025,
+  "api": 36,
+  "kid": "pixel_10_pro_fold"
+ },
+ {
+  "name": "Pixel 10a",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2026,
+  "api": 36,
+  "kid": "pixel_10a"
+ },
+ {
+  "name": "Pixel 11",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2026,
+  "api": 37,
+  "kid": "pixel_11"
+ },
+ {
+  "name": "Pixel 11 Pro",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2026,
+  "api": 37,
+  "kid": "pixel_11_pro"
+ },
+ {
+  "name": "Pixel 11 Pro XL",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2026,
+  "api": 37,
+  "kid": "pixel_11_pro_xl"
+ },
+ {
+  "name": "Pixel 11 Pro Fold",
+  "brand": "Google",
+  "type": "FOLDABLE",
+  "year": 2026,
+  "api": 37,
+  "kid": "pixel_11_pro_fold"
+ },
+ {
+  "name": "Nexus One",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2010,
+  "api": 7
+ },
+ {
+  "name": "Nexus S",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2010,
+  "api": 9
+ },
+ {
+  "name": "Galaxy Nexus",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2011,
+  "api": 14
+ },
+ {
+  "name": "Nexus 4",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2012,
+  "api": 17
+ },
+ {
+  "name": "Nexus 5",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2013,
+  "api": 19
+ },
+ {
+  "name": "Nexus 6",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2014,
+  "api": 21
+ },
+ {
+  "name": "Nexus 5X",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2015,
+  "api": 23
+ },
+ {
+  "name": "Nexus 6P",
+  "brand": "Google",
+  "type": "PHONE",
+  "year": 2015,
+  "api": 23
+ },
+ {
+  "name": "Nexus 7 (2012)",
+  "brand": "Google",
+  "type": "TABLET",
+  "year": 2012,
+  "api": 16
+ },
+ {
+  "name": "Nexus 7 (2013)",
+  "brand": "Google",
+  "type": "TABLET",
+  "year": 2013,
+  "api": 18
+ },
+ {
+  "name": "Nexus 9",
+  "brand": "Google",
+  "type": "TABLET",
+  "year": 2014,
+  "api": 21
+ },
+ {
+  "name": "Nexus 10",
+  "brand": "Google",
+  "type": "TABLET",
+  "year": 2012,
+  "api": 17
+ },
+ {
+  "name": "Chromebook Pixel (2013)",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2013
+ },
+ {
+  "name": "Chromebook Pixel (2015)",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2015
+ },
+ {
+  "name": "Pixelbook",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2017
+ },
+ {
+  "name": "Pixel Slate",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2018
+ },
+ {
+  "name": "Pixelbook Go",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2019
+ },
+ {
+  "name": "Acer Googlebook 14",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2026
+ },
+ {
+  "name": "Dell XPS Googlebook",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2026
+ },
+ {
+  "name": "HP Googlebook 14",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2026
+ },
+ {
+  "name": "ASUS Googlebook 14",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2026
+ },
+ {
+  "name": "Lenovo Googlebook 15",
+  "brand": "Google",
+  "type": "LAPTOP",
+  "year": 2026
+ },
+ {
+  "name": "Pixel Tag",
+  "brand": "Google",
+  "type": "ACCESSORY",
+  "year": 2026
+ }
+]

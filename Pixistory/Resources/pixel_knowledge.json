@@ -1,0 +1,3776 @@
+{
+ "generations": [
+  {
+   "id": "g1",
+   "name": {
+    "en": "Pixel (2016)",
+    "ur": "پکسل (2016)"
+   },
+   "year": 2016,
+   "history": {
+    "en": "The first phones Google designed and sold itself, replacing the Nexus line in October 2016. They debuted Google Assistant and showed that Google wanted to own the whole Android experience. The phones were built by HTC and priced like the iPhone at 649 US dollars, which surprised the Android world. They came with unlimited full-resolution photo backup in Google Photos and a camera that topped the DxOMark ranking at launch.",
+    "ur": "یہ پہلے فون تھے جو گوگل نے خود ڈیزائن کر کے فروخت کیے اور اکتوبر 2016 میں نیکسس سلسلے کی جگہ لی۔ ان کے ساتھ گوگل اسسٹنٹ متعارف ہوا اور یہ واضح ہو گیا کہ گوگل اینڈرائیڈ کا مکمل تجربہ اپنے ہاتھ میں رکھنا چاہتا ہے۔ فون ایچ ٹی سی نے بنائے اور ان کی قیمت آئی فون جیسی 649 امریکی ڈالر رکھی گئی، جس نے اینڈرائیڈ کی دنیا کو حیران کر دیا۔ ان کے ساتھ گوگل فوٹوز میں اصل معیار کی لامحدود بیک اپ سہولت تھی اور لانچ کے وقت ان کے کیمرے نے DxOMark کی درجہ بندی میں پہلا مقام حاصل کیا۔"
+   },
+   "features": [
+    {
+     "en": "First phone with Google Assistant built in",
+     "ur": "گوگل اسسٹنٹ کے ساتھ آنے والا پہلا فون"
+    },
+    {
+     "en": "Unlimited full-resolution Google Photos backup",
+     "ur": "گوگل فوٹوز میں اصل ریزولوشن کا لامحدود بیک اپ"
+    },
+    {
+     "en": "Daydream VR ready",
+     "ur": "ڈے ڈریم وی آر کے لیے تیار"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "name": {
+    "en": "Pixel 2 series",
+    "ur": "پکسل 2 سلسلہ"
+   },
+   "year": 2017,
+   "history": {
+    "en": "Launched October 2017 with a single-lens portrait mode that impressed reviewers. It dropped the headphone jack and introduced the squeezable frame. The Pixel 2 XL, made by LG, drew complaints about muted colours, a blue tint and screen burn-in, and Google extended the warranty. The phones also introduced Now Playing song recognition and the Active Edge squeeze.",
+    "ur": "اکتوبر 2017 میں پیش کیا گیا۔ ایک لینس والے پورٹریٹ موڈ کو جائزہ نگاروں نے بہت سراہا۔ اس میں ہیڈ فون جیک ختم کر دیا گیا اور دبانے والا فریم متعارف ہوا۔ پکسل 2 ایکس ایل، جو ایل جی نے بنایا، کی دھندلی رنگت، نیلے جھکاؤ اور اسکرین برن اِن پر شکایات ہوئیں اور گوگل نے وارنٹی بڑھا دی۔ ان فونز نے ناؤ پلیئنگ گانا پہچاننے اور ایکٹو ایج دبانے کی سہولت بھی متعارف کرائی۔"
+   },
+   "features": [
+    {
+     "en": "Active Edge: squeeze the frame to launch Assistant",
+     "ur": "ایکٹو ایج: فریم کو دبا کر اسسٹنٹ کھولیں"
+    },
+    {
+     "en": "Now Playing identifies songs on-device",
+     "ur": "ناؤ پلئنگ فون ہی پر گانے پہچانتا ہے"
+    },
+    {
+     "en": "Always-on display and IP67 water resistance",
+     "ur": "ہمیشہ روشن اسکرین اور IP67 پانی سے تحفظ"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "name": {
+    "en": "Pixel 3 series",
+    "ur": "پکسل 3 سلسلہ"
+   },
+   "year": 2018,
+   "history": {
+    "en": "Launched October 2018 as the camera-first Pixel, adding wireless charging and the Titan M security chip. Night Sight later arrived by update and changed low-light photography on phones. Top Shot, Call Screen and the Night Sight mode appeared first on the Pixel 3 line. The Pixel 3 XL was one of the most leaked phones ever, and its large notch divided opinion.",
+    "ur": "اکتوبر 2018 میں کیمرے پر توجہ دینے والے پکسل کے طور پر آیا۔ اس میں وائرلیس چارجنگ اور ٹائٹن ایم سکیورٹی چپ شامل ہوئی۔ بعد میں اپ ڈیٹ کے ذریعے نائٹ سائٹ آیا جس نے فونز میں کم روشنی کی فوٹوگرافی بدل دی۔ ٹاپ شاٹ، کال اسکرین اور نائٹ سائٹ موڈ سب سے پہلے پکسل 3 سیریز میں آئے۔ پکسل 3 ایکس ایل اب تک کے سب سے زیادہ لیک ہونے والے فونز میں سے تھا اور اس کے بڑے نوچ پر آراء تقسیم رہیں۔"
+   },
+   "features": [
+    {
+     "en": "Call Screen and Top Shot",
+     "ur": "کال اسکرین اور ٹاپ شاٹ"
+    },
+    {
+     "en": "Night Sight (added by software update)",
+     "ur": "نائٹ سائٹ (سافٹ ویئر اپ ڈیٹ کے ذریعے)"
+    },
+    {
+     "en": "Titan M security chip and wireless charging",
+     "ur": "ٹائٹن ایم سکیورٹی چپ اور وائرلیس چارجنگ"
+    }
+   ]
+  },
+  {
+   "id": "g3a",
+   "name": {
+    "en": "Pixel 3a series",
+    "ur": "پکسل 3a سلسلہ"
+   },
+   "year": 2019,
+   "history": {
+    "en": "The first 'a' phones, launched May 2019, brought the Pixel camera and clean software to a mid-range price and kept the headphone jack. At 399 and 479 US dollars it undercut flagships while sharing their camera engine. It sold well and became the template for every later a-series phone.",
+    "ur": "مئی 2019 میں آنے والے پہلے 'a' فونز نے پکسل کیمرا اور صاف سافٹ ویئر درمیانی قیمت میں پیش کیا اور ہیڈ فون جیک برقرار رکھا۔ 399 اور 479 امریکی ڈالر میں اس نے فلیگ شپ فونز کو قیمت میں پیچھے چھوڑا جبکہ ان جیسا کیمرا انجن رکھا۔ یہ خوب فروخت ہوا اور بعد کے ہر اے سیریز فون کا نمونہ بن گیا۔"
+   },
+   "features": [
+    {
+     "en": "Flagship Pixel camera at a mid-range price",
+     "ur": "درمیانی قیمت میں اعلیٰ درجے کا پکسل کیمرا"
+    },
+    {
+     "en": "3.5 mm headphone jack kept",
+     "ur": "3.5 ملی میٹر ہیڈ فون جیک برقرار"
+    },
+    {
+     "en": "Night Sight and Call Screen",
+     "ur": "نائٹ سائٹ اور کال اسکرین"
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "name": {
+    "en": "Pixel 4 series",
+    "ur": "پکسل 4 سلسلہ"
+   },
+   "year": 2019,
+   "history": {
+    "en": "Launched October 2019 with a radar chip for touch-free gestures and 3D face unlock, and a 90 Hz display. Battery life drew the most criticism. Motion Sense gestures were not available in every country because radar approvals differ by region, and Google dropped the fingerprint scanner in favour of face unlock. The Recorder app with live transcription also debuted here.",
+    "ur": "اکتوبر 2019 میں آیا۔ اس میں بغیر چھوئے اشاروں اور تھری ڈی فیس انلاک کے لیے ریڈار چپ اور 90 ہرٹز اسکرین تھی۔ سب سے زیادہ تنقید بیٹری کی کارکردگی پر ہوئی۔ موشن سینس اشاروں کی سہولت ہر ملک میں نہیں تھی کیونکہ ریڈار کی منظوری علاقوں کے لحاظ سے مختلف ہوتی ہے، اور گوگل نے فنگر پرنٹ اسکینر کی جگہ فیس انلاک دیا۔ لائیو ٹرانسکرپشن والی ریکارڈر ایپ بھی یہیں متعارف ہوئی۔"
+   },
+   "features": [
+    {
+     "en": "Soli radar 'Motion Sense' gestures",
+     "ur": "سولی ریڈار 'موشن سینس' اشارے"
+    },
+    {
+     "en": "Face Unlock and Astrophotography mode",
+     "ur": "فیس انلاک اور ایسٹرو فوٹوگرافی موڈ"
+    },
+    {
+     "en": "Recorder app with live transcription, 90 Hz display",
+     "ur": "ریکارڈر ایپ اور براہ راست تحریری نقل، 90 ہرٹز اسکرین"
+    }
+   ]
+  },
+  {
+   "id": "g4a",
+   "name": {
+    "en": "Pixel 4a series",
+    "ur": "پکسل 4a سلسلہ"
+   },
+   "year": 2020,
+   "history": {
+    "en": "The 4a (August 2020) became a favourite budget phone with its compact body, headphone jack and strong camera. A 5G version followed in November 2020. At 349 US dollars it won many best-budget-phone awards. In January 2025 Google pushed a mandatory update that cut the battery capacity of some 4a units because of safety concerns, and offered compensation.",
+    "ur": "4a (اگست 2020) اپنے چھوٹے سائز، ہیڈ فون جیک اور مضبوط کیمرے کی وجہ سے سستا پسندیدہ فون بنا۔ نومبر 2020 میں 5G ورژن آیا۔ 349 امریکی ڈالر میں اس نے بہترین بجٹ فون کے کئی اعزازات جیتے۔ جنوری 2025 میں گوگل نے حفاظتی خدشات کی وجہ سے لازمی اپ ڈیٹ جاری کی جس نے کچھ 4a یونٹس کی بیٹری گنجائش کم کر دی، اور معاوضہ پیش کیا۔"
+   },
+   "features": [
+    {
+     "en": "Punch-hole display and headphone jack",
+     "ur": "پنچ ہول اسکرین اور ہیڈ فون جیک"
+    },
+    {
+     "en": "4a 5G adds an ultrawide camera and 5G",
+     "ur": "4a 5G میں الٹرا وائیڈ کیمرا اور 5G"
+    },
+    {
+     "en": "Pixel camera quality at a low price",
+     "ur": "کم قیمت میں پکسل کیمرے کا معیار"
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "name": {
+    "en": "Pixel 5 series",
+    "ur": "پکسل 5 سلسلہ"
+   },
+   "year": 2020,
+   "history": {
+    "en": "Google's 2020 flagship leaned on a mid-range chip and a big battery, with 5G, wireless charging and reverse charging. The Pixel 5a (2021) was the last Pixel with a headphone jack. The Pixel 5 stepped out of the flagship race with a mid-range Snapdragon 765G, but won fans with its compact size, 90 Hz screen and long battery life. Its recycled-aluminium body had a bio-resin coating that allowed wireless charging.",
+    "ur": "2020 کے اس فلیگ شپ میں درمیانے درجے کی چپ اور بڑی بیٹری تھی، ساتھ 5G، وائرلیس چارجنگ اور ریورس چارجنگ۔ پکسل 5a (2021) ہیڈ فون جیک والا آخری پکسل تھا۔ پکسل 5 نے درمیانے درجے کے اسنیپ ڈریگن 765G کے ساتھ فلیگ شپ دوڑ سے ہٹ کر راستہ اپنایا، مگر چھوٹے سائز، 90 ہرٹز اسکرین اور طویل بیٹری سے مداح بنائے۔ اس کی ری سائیکل شدہ المونیم باڈی پر بایو ریزن کی تہہ تھی جو وائرلیس چارجنگ کو ممکن بناتی تھی۔"
+   },
+   "features": [
+    {
+     "en": "5G, 90 Hz display and Battery Share",
+     "ur": "5G، 90 ہرٹز اسکرین اور بیٹری شیئر"
+    },
+    {
+     "en": "Extreme Battery Saver",
+     "ur": "ایکسٹریم بیٹری سیور"
+    },
+    {
+     "en": "5a: IP67 and a 4,680 mAh battery",
+     "ur": "5a: IP67 اور 4,680 mAh بیٹری"
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "name": {
+    "en": "Pixel 6 series",
+    "ur": "پکسل 6 سلسلہ"
+   },
+   "year": 2021,
+   "history": {
+    "en": "Launched October 2021 with Google's own Tensor chip and the camera-bar design. It marked the start of the modern Pixel line and, after Google's 2024 extension, five years of Android updates. Tensor was developed together with Samsung and brought on-device AI to speech, photos and translation. Many saw the Pixel 6 as Google's biggest redesign since 2016, and it came with the Titan M2 security chip and five years of security updates.",
+    "ur": "اکتوبر 2021 میں گوگل کی اپنی ٹینسر چپ اور کیمرا بار ڈیزائن کے ساتھ آیا۔ یہاں سے جدید پکسل سلسلہ شروع ہوا اور گوگل کی 2024 کی توسیع کے بعد اسے اینڈرائیڈ کی پانچ سال کی اپ ڈیٹس ملیں۔ ٹینسر سام سنگ کے ساتھ مل کر تیار کیا گیا اور اس نے آواز، تصاویر اور ترجمے میں آلے پر مصنوعی ذہانت متعارف کرائی۔ بہت سے لوگوں نے پکسل 6 کو 2016 کے بعد گوگل کی سب سے بڑی از سر نو ڈیزائننگ قرار دیا، اور اس میں ٹائٹن ایم 2 سکیورٹی چپ اور پانچ سال کی سکیورٹی اپ ڈیٹس تھیں۔"
+   },
+   "features": [
+    {
+     "en": "First Google Tensor chip with Titan M2",
+     "ur": "پہلی گوگل ٹینسر چپ اور ٹائٹن M2"
+    },
+    {
+     "en": "Magic Eraser, Real Tone and Face Unblur",
+     "ur": "میجک ایریزر، ریئل ٹون اور فیس اَن بلر"
+    },
+    {
+     "en": "Material You design debuts with Android 12",
+     "ur": "اینڈرائیڈ 12 کے ساتھ میٹیریل یو ڈیزائن"
+    }
+   ]
+  },
+  {
+   "id": "g6a",
+   "name": {
+    "en": "Pixel 6a",
+    "ur": "پکسل 6a"
+   },
+   "year": 2022,
+   "history": {
+    "en": "Launched July 2022 with the same Tensor chip as the Pixel 6 in a smaller, cheaper body. It launched at 449 US dollars and was widely praised, but in 2025 Google ran a battery programme for the 6a after reports of overheating batteries.",
+    "ur": "جولائی 2022 میں پکسل 6 والی ٹینسر چپ کے ساتھ چھوٹے اور سستے جسم میں آیا۔ یہ 449 امریکی ڈالر میں جاری ہوا اور اسے بہت سراہا گیا، مگر 2025 میں بیٹریوں کے گرم ہونے کی اطلاعات کے بعد گوگل نے 6a کے لیے بیٹری پروگرام چلایا۔"
+   },
+   "features": [
+    {
+     "en": "Tensor and Titan M2 at a mid-range price",
+     "ur": "درمیانی قیمت میں ٹینسر اور ٹائٹن M2"
+    },
+    {
+     "en": "Magic Eraser and Real Tone",
+     "ur": "میجک ایریزر اور ریئل ٹون"
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "name": {
+    "en": "Pixel 7 series",
+    "ur": "پکسل 7 سلسلہ"
+   },
+   "year": 2022,
+   "history": {
+    "en": "Launched October 2022 as a refinement of the Pixel 6 with Tensor G2 and the return of Face Unlock. Google promised five years of security updates. Tensor G2 powered both phones, and the Pixel 7 Pro added a 5x telephoto lens and macro focus. Priced at 599 and 899 US dollars, they stayed below most rivals.",
+    "ur": "اکتوبر 2022 میں پکسل 6 کی بہتر شکل کے طور پر آیا۔ اس میں ٹینسر G2 تھی اور فیس انلاک واپس آیا۔ گوگل نے پانچ سال کی سکیورٹی اپ ڈیٹس کا وعدہ کیا۔ دونوں فونز ٹینسر جی 2 پر چلتے تھے، اور پکسل 7 پرو میں 5 گنا ٹیلی فوٹو لینس اور میکرو فوکس شامل تھا۔ 599 اور 899 امریکی ڈالر کی قیمت پر یہ اکثر حریفوں سے سستے رہے۔"
+   },
+   "features": [
+    {
+     "en": "Tensor G2, Photo Unblur and Cinematic Blur",
+     "ur": "ٹینسر G2، فوٹو اَن بلر اور سینیمیٹک بلر"
+    },
+    {
+     "en": "Face Unlock returns; Macro Focus",
+     "ur": "فیس انلاک کی واپسی؛ میکرو فوکس"
+    },
+    {
+     "en": "Built-in VPN by Google (Pixel VPN)",
+     "ur": "گوگل کا بلٹ اِن وی پی این (پکسل وی پی این)"
+    }
+   ]
+  },
+  {
+   "id": "g7a",
+   "name": {
+    "en": "Pixel 7a",
+    "ur": "پکسل 7a"
+   },
+   "year": 2023,
+   "history": {
+    "en": "Launched May 2023 as the first a-series phone with wireless charging and a 90 Hz display. It was the first a-series phone with a 90 Hz display and wireless charging. Some units later suffered from swelling batteries, for which Google offered replacements.",
+    "ur": "مئی 2023 میں آیا۔ یہ 'a' سلسلے کا پہلا فون تھا جس میں وائرلیس چارجنگ اور 90 ہرٹز اسکرین تھی۔ یہ پہلا اے سیریز فون تھا جس میں 90 ہرٹز ڈسپلے اور وائرلیس چارجنگ تھی۔ بعد میں کچھ یونٹس کی بیٹری پھول گئی، جس کے لیے گوگل نے تبدیلی کی پیشکش کی۔"
+   },
+   "features": [
+    {
+     "en": "First a-series phone with wireless charging",
+     "ur": "وائرلیس چارجنگ والا پہلا 'a' فون"
+    },
+    {
+     "en": "90 Hz display and a 64 MP main camera",
+     "ur": "90 ہرٹز اسکرین اور 64 میگا پکسل مین کیمرا"
+    }
+   ]
+  },
+  {
+   "id": "gfold",
+   "name": {
+    "en": "Pixel Fold",
+    "ur": "پکسل فولڈ"
+   },
+   "year": 2023,
+   "history": {
+    "en": "Google's first foldable, launched June 2023, with a passport-style wide shape and an IPX8 rating. Launched at 1,799 US dollars after a short delay, it used a wide outer screen so the closed phone worked like a normal phone. Its 7.6-inch inner display made it feel like a small tablet.",
+    "ur": "گوگل کا پہلا فولڈ ایبل، جون 2023 میں آیا۔ اس کی شکل پاسپورٹ جیسی چوڑی تھی اور IPX8 درجہ بندی تھی۔ مختصر تاخیر کے بعد 1,799 امریکی ڈالر میں جاری ہوا، اور اس میں چوڑی بیرونی اسکرین تھی تاکہ بند حالت میں یہ عام فون کی طرح کام کرے۔ اس کی 7.6 انچ اندرونی اسکرین اسے چھوٹے ٹیبلیٹ جیسا بناتی تھی۔"
+   },
+   "features": [
+    {
+     "en": "Dual Screen Interpreter mode",
+     "ur": "ڈوئل اسکرین انٹرپریٹر موڈ"
+    },
+    {
+     "en": "Optimised foldable apps and taskbar",
+     "ur": "فولڈ ایبل کے لیے بہتر ایپس اور ٹاسک بار"
+    },
+    {
+     "en": "5x telephoto camera on a foldable",
+     "ur": "فولڈ ایبل میں 5x ٹیلی فوٹو کیمرا"
+    }
+   ]
+  },
+  {
+   "id": "gtablet",
+   "name": {
+    "en": "Pixel Tablet",
+    "ur": "پکسل ٹیبلیٹ"
+   },
+   "year": 2023,
+   "history": {
+    "en": "Launched June 2023 with a charging speaker dock that turns it into a smart-home display. It marked Google's return to tablets after the Pixel Slate of 2018, and the 499 US dollar price included the charging speaker dock. The dock turns it into a Hub Mode display for the smart home.",
+    "ur": "جون 2023 میں آیا۔ چارجنگ اسپیکر ڈاک اسے اسمارٹ ہوم ڈسپلے میں بدل دیتا ہے۔ یہ 2018 کے پکسل سلیٹ کے بعد گوگل کی ٹیبلیٹس میں واپسی تھی، اور 499 امریکی ڈالر کی قیمت میں چارجنگ اسپیکر ڈاک شامل تھا۔ یہ ڈاک اسے اسمارٹ ہوم کے ہب موڈ ڈسپلے میں بدل دیتا ہے۔"
+   },
+   "features": [
+    {
+     "en": "Charging speaker dock and Hub Mode",
+     "ur": "چارجنگ اسپیکر ڈاک اور حب موڈ"
+    },
+    {
+     "en": "Chromecast built-in and multi-user support",
+     "ur": "بلٹ اِن کروم کاسٹ اور ایک سے زیادہ صارفین کی سہولت"
+    },
+    {
+     "en": "Tensor G2",
+     "ur": "ٹینسر G2"
+    }
+   ]
+  },
+  {
+   "id": "g8",
+   "name": {
+    "en": "Pixel 8 series",
+    "ur": "پکسل 8 سلسلہ"
+   },
+   "year": 2023,
+   "history": {
+    "en": "Launched October 2023 with Tensor G3 and a promise of seven years of updates, the longest in Android at the time. The Pixel 8 Pro added a temperature sensor and Video Boost. The seven-year promise covers operating system, security and feature updates, which made the 8 series a long-term buy.",
+    "ur": "اکتوبر 2023 میں ٹینسر G3 کے ساتھ آیا اور سات سال کی اپ ڈیٹس کا وعدہ کیا جو اس وقت اینڈرائیڈ میں سب سے طویل تھا۔ پکسل 8 پرو میں درجہ حرارت ناپنے والا سینسر اور ویڈیو بوسٹ شامل تھا۔ سات سال کا وعدہ آپریٹنگ سسٹم، سکیورٹی اور فیچر اپ ڈیٹس پر مشتمل ہے، جس نے 8 سیریز کو طویل مدتی خریداری بنایا۔"
+   },
+   "features": [
+    {
+     "en": "Seven years of OS and security updates",
+     "ur": "سات سال تک او ایس اور سکیورٹی اپ ڈیٹس"
+    },
+    {
+     "en": "Best Take, Magic Editor and Audio Magic Eraser",
+     "ur": "بیسٹ ٹیک، میجک ایڈیٹر اور آڈیو میجک ایریزر"
+    },
+    {
+     "en": "8 Pro: temperature sensor and Video Boost",
+     "ur": "8 پرو: درجہ حرارت سینسر اور ویڈیو بوسٹ"
+    }
+   ]
+  },
+  {
+   "id": "g8a",
+   "name": {
+    "en": "Pixel 8a",
+    "ur": "پکسل 8a"
+   },
+   "year": 2024,
+   "history": {
+    "en": "Launched May 2024 with Tensor G3 and seven years of updates in an affordable body. It launched at 499 US dollars with a 120 Hz screen and later received Gemini Nano. It brought the long update promise to the budget range.",
+    "ur": "مئی 2024 میں ٹینسر G3 اور سات سال کی اپ ڈیٹس کے ساتھ کم قیمت میں آیا۔ یہ 499 امریکی ڈالر میں 120 ہرٹز اسکرین کے ساتھ جاری ہوا اور بعد میں اسے جیمنائی نینو ملا۔ اس نے طویل اپ ڈیٹ کا وعدہ بجٹ رینج تک پہنچایا۔"
+   },
+   "features": [
+    {
+     "en": "Tensor G3 and seven years of updates",
+     "ur": "ٹینسر G3 اور سات سال کی اپ ڈیٹس"
+    },
+    {
+     "en": "Gemini Nano support added by a later update",
+     "ur": "بعد کی اپ ڈیٹ میں جیمنائی نینو کی سہولت"
+    }
+   ]
+  },
+  {
+   "id": "g9",
+   "name": {
+    "en": "Pixel 9 series",
+    "ur": "پکسل 9 سلسلہ"
+   },
+   "year": 2024,
+   "history": {
+    "en": "Launched August 2024 with a flat-sided redesign, Tensor G4 and a heavy AI focus built around Gemini. The series launched in two stages: the Pixel 9 and 9 Pro XL in August 2024, and the smaller 9 Pro and 9 Pro Fold in September. The 9 Pro was Google's first small Pro phone.",
+    "ur": "اگست 2024 میں سیدھے کناروں کے نئے ڈیزائن، ٹینسر G4 اور جیمنائی پر مبنی بھرپور AI کے ساتھ آیا۔ یہ سیریز دو مرحلوں میں جاری ہوئی: پکسل 9 اور 9 پرو ایکس ایل اگست 2024 میں، اور چھوٹا 9 پرو اور 9 پرو فولڈ ستمبر میں۔ 9 پرو گوگل کا پہلا چھوٹا پرو فون تھا۔"
+   },
+   "features": [
+    {
+     "en": "Pixel Studio, Pixel Screenshots and Add Me",
+     "ur": "پکسل اسٹوڈیو، پکسل اسکرین شاٹس اور ایڈ می"
+    },
+    {
+     "en": "Call Notes and Gemini Live",
+     "ur": "کال نوٹس اور جیمنائی لائیو"
+    },
+    {
+     "en": "Satellite SOS on the Pixel 9 line",
+     "ur": "پکسل 9 سلسلے میں سیٹلائٹ SOS"
+    }
+   ]
+  },
+  {
+   "id": "g9fold",
+   "name": {
+    "en": "Pixel 9 Pro Fold",
+    "ur": "پکسل 9 پرو فولڈ"
+   },
+   "year": 2024,
+   "history": {
+    "en": "The second-generation foldable (September 2024) dropped the passport shape for a taller outer screen and a thinner, lighter hinge. Its inner display grew to 8 inches and the hinge became thinner and sturdier. Some units were later covered by a display repair programme.",
+    "ur": "دوسری نسل کا فولڈ ایبل (ستمبر 2024) پاسپورٹ شکل چھوڑ کر زیادہ لمبی بیرونی اسکرین اور پتلے، ہلکے قبضے کے ساتھ آیا۔ اس کی اندرونی اسکرین 8 انچ تک بڑھی اور قبضہ پتلا اور مضبوط ہوا۔ بعد میں کچھ یونٹس اسکرین مرمتی پروگرام میں شامل کیے گئے۔"
+   },
+   "features": [
+    {
+     "en": "Larger 8-inch inner display",
+     "ur": "8 انچ کی بڑی اندرونی اسکرین"
+    },
+    {
+     "en": "Thinner and lighter than the first Fold",
+     "ur": "پہلے فولڈ سے پتلا اور ہلکا"
+    },
+    {
+     "en": "Gemini-powered AI features",
+     "ur": "جیمنائی سے چلنے والی AI سہولیات"
+    }
+   ]
+  },
+  {
+   "id": "g9a",
+   "name": {
+    "en": "Pixel 9a",
+    "ur": "پکسل 9a"
+   },
+   "year": 2025,
+   "history": {
+    "en": "Launched April 2025 with a flat camera back and the biggest battery in the a-series so far. It stayed at 499 US dollars and kept Tensor G4 with 8 GB of RAM. Its 5,100 mAh battery was the largest of any a-series phone to that date.",
+    "ur": "اپریل 2025 میں ہموار پشت والے کیمرے اور اب تک 'a' سلسلے کی سب سے بڑی بیٹری کے ساتھ آیا۔ یہ 499 امریکی ڈالر پر برقرار رہا اور 8 جی بی ریم کے ساتھ ٹینسر جی 4 رکھا۔ اس کی 5,100 ملی ایمپیئر آور بیٹری اس وقت تک کسی اے سیریز فون کی سب سے بڑی تھی۔"
+   },
+   "features": [
+    {
+     "en": "Flush camera design",
+     "ur": "ہموار کیمرا ڈیزائن"
+    },
+    {
+     "en": "5,100 mAh battery and seven years of updates",
+     "ur": "5,100 mAh بیٹری اور سات سال کی اپ ڈیٹس"
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "name": {
+    "en": "Pixel 10 series",
+    "ur": "پکسل 10 سلسلہ"
+   },
+   "year": 2025,
+   "history": {
+    "en": "Launched August 2025 with Tensor G5, the first Tensor made on TSMC's process, and magnetic Qi2 charging called Pixelsnap. Pixelsnap magnets, Magic Cue and Camera Coach headlined the series, and it was the first phone with Content Credentials in its native camera app. Tensor G5 was Google's first chip made entirely on TSMC's process.",
+    "ur": "اگست 2025 میں ٹینسر G5 کے ساتھ آیا جو TSMC کے عمل پر بننے والی پہلی ٹینسر ہے، اور مقناطیسی Qi2 چارجنگ (پکسل اسنیپ) متعارف ہوئی۔ پکسل اسنیپ میگنیٹس، میجک کیو اور کیمرا کوچ اس سیریز کی نمایاں خصوصیات تھیں، اور یہ اپنی کیمرا ایپ میں کونٹینٹ کریڈینشلز والا پہلا فون تھا۔ ٹینسر جی 5 گوگل کی پہلی چپ تھی جو مکمل طور پر ٹی ایس ایم سی کے عمل پر بنی۔"
+   },
+   "features": [
+    {
+     "en": "Tensor G5 and Pixelsnap magnetic charging",
+     "ur": "ٹینسر G5 اور پکسل اسنیپ مقناطیسی چارجنگ"
+    },
+    {
+     "en": "Telephoto camera on the standard Pixel 10",
+     "ur": "عام پکسل 10 میں ٹیلی فوٹو کیمرا"
+    },
+    {
+     "en": "Magic Cue and Camera Coach AI features",
+     "ur": "میجک کیو اور کیمرا کوچ AI سہولیات"
+    }
+   ]
+  },
+  {
+   "id": "g10fold",
+   "name": {
+    "en": "Pixel 10 Pro Fold",
+    "ur": "پکسل 10 پرو فولڈ"
+   },
+   "year": 2025,
+   "history": {
+    "en": "Shipped October 2025 as Google's first foldable with an IP68 rating, covering both water and dust. The 10 Pro Fold kept the 8-inch inner screen of its predecessor but added dust resistance, and it launched later than the other 10 phones.",
+    "ur": "اکتوبر 2025 میں آیا۔ یہ گوگل کا پہلا فولڈ ایبل ہے جسے IP68 درجہ ملا، یعنی پانی اور گرد دونوں سے تحفظ۔ 10 پرو فولڈ نے پچھلے ماڈل کی 8 انچ اندرونی اسکرین برقرار رکھی مگر دھول سے تحفظ بھی شامل کیا، اور یہ باقی 10 فونز کے بعد جاری ہوا۔"
+   },
+   "features": [
+    {
+     "en": "IP68 water and dust resistance on a foldable",
+     "ur": "فولڈ ایبل میں IP68 پانی اور گرد سے تحفظ"
+    },
+    {
+     "en": "Tensor G5",
+     "ur": "ٹینسر G5"
+    }
+   ]
+  },
+  {
+   "id": "g10a",
+   "name": {
+    "en": "Pixel 10a",
+    "ur": "پکسل 10a"
+   },
+   "year": 2026,
+   "history": {
+    "en": "Announced February 2026 and on sale from March 5, 2026 at $499. It reuses Tensor G4 instead of the Pixel 10's chip. It repeated the formula of an affordable Pixel with Tensor G4, a 5,100 mAh battery and seven years of updates, and it received Android 17 in June 2026.",
+    "ur": "فروری 2026 میں اعلان ہوا اور 5 مارچ 2026 سے 499 ڈالر میں فروخت ہوا۔ اس میں پکسل 10 کی چپ کے بجائے ٹینسر G4 ہی استعمال ہوئی۔ اس نے سستے پکسل کا فارمولا دہرایا: ٹینسر جی 4، 5,100 ملی ایمپیئر آور بیٹری اور سات سال کی اپ ڈیٹس، اور اسے جون 2026 میں اینڈرائیڈ 17 ملا۔"
+   },
+   "features": [
+    {
+     "en": "Faster 45 W charging than the 9a",
+     "ur": "9a سے تیز، 45 واٹ چارجنگ"
+    },
+    {
+     "en": "Seven years of updates",
+     "ur": "سات سال کی اپ ڈیٹس"
+    }
+   ]
+  },
+  {
+   "id": "g11",
+   "name": {
+    "en": "Pixel 11 series",
+    "ur": "پکسل 11 سلسلہ"
+   },
+   "year": 2026,
+   "history": {
+    "en": "Announced August 12, 2026 at Made by Google, with Tensor G6 and 256 GB as the base storage on every model. Each model starts $100 above its Pixel 10 equivalent. The first Pixel Drop shipped to it in September 2026. See the Pixel Drops tab for the exact features and the phones that share them.",
+    "ur": "12 اگست 2026 کو میڈ بائی گوگل میں اعلان ہوا۔ تمام ماڈلز میں ٹینسر G6 اور کم از کم 256 جی بی اسٹوریج ہے۔ ہر ماڈل کی ابتدائی قیمت پکسل 10 کے مساوی ماڈل سے 100 ڈالر زیادہ ہے۔ ستمبر 2026 میں اسے پہلا پکسل ڈراپ ملا۔ درست خصوصیات اور انہیں حاصل کرنے والے فونز کے لیے پکسل ڈراپس ٹیب دیکھیں۔"
+   },
+   "features": [
+    {
+     "en": "Tensor G6 chip",
+     "ur": "ٹینسر G6 چپ"
+    },
+    {
+     "en": "256 GB base storage on every model",
+     "ur": "ہر ماڈل میں 256 جی بی بنیادی اسٹوریج"
+    },
+    {
+     "en": "Launch details are still settling; check Google's site",
+     "ur": "اجراء کی تفصیلات ابھی طے ہو رہی ہیں؛ گوگل کی سائٹ دیکھیں"
+    }
+   ]
+  },
+  {
+   "id": "n_one",
+   "name": {
+    "en": "Nexus One (2010)",
+    "ur": "نیکسس ون (2010)"
+   },
+   "year": 2010,
+   "history": {
+    "en": "The Nexus One was Google's first own-brand phone, built by HTC and announced in January 2010. Instead of selling through a carrier, Google sold it unlocked from its own web store, an idea that was new for Android at the time. It ran an almost untouched version of Android and received updates straight from Google, which became the heart of the Nexus promise. Sales were modest and Google closed the web store later in 2010, but the phone proved that a pure, fast-updating Android could win over enthusiasts and developers.",
+    "ur": "نیکسس ون گوگل کا اپنا پہلا برانڈڈ فون تھا جسے ایچ ٹی سی نے بنایا اور جنوری 2010 میں متعارف کرایا گیا۔ کیریئر کے ذریعے بیچنے کے بجائے گوگل نے اسے اپنے آن لائن اسٹور سے انلاک شدہ فروخت کیا، جو اس وقت اینڈرائیڈ کے لیے ایک نیا تصور تھا۔ اس میں اینڈرائیڈ تقریباً اپنی اصل شکل میں تھا اور اپ ڈیٹس براہ راست گوگل سے آتی تھیں، جو نیکسس کے وعدے کی بنیاد بنا۔ فروخت محدود رہی اور گوگل نے اسی سال ویب اسٹور بند کر دیا، مگر اس فون نے ثابت کیا کہ خالص اور تیزی سے اپ ڈیٹ ہونے والا اینڈرائیڈ شوقین صارفین اور ڈویلپرز کو اپنی طرف کھینچ سکتا ہے۔"
+   },
+   "features": [
+    {
+     "en": "First phone sold unlocked directly by Google",
+     "ur": "گوگل کی طرف سے براہ راست انلاک فروخت ہونے والا پہلا فون"
+    },
+    {
+     "en": "Stock Android with updates straight from Google",
+     "ur": "گوگل سے براہ راست اپ ڈیٹس کے ساتھ اسٹاک اینڈرائیڈ"
+    },
+    {
+     "en": "Second microphone for noise cancellation and a trackball",
+     "ur": "شور کم کرنے کے لیے دوسرا مائیکروفون اور ٹریک بال"
+    },
+    {
+     "en": "Bright 3.7-inch AMOLED screen",
+     "ur": "روشن 3.7 انچ AMOLED اسکرین"
+    }
+   ]
+  },
+  {
+   "id": "n_s",
+   "name": {
+    "en": "Nexus S (2010)",
+    "ur": "نیکسس ایس (2010)"
+   },
+   "year": 2010,
+   "history": {
+    "en": "Made with Samsung and released in December 2010, the Nexus S launched Android 2.3 Gingerbread. It was the first Android phone with NFC, years before tap-to-pay became common, and its curved Contour Display glass gave it a distinctive look. It added a front camera and a faster processor, and it was sold through retail stores as well as online. The Nexus S showed how Google and Samsung could ship a phone and a new Android version at the same time.",
+    "ur": "سام سنگ کے ساتھ تیار کردہ اور دسمبر 2010 میں جاری ہونے والے نیکسس ایس نے اینڈرائیڈ 2.3 جنجر بریڈ متعارف کرایا۔ یہ این ایف سی والا پہلا اینڈرائیڈ فون تھا، اس سے برسوں پہلے کہ ٹیپ کر کے ادائیگی عام ہوتی، اور اس کا خمدار کنٹور ڈسپلے شیشہ اسے منفرد بناتا تھا۔ اس میں فرنٹ کیمرا اور تیز پروسیسر شامل کیا گیا، اور یہ آن لائن کے ساتھ ریٹیل اسٹورز پر بھی دستیاب تھا۔ نیکسس ایس نے دکھایا کہ گوگل اور سام سنگ فون اور نیا اینڈرائیڈ ورژن ایک ساتھ پیش کر سکتے ہیں۔"
+   },
+   "features": [
+    {
+     "en": "Launched Android 2.3 Gingerbread",
+     "ur": "اینڈرائیڈ 2.3 جنجر بریڈ کے ساتھ آیا"
+    },
+    {
+     "en": "First Android phone with NFC",
+     "ur": "این ایف سی والا پہلا اینڈرائیڈ فون"
+    },
+    {
+     "en": "Curved Contour Display glass",
+     "ur": "خمدار کنٹور ڈسپلے شیشہ"
+    },
+    {
+     "en": "Front-facing camera for video calls",
+     "ur": "ویڈیو کالز کے لیے فرنٹ کیمرا"
+    }
+   ]
+  },
+  {
+   "id": "n_galaxy",
+   "name": {
+    "en": "Galaxy Nexus (2011)",
+    "ur": "گیلیکسی نیکسس (2011)"
+   },
+   "year": 2011,
+   "history": {
+    "en": "The Galaxy Nexus, again with Samsung, arrived in late 2011 as the showcase for Android 4.0 Ice Cream Sandwich, the version that merged the phone and tablet designs and introduced the Holo look. It dropped physical buttons for on-screen navigation keys and had a large 720p HD Super AMOLED display. Features such as Face Unlock and Android Beam made it feel futuristic. It was one of the best-loved developer phones, though its camera and battery life drew criticism.",
+    "ur": "گیلیکسی نیکسس، ایک بار پھر سام سنگ کے ساتھ، 2011 کے آخر میں اینڈرائیڈ 4.0 آئس کریم سینڈوچ کے نمائشی فون کے طور پر آیا، جس نے فون اور ٹیبلیٹ کے ڈیزائن کو یکجا کیا اور ہولو انداز متعارف کرایا۔ اس میں جسمانی بٹن ختم کر کے اسکرین پر نیویگیشن بٹن دیے گئے اور 720p ایچ ڈی سپر AMOLED ڈسپلے تھا۔ فیس انلاک اور اینڈرائیڈ بیم جیسی خصوصیات نے اسے مستقبل کا فون بنا دیا۔ یہ ڈویلپرز کے پسندیدہ فونز میں سے تھا، اگرچہ اس کے کیمرے اور بیٹری پر تنقید ہوئی۔"
+   },
+   "features": [
+    {
+     "en": "Debuted Android 4.0 Ice Cream Sandwich",
+     "ur": "اینڈرائیڈ 4.0 آئس کریم سینڈوچ متعارف کرایا"
+    },
+    {
+     "en": "On-screen navigation keys instead of hardware buttons",
+     "ur": "جسمانی بٹنوں کی جگہ اسکرین پر نیویگیشن بٹن"
+    },
+    {
+     "en": "Face Unlock and Android Beam",
+     "ur": "فیس انلاک اور اینڈرائیڈ بیم"
+    },
+    {
+     "en": "720p HD Super AMOLED display",
+     "ur": "720p ایچ ڈی سپر AMOLED ڈسپلے"
+    }
+   ]
+  },
+  {
+   "id": "n_4",
+   "name": {
+    "en": "Nexus 4 (2012)",
+    "ur": "نیکسس 4 (2012)"
+   },
+   "year": 2012,
+   "history": {
+    "en": "The Nexus 4 was built by LG and announced in late 2012 with Android 4.2. Its biggest surprise was the price: a high-end phone at 299 US dollars unlocked, far below its rivals. It sold out repeatedly in the first days, and stock shortages became part of its story. It added wireless charging and Photo Sphere, but it officially had no LTE, and the glass back was easy to crack.",
+    "ur": "نیکسس 4 ایل جی نے بنایا اور 2012 کے آخر میں اینڈرائیڈ 4.2 کے ساتھ متعارف ہوا۔ اس کی سب سے بڑی حیرت قیمت تھی: ایک اعلیٰ فون انلاک شدہ 299 امریکی ڈالر میں، جو حریفوں سے کہیں کم تھی۔ ابتدائی دنوں میں یہ بار بار ختم ہو گیا اور اسٹاک کی کمی اس کی کہانی کا حصہ بن گئی۔ اس میں وائرلیس چارجنگ اور فوٹو اسفیئر شامل تھے، لیکن سرکاری طور پر ایل ٹی ای نہیں تھا اور پچھلا شیشہ آسانی سے ٹوٹ جاتا تھا۔"
+   },
+   "features": [
+    {
+     "en": "High-end hardware at 299 US dollars unlocked",
+     "ur": "اعلیٰ ہارڈ ویئر انلاک شدہ 299 امریکی ڈالر میں"
+    },
+    {
+     "en": "Built-in Qi wireless charging",
+     "ur": "بلٹ ان کیو آئی وائرلیس چارجنگ"
+    },
+    {
+     "en": "Photo Sphere and Gesture Typing with Android 4.2",
+     "ur": "اینڈرائیڈ 4.2 کے ساتھ فوٹو اسفیئر اور جیسچر ٹائپنگ"
+    },
+    {
+     "en": "Glass front and back",
+     "ur": "آگے اور پیچھے شیشہ"
+    }
+   ]
+  },
+  {
+   "id": "n_7_2012",
+   "name": {
+    "en": "Nexus 7 (2012)",
+    "ur": "نیکسس 7 (2012)"
+   },
+   "year": 2012,
+   "history": {
+    "en": "Announced at Google I/O 2012 and built by ASUS, the Nexus 7 was Google's first tablet and the launch device for Android 4.1 Jelly Bean. At 199 US dollars it undercut most tablets and helped make Android tablets a real option. It introduced Google Now and Project Butter smoothness. Over time its storage and memory became slow after updates, a common complaint from owners.",
+    "ur": "گوگل آئی/او 2012 میں متعارف کردہ اور ایسس کا بنایا ہوا نیکسس 7 گوگل کا پہلا ٹیبلیٹ اور اینڈرائیڈ 4.1 جیلی بین کا لانچ ڈیوائس تھا۔ 199 امریکی ڈالر کی قیمت پر اس نے اکثر ٹیبلیٹس کو پیچھے چھوڑ دیا اور اینڈرائیڈ ٹیبلیٹس کو ایک حقیقی انتخاب بنانے میں مدد دی۔ اس نے گوگل ناؤ اور پروجیکٹ بٹر کی روانی متعارف کرائی۔ وقت کے ساتھ اپ ڈیٹس کے بعد اس کی اسٹوریج اور میموری سست ہو گئی، جو صارفین کی عام شکایت تھی۔"
+   },
+   "features": [
+    {
+     "en": "Google's first tablet",
+     "ur": "گوگل کا پہلا ٹیبلیٹ"
+    },
+    {
+     "en": "Debuted Android 4.1 Jelly Bean and Google Now",
+     "ur": "اینڈرائیڈ 4.1 جیلی بین اور گوگل ناؤ متعارف کرایا"
+    },
+    {
+     "en": "Priced at 199 US dollars",
+     "ur": "قیمت 199 امریکی ڈالر"
+    },
+    {
+     "en": "Quad-core Tegra 3 processor",
+     "ur": "کواڈ کور ٹیگرا 3 پروسیسر"
+    }
+   ]
+  },
+  {
+   "id": "n_10",
+   "name": {
+    "en": "Nexus 10 (2012)",
+    "ur": "نیکسس 10 (2012)"
+   },
+   "year": 2012,
+   "history": {
+    "en": "The Nexus 10, made by Samsung, arrived in November 2012 with a 10-inch 2560 by 1600 screen, the sharpest tablet display of its time. It launched alongside Android 4.2, which added multiple user accounts for tablets. It was a strong media tablet with good speakers, but its battery drained quickly under load and it was never a big seller.",
+    "ur": "نیکسس 10، جو سام سنگ نے بنایا، نومبر 2012 میں 10 انچ کی 2560×1600 اسکرین کے ساتھ آیا، جو اس وقت کے ٹیبلیٹس میں سب سے واضح ڈسپلے تھا۔ یہ اینڈرائیڈ 4.2 کے ساتھ جاری ہوا جس نے ٹیبلیٹس پر ایک سے زیادہ صارف اکاؤنٹس شامل کیے۔ یہ اچھے اسپیکرز کے ساتھ ایک عمدہ میڈیا ٹیبلیٹ تھا، لیکن بھاری استعمال میں اس کی بیٹری جلد ختم ہو جاتی تھی اور یہ زیادہ فروخت نہ ہوا۔"
+   },
+   "features": [
+    {
+     "en": "2560 by 1600 display, the sharpest tablet screen of its day",
+     "ur": "2560×1600 ڈسپلے، اپنے وقت کی سب سے واضح ٹیبلیٹ اسکرین"
+    },
+    {
+     "en": "Multi-user accounts on tablets with Android 4.2",
+     "ur": "اینڈرائیڈ 4.2 کے ساتھ ٹیبلیٹس پر متعدد صارف اکاؤنٹس"
+    },
+    {
+     "en": "Front-facing stereo speakers",
+     "ur": "سامنے کی طرف اسٹیریو اسپیکرز"
+    }
+   ]
+  },
+  {
+   "id": "n_5",
+   "name": {
+    "en": "Nexus 5 (2013)",
+    "ur": "نیکسس 5 (2013)"
+   },
+   "year": 2013,
+   "history": {
+    "en": "Made by LG and launched in October 2013, the Nexus 5 introduced Android 4.4 KitKat with its hands-free OK Google hotword on the home screen. At 349 US dollars with a 4.95-inch full HD screen, a Snapdragon 800 chip and LTE, it is remembered as one of the best-value phones ever made. Many people still call it the classic Nexus. Battery life and early camera performance were weak points, and software updates improved the camera.",
+    "ur": "ایل جی کا بنایا ہوا اور اکتوبر 2013 میں جاری ہونے والا نیکسس 5 اینڈرائیڈ 4.4 کٹ کیٹ کے ساتھ آیا جس میں ہوم اسکرین پر ہاتھ لگائے بغیر OK Google کہنے کی سہولت تھی۔ 349 امریکی ڈالر میں 4.95 انچ فل ایچ ڈی اسکرین، اسنیپ ڈریگن 800 چپ اور ایل ٹی ای کے ساتھ اسے اب تک کے بہترین قدر والے فونز میں یاد کیا جاتا ہے۔ بہت سے لوگ اسے آج بھی کلاسک نیکسس کہتے ہیں۔ بیٹری اور ابتدائی کیمرے کی کارکردگی کمزور پہلو تھے، اور سافٹ ویئر اپ ڈیٹس سے کیمرا بہتر ہوا۔"
+   },
+   "features": [
+    {
+     "en": "Debuted Android 4.4 KitKat and the OK Google hotword",
+     "ur": "اینڈرائیڈ 4.4 کٹ کیٹ اور OK Google متعارف کرایا"
+    },
+    {
+     "en": "Full HD screen and Snapdragon 800 for 349 US dollars",
+     "ur": "349 امریکی ڈالر میں فل ایچ ڈی اسکرین اور اسنیپ ڈریگن 800"
+    },
+    {
+     "en": "Optical image stabilisation in the 8 MP camera",
+     "ur": "8 میگا پکسل کیمرے میں آپٹیکل امیج اسٹیبلائزیشن"
+    },
+    {
+     "en": "Wireless charging and worldwide LTE",
+     "ur": "وائرلیس چارجنگ اور عالمی ایل ٹی ای"
+    }
+   ]
+  },
+  {
+   "id": "n_7_2013",
+   "name": {
+    "en": "Nexus 7 (2013)",
+    "ur": "نیکسس 7 (2013)"
+   },
+   "year": 2013,
+   "history": {
+    "en": "The second Nexus 7, again from ASUS, arrived in July 2013 with a 1920 by 1200 screen, a faster Snapdragon chip and a better design. It launched with Android 4.3 and gained wireless charging and stereo speakers. It is often named one of the best small tablets of its era. Owners later reported GPS and touch problems on some units.",
+    "ur": "دوسرا نیکسس 7، دوبارہ ایسس کی طرف سے، جولائی 2013 میں 1920×1200 اسکرین، تیز اسنیپ ڈریگن چپ اور بہتر ڈیزائن کے ساتھ آیا۔ یہ اینڈرائیڈ 4.3 کے ساتھ جاری ہوا اور اس میں وائرلیس چارجنگ اور اسٹیریو اسپیکرز شامل تھے۔ اسے اکثر اپنے دور کے بہترین چھوٹے ٹیبلیٹس میں شمار کیا جاتا ہے۔ بعد میں کچھ یونٹس پر جی پی ایس اور ٹچ کے مسائل کی اطلاع ملی۔"
+   },
+   "features": [
+    {
+     "en": "1920 by 1200 screen",
+     "ur": "1920×1200 اسکرین"
+    },
+    {
+     "en": "Qi wireless charging and stereo speakers",
+     "ur": "کیو آئی وائرلیس چارجنگ اور اسٹیریو اسپیکرز"
+    },
+    {
+     "en": "Faster Snapdragon processor",
+     "ur": "تیز اسنیپ ڈریگن پروسیسر"
+    }
+   ]
+  },
+  {
+   "id": "n_6",
+   "name": {
+    "en": "Nexus 6 (2014)",
+    "ur": "نیکسس 6 (2014)"
+   },
+   "year": 2014,
+   "history": {
+    "en": "Motorola built the large Nexus 6, which launched in October 2014 with Android 5.0 Lollipop and the new Material Design look. Its 5.96-inch quad HD screen, front-facing speakers and fast Turbo charging made it Google's first true big-screen flagship. At 649 US dollars it was also the priciest Nexus phone, and many fans felt it was too large and too expensive.",
+    "ur": "موٹرولا نے بڑا نیکسس 6 بنایا جو اکتوبر 2014 میں اینڈرائیڈ 5.0 لالی پاپ اور نئے میٹیریل ڈیزائن کے ساتھ جاری ہوا۔ اس کی 5.96 انچ کواڈ ایچ ڈی اسکرین، سامنے کے اسپیکرز اور تیز ٹربو چارجنگ نے اسے گوگل کا پہلا بڑی اسکرین والا فلیگ شپ بنایا۔ 649 امریکی ڈالر میں یہ سب سے مہنگا نیکسس فون بھی تھا، اور بہت سے مداحوں کو لگا کہ یہ بہت بڑا اور مہنگا ہے۔"
+   },
+   "features": [
+    {
+     "en": "Debuted Android 5.0 Lollipop and Material Design",
+     "ur": "اینڈرائیڈ 5.0 لالی پاپ اور میٹیریل ڈیزائن متعارف کرایا"
+    },
+    {
+     "en": "5.96-inch quad HD AMOLED screen",
+     "ur": "5.96 انچ کواڈ ایچ ڈی AMOLED اسکرین"
+    },
+    {
+     "en": "Front-facing stereo speakers",
+     "ur": "سامنے کی طرف اسٹیریو اسپیکرز"
+    },
+    {
+     "en": "Turbo fast charging",
+     "ur": "ٹربو فاسٹ چارجنگ"
+    }
+   ]
+  },
+  {
+   "id": "n_9",
+   "name": {
+    "en": "Nexus 9 (2014)",
+    "ur": "نیکسس 9 (2014)"
+   },
+   "year": 2014,
+   "history": {
+    "en": "HTC made the Nexus 9, an 8.9-inch tablet announced with Android 5.0 Lollipop in October 2014. It was the first device with NVIDIA's 64-bit Tegra K1 Denver chip and had a 4:3 screen that suited reading and browsing. Reviewers liked the design and speakers, but its performance dipped over time and some units had backlight bleed and a creaking back. It was Google's last Nexus tablet.",
+    "ur": "نیکسس 9، جو ایچ ٹی سی نے بنایا، 8.9 انچ کا ٹیبلیٹ تھا جو اکتوبر 2014 میں اینڈرائیڈ 5.0 لالی پاپ کے ساتھ متعارف ہوا۔ یہ این ویڈیا کی 64 بٹ ٹیگرا کے 1 ڈینور چپ والا پہلا ڈیوائس تھا اور اس کی 4:3 اسکرین پڑھنے اور براؤزنگ کے لیے موزوں تھی۔ ناقدین کو ڈیزائن اور اسپیکرز پسند آئے، لیکن وقت کے ساتھ اس کی کارکردگی کم ہوئی اور کچھ یونٹس میں بیک لائٹ بلیڈ اور پچھلے حصے کی چرچراہٹ تھی۔ یہ گوگل کا آخری نیکسس ٹیبلیٹ تھا۔"
+   },
+   "features": [
+    {
+     "en": "First 64-bit Android device with NVIDIA Tegra K1",
+     "ur": "این ویڈیا ٹیگرا کے 1 کے ساتھ پہلا 64 بٹ اینڈرائیڈ ڈیوائس"
+    },
+    {
+     "en": "4:3 8.9-inch screen",
+     "ur": "4:3 تناسب کی 8.9 انچ اسکرین"
+    },
+    {
+     "en": "Front-facing BoomSound speakers",
+     "ur": "سامنے کے BoomSound اسپیکرز"
+    }
+   ]
+  },
+  {
+   "id": "n_5x_6p",
+   "name": {
+    "en": "Nexus 5X and 6P (2015)",
+    "ur": "نیکسس 5X اور 6P (2015)"
+   },
+   "year": 2015,
+   "history": {
+    "en": "The last two Nexus phones came in September 2015: the LG-built Nexus 5X and the Huawei-built Nexus 6P, both shipping with Android 6.0 Marshmallow. They introduced the USB-C port to Google phones and the Nexus Imprint fingerprint sensor, and the 6P brought a premium all-metal body. The Nexus 6P and 5X later became known for boot-loop failures. In 2016 Google replaced the Nexus line with the Pixel.",
+    "ur": "آخری دو نیکسس فون ستمبر 2015 میں آئے: ایل جی کا بنایا نیکسس 5X اور ہواوے کا بنایا نیکسس 6P، دونوں اینڈرائیڈ 6.0 مارش میلو کے ساتھ۔ انہوں نے گوگل فونز میں یو ایس بی سی پورٹ اور نیکسس امپرنٹ فنگر پرنٹ سینسر متعارف کرایا، اور 6P نے مکمل دھاتی باڈی دی۔ بعد میں نیکسس 6P اور 5X بوٹ لوپ خرابیوں کے لیے مشہور ہوئے۔ 2016 میں گوگل نے نیکسس سیریز کی جگہ پکسل متعارف کرایا۔"
+   },
+   "features": [
+    {
+     "en": "Debuted Android 6.0 Marshmallow with Doze and Now on Tap",
+     "ur": "ڈوز اور ناؤ آن ٹیپ کے ساتھ اینڈرائیڈ 6.0 مارش میلو متعارف کرایا"
+    },
+    {
+     "en": "USB-C port and Nexus Imprint fingerprint sensor",
+     "ur": "یو ایس بی سی پورٹ اور نیکسس امپرنٹ فنگر پرنٹ سینسر"
+    },
+    {
+     "en": "All-metal body on the Nexus 6P",
+     "ur": "نیکسس 6P پر مکمل دھاتی باڈی"
+    },
+    {
+     "en": "The last Nexus phones before the Pixel",
+     "ur": "پکسل سے پہلے کے آخری نیکسس فون"
+    }
+   ]
+  },
+  {
+   "id": "g_cbp",
+   "name": {
+    "en": "Chromebook Pixel (2013 and 2015)",
+    "ur": "کروم بک پکسل (2013 اور 2015)"
+   },
+   "year": 2013,
+   "history": {
+    "en": "The Chromebook Pixel was Google's first laptop, announced in February 2013 as a showcase for what a premium Chrome OS machine could be. Its sharp 2560 by 1700 touchscreen, aluminium body and 1,299 US dollar price were bold for a laptop that mainly ran a web browser. The 2015 model kept the screen, added Intel Broadwell chips and became the first laptop with USB-C ports, at 999 US dollars. Google stopped selling it in 2016 and moved the idea into the Pixelbook.",
+    "ur": "کروم بک پکسل گوگل کا پہلا لیپ ٹاپ تھا جو فروری 2013 میں اس بات کی نمائش کے طور پر متعارف ہوا کہ اعلیٰ درجے کی کروم او ایس مشین کیسی ہو سکتی ہے۔ اس کی واضح 2560×1700 ٹچ اسکرین، المونیم باڈی اور 1,299 امریکی ڈالر کی قیمت اس لیپ ٹاپ کے لیے جرات مندانہ تھی جو زیادہ تر ویب براؤزر چلاتا تھا۔ 2015 کے ماڈل نے وہی اسکرین رکھی، انٹیل براڈویل چپس شامل کیں اور 999 امریکی ڈالر میں یو ایس بی سی پورٹس والا پہلا لیپ ٹاپ بنا۔ گوگل نے 2016 میں اسے بیچنا بند کر دیا اور یہ خیال پکسل بک میں منتقل کیا۔"
+   },
+   "features": [
+    {
+     "en": "Google's first own-brand laptop",
+     "ur": "گوگل کا پہلا اپنے برانڈ کا لیپ ٹاپ"
+    },
+    {
+     "en": "2560 by 1700 touchscreen in a 3:2 shape",
+     "ur": "3:2 شکل میں 2560×1700 ٹچ اسکرین"
+    },
+    {
+     "en": "2015 model: first laptop with USB-C ports",
+     "ur": "2015 کا ماڈل: یو ایس بی سی پورٹس والا پہلا لیپ ٹاپ"
+    },
+    {
+     "en": "Premium aluminium body and a glowing light bar",
+     "ur": "اعلیٰ المونیم باڈی اور روشن لائٹ بار"
+    }
+   ]
+  },
+  {
+   "id": "g_pixelbook",
+   "name": {
+    "en": "Pixelbook (2017)",
+    "ur": "پکسل بک (2017)"
+   },
+   "year": 2017,
+   "history": {
+    "en": "The Pixelbook arrived at the Made by Google event in October 2017 as a premium convertible with a 360-degree hinge, a thin aluminium and glass body and the optional Pixelbook Pen. It was the first Chromebook with a dedicated Google Assistant key and one of the first to run Android apps from Google Play. Priced from 999 US dollars, it was admired and expensive, and Google removed it from its store in 2020.",
+    "ur": "پکسل بک اکتوبر 2017 میں میڈ بائی گوگل تقریب میں 360 ڈگری قبضے، پتلی المونیم اور شیشے کی باڈی اور اختیاری پکسل بک پین والے اعلیٰ کنورٹیبل کے طور پر آیا۔ یہ گوگل اسسٹنٹ کی مخصوص کلید والا پہلا کروم بک تھا اور ان اولین میں سے جو گوگل پلے سے اینڈرائیڈ ایپس چلاتے تھے۔ 999 امریکی ڈالر سے شروع ہونے والی قیمت پر اسے سراہا گیا مگر یہ مہنگا تھا، اور گوگل نے 2020 میں اسے اپنے اسٹور سے ہٹا دیا۔"
+   },
+   "features": [
+    {
+     "en": "360-degree convertible hinge",
+     "ur": "360 ڈگری کنورٹیبل قبضہ"
+    },
+    {
+     "en": "Pixelbook Pen with Google Assistant",
+     "ur": "گوگل اسسٹنٹ کے ساتھ پکسل بک پین"
+    },
+    {
+     "en": "Dedicated Google Assistant key",
+     "ur": "گوگل اسسٹنٹ کی مخصوص کلید"
+    },
+    {
+     "en": "Runs Android apps from Google Play",
+     "ur": "گوگل پلے سے اینڈرائیڈ ایپس چلاتا ہے"
+    }
+   ]
+  },
+  {
+   "id": "g_slate",
+   "name": {
+    "en": "Pixel Slate (2018)",
+    "ur": "پکسل سلیٹ (2018)"
+   },
+   "year": 2018,
+   "history": {
+    "en": "Announced in October 2018, the Pixel Slate was a detachable Chrome OS tablet with a sharp 3000 by 2000 display and an optional keyboard. It tried to make Chrome OS work as a touch-first tablet, but the software felt unfinished, and lower-end models with Celeron and Core m3 chips were criticised for being slow. Google stopped planning new Pixel Slate hardware in 2019.",
+    "ur": "اکتوبر 2018 میں متعارف ہونے والا پکسل سلیٹ علیحدہ ہو جانے والا کروم او ایس ٹیبلیٹ تھا جس میں 3000×2000 واضح ڈسپلے اور اختیاری کی بورڈ تھا۔ اس نے کروم او ایس کو ٹچ پر مبنی ٹیبلیٹ کے طور پر چلانے کی کوشش کی، مگر سافٹ ویئر ادھورا محسوس ہوا، اور سیلیرون اور کور ایم 3 چپس والے کم درجے کے ماڈلز کو سست ہونے پر تنقید ملی۔ گوگل نے 2019 میں پکسل سلیٹ کے نئے ہارڈ ویئر کا منصوبہ ختم کر دیا۔"
+   },
+   "features": [
+    {
+     "en": "Detachable Chrome OS tablet",
+     "ur": "علیحدہ ہونے والا کروم او ایس ٹیبلیٹ"
+    },
+    {
+     "en": "3000 by 2000 Molecular Display",
+     "ur": "3000×2000 مالیکیولر ڈسپلے"
+    },
+    {
+     "en": "Optional keyboard and Pixelbook Pen support",
+     "ur": "اختیاری کی بورڈ اور پکسل بک پین کی سپورٹ"
+    }
+   ]
+  },
+  {
+   "id": "g_pbgo",
+   "name": {
+    "en": "Pixelbook Go (2019)",
+    "ur": "پکسل بک گو (2019)"
+   },
+   "year": 2019,
+   "history": {
+    "en": "The Pixelbook Go, shown in October 2019, was Google's lighter and cheaper answer to the Pixelbook. It started at 649 US dollars, had a ribbed magnesium case that was easy to grip, a very quiet keyboard and a battery rated at up to 12 hours. It dropped the convertible hinge in favour of a classic clamshell. It was the last laptop in Google's own Pixel family before the Googlebook.",
+    "ur": "پکسل بک گو، جو اکتوبر 2019 میں دکھایا گیا، پکسل بک کا ہلکا اور سستا جواب تھا۔ اس کی ابتدائی قیمت 649 امریکی ڈالر تھی، اس کا دھاری دار میگنیشیم کیس پکڑنے میں آسان تھا، کی بورڈ بہت خاموش تھا اور بیٹری 12 گھنٹے تک کی درجہ بند تھی۔ اس نے کنورٹیبل قبضہ ترک کر کے روایتی کلیم شیل ڈیزائن اپنایا۔ یہ گوگل کے اپنے پکسل خاندان میں گوگل بک سے پہلے کا آخری لیپ ٹاپ تھا۔"
+   },
+   "features": [
+    {
+     "en": "Lighter and cheaper than the Pixelbook",
+     "ur": "پکسل بک سے ہلکا اور سستا"
+    },
+    {
+     "en": "Ribbed magnesium body and a very quiet keyboard",
+     "ur": "دھاری دار میگنیشیم باڈی اور بہت خاموش کی بورڈ"
+    },
+    {
+     "en": "Up to 12 hours of battery life",
+     "ur": "12 گھنٹے تک کی بیٹری"
+    }
+   ]
+  },
+  {
+   "id": "g_googlebook",
+   "name": {
+    "en": "Googlebook (2026)",
+    "ur": "گوگل بک (2026)"
+   },
+   "year": 2026,
+   "history": {
+    "en": "Googlebook is Google's successor to the Chromebook. It was first revealed in May 2026 as a laptop platform built on Android, running an operating system codenamed Aluminium OS, and the full line-up followed in September 2026 with pre-orders from the 21st and sale from 4 October. Instead of making the laptops itself, Google launched the platform with five partners: Acer, ASUS, Dell, HP and Lenovo. Googlebooks lean on Gemini AI, connect closely to Android phones and run the Android app catalogue, and Google has said cheaper models will follow.",
+    "ur": "گوگل بک گوگل کے کروم بک کا جانشین ہے۔ اسے پہلی بار مئی 2026 میں اینڈرائیڈ پر مبنی لیپ ٹاپ پلیٹ فارم کے طور پر ظاہر کیا گیا جو ایلومینیم او ایس نامی آپریٹنگ سسٹم پر چلتا ہے، اور مکمل لائن اپ ستمبر 2026 میں آیا جس کے پری آرڈر 21 تاریخ سے اور فروخت 4 اکتوبر سے شروع ہوئی۔ لیپ ٹاپ خود بنانے کے بجائے گوگل نے پانچ شراکت داروں کے ساتھ پلیٹ فارم متعارف کرایا: ایسر، ایسس، ڈیل، ایچ پی اور لینووو۔ گوگل بکس جیمنائی اے آئی پر انحصار کرتے ہیں، اینڈرائیڈ فونز سے گہرا تعلق رکھتے ہیں اور اینڈرائیڈ ایپس چلاتے ہیں، اور گوگل نے کہا ہے کہ سستے ماڈلز بعد میں آئیں گے۔"
+   },
+   "features": [
+    {
+     "en": "Android-based laptop platform (Aluminium OS) replacing Chrome OS",
+     "ur": "کروم او ایس کی جگہ اینڈرائیڈ پر مبنی لیپ ٹاپ پلیٹ فارم (ایلومینیم او ایس)"
+    },
+    {
+     "en": "Gemini AI built into the experience",
+     "ur": "تجربے میں شامل جیمنائی اے آئی"
+    },
+    {
+     "en": "Every Googlebook starts at 16 GB of RAM",
+     "ur": "ہر گوگل بک 16 جی بی ریم سے شروع ہوتی ہے"
+    },
+    {
+     "en": "NPU of over 45 TOPS, haptic glass trackpad, up to 14 hours of battery (Google's figure)",
+     "ur": "45 ٹاپس سے زائد NPU، ہیپٹک شیشے کا ٹریک پیڈ، 14 گھنٹے تک بیٹری (گوگل کا دعویٰ)"
+    }
+   ]
+  },
+  {
+   "id": "g_pixeltag",
+   "name": {
+    "en": "Pixel Tag (2026)",
+    "ur": "پکسل ٹیگ (2026)"
+   },
+   "year": 2026,
+   "history": {
+    "en": "Pixel Tag is Google's own item tracker. It went on sale on 11 November 2026 together with the November Pixel Drop, at 29.99 US dollars for one or 99.99 for a four-pack. It attaches to keys, bags or other things you do not want to lose and shows up in Google's Find Hub network, so a nearby Android phone can help you locate it. It works with phones running Android 9 or later.",
+    "ur": "پکسل ٹیگ گوگل کا اپنا اشیاء کا ٹریکر ہے۔ یہ 11 نومبر 2026 کو نومبر پکسل ڈراپ کے ساتھ فروخت کے لیے آیا، ایک کی قیمت 29.99 امریکی ڈالر اور چار کے پیک کی 99.99 ڈالر ہے۔ اسے چابیوں، بیگ یا ان چیزوں پر لگایا جاتا ہے جنہیں آپ کھونا نہیں چاہتے، اور یہ گوگل کے فائنڈ ہب نیٹ ورک میں ظاہر ہوتا ہے تاکہ قریب کا اینڈرائیڈ فون اسے تلاش کرنے میں مدد دے۔ یہ اینڈرائیڈ 9 یا نئے ورژن والے فونز کے ساتھ کام کرتا ہے۔"
+   },
+   "features": [
+    {
+     "en": "Works through Google's Find Hub network",
+     "ur": "گوگل کے فائنڈ ہب نیٹ ورک کے ذریعے کام کرتا ہے"
+    },
+    {
+     "en": "Supports phones on Android 9 or later",
+     "ur": "اینڈرائیڈ 9 یا نئے ورژن والے فونز کو سپورٹ کرتا ہے"
+    },
+    {
+     "en": "Sold singly or as a four-pack",
+     "ur": "ایک یا چار کے پیک میں دستیاب"
+    },
+    {
+     "en": "Ultra Wideband (UWB) shows direction and distance when it is nearby",
+     "ur": "قریب ہونے پر الٹرا وائیڈ بینڈ (UWB) سمت اور فاصلہ دکھاتا ہے"
+    },
+    {
+     "en": "Battery lasts over a year",
+     "ur": "بیٹری ایک سال سے زیادہ چلتی ہے"
+    },
+    {
+     "en": "Slim enough for a wallet, tough enough for bags and keys",
+     "ur": "اتنا پتلا کہ بٹوے میں آ جائے، اور بیگ اور چابیوں کے لیے مضبوط"
+    },
+    {
+     "en": "Find Hub covers more than a billion Android devices",
+     "ur": "فائنڈ ہب 1 ارب سے زیادہ اینڈرائیڈ آلات پر مشتمل ہے"
+    }
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "pixel_1",
+   "name": "Pixel",
+   "gen": "g1",
+   "type": "PHONE",
+   "released": "2016-10-20",
+   "launchApi": 25,
+   "supportEnds": "2019-10",
+   "specs": {
+    "chip": "Snapdragon 821",
+    "ram": "4 GB",
+    "storage": "32 / 128 GB",
+    "display": "5.0\" 1080p AMOLED",
+    "battery": "2,770 mAh",
+    "camera": "12.3 MP rear",
+    "protection": "IP53",
+    "price": "$649"
+   },
+   "faults": [],
+   "latestApi": 29,
+   "officialUrl": "https://www.google.com/search?q=Pixel+site%3Agoogle.com",
+   "officialIsStore": false,
+   "ifixitScore": 7,
+   "ifixitUrl": "https://www.ifixit.com/Device/Google_Pixel",
+   "launch": {
+    "date": "2016-10-04",
+    "event": {
+     "en": "Made by Google 2016",
+     "ur": "میڈ بائی گوگل 2016"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, with Sundar Pichai",
+     "ur": "رِک اوسٹرلوہ، سندر پچائی کے ساتھ"
+    },
+    "query": "Made by Google 2016 event full"
+   }
+  },
+  {
+   "id": "pixel_1_xl",
+   "name": "Pixel XL",
+   "gen": "g1",
+   "type": "PHONE",
+   "released": "2016-10-20",
+   "launchApi": 25,
+   "supportEnds": "2019-10",
+   "specs": {
+    "chip": "Snapdragon 821",
+    "ram": "4 GB",
+    "storage": "32 / 128 GB",
+    "display": "5.5\" 1440p AMOLED",
+    "battery": "3,450 mAh",
+    "camera": "12.3 MP rear",
+    "protection": "IP53",
+    "price": "$769"
+   },
+   "faults": [],
+   "latestApi": 29,
+   "officialUrl": "https://www.google.com/search?q=Pixel+XL+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2016-10-04",
+    "event": {
+     "en": "Made by Google 2016",
+     "ur": "میڈ بائی گوگل 2016"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, with Sundar Pichai",
+     "ur": "رِک اوسٹرلوہ، سندر پچائی کے ساتھ"
+    },
+    "query": "Made by Google 2016 event full"
+   }
+  },
+  {
+   "id": "pixel_2",
+   "name": "Pixel 2",
+   "gen": "g2",
+   "type": "PHONE",
+   "released": "2017-10-19",
+   "launchApi": 26,
+   "supportEnds": "2020-10",
+   "specs": {
+    "chip": "Snapdragon 835",
+    "ram": "4 GB",
+    "storage": "64 / 128 GB",
+    "display": "5.0\" 1080p AMOLED",
+    "battery": "2,700 mAh",
+    "camera": "12.2 MP rear",
+    "protection": "IP67",
+    "price": "$649"
+   },
+   "faults": [],
+   "latestApi": 30,
+   "officialUrl": "https://www.google.com/search?q=Pixel+2+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2017-10-04",
+    "event": {
+     "en": "Made by Google 2017",
+     "ur": "میڈ بائی گوگل 2017"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2017 event full"
+   }
+  },
+  {
+   "id": "pixel_2_xl",
+   "name": "Pixel 2 XL",
+   "gen": "g2",
+   "type": "PHONE",
+   "released": "2017-10-19",
+   "launchApi": 26,
+   "supportEnds": "2020-10",
+   "specs": {
+    "chip": "Snapdragon 835",
+    "ram": "4 GB",
+    "storage": "64 / 128 GB",
+    "display": "6.0\" 1440p P-OLED",
+    "battery": "3,520 mAh",
+    "camera": "12.2 MP rear",
+    "protection": "IP67",
+    "price": "$849"
+   },
+   "faults": [
+    {
+     "en": "Display complaints at launch (colour shift, graininess and early burn-in reports). Google responded with software tweaks and extended the warranty.",
+     "ur": "لانچ کے وقت اسکرین کی شکایات (رنگوں میں تبدیلی، دھندلاہٹ اور جلد برن اِن کی اطلاعات)۔ گوگل نے سافٹ ویئر اصلاحات کیں اور وارنٹی میں توسیع کی۔",
+     "official": true
+    }
+   ],
+   "latestApi": 30,
+   "officialUrl": "https://www.google.com/search?q=Pixel+2+XL+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2017-10-04",
+    "event": {
+     "en": "Made by Google 2017",
+     "ur": "میڈ بائی گوگل 2017"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2017 event full"
+   }
+  },
+  {
+   "id": "pixel_3",
+   "name": "Pixel 3",
+   "gen": "g3",
+   "type": "PHONE",
+   "released": "2018-10-18",
+   "launchApi": 28,
+   "supportEnds": "2021-10",
+   "specs": {
+    "chip": "Snapdragon 845",
+    "ram": "4 GB",
+    "storage": "64 / 128 GB",
+    "display": "5.5\" 1080p OLED",
+    "battery": "2,915 mAh",
+    "camera": "12.2 MP rear + dual front",
+    "protection": "IP68",
+    "price": "$799"
+   },
+   "faults": [],
+   "latestApi": 31,
+   "officialUrl": "https://www.google.com/search?q=Pixel+3+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2018-10-09",
+    "event": {
+     "en": "Made by Google 2018",
+     "ur": "میڈ بائی گوگل 2018"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2018 event full"
+   }
+  },
+  {
+   "id": "pixel_3_xl",
+   "name": "Pixel 3 XL",
+   "gen": "g3",
+   "type": "PHONE",
+   "released": "2018-10-18",
+   "launchApi": 28,
+   "supportEnds": "2021-10",
+   "specs": {
+    "chip": "Snapdragon 845",
+    "ram": "4 GB",
+    "storage": "64 / 128 GB",
+    "display": "6.3\" 1440p OLED (notch)",
+    "battery": "3,430 mAh",
+    "camera": "12.2 MP rear + dual front",
+    "protection": "IP68",
+    "price": "$899"
+   },
+   "faults": [],
+   "latestApi": 31,
+   "officialUrl": "https://www.google.com/search?q=Pixel+3+XL+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2018-10-09",
+    "event": {
+     "en": "Made by Google 2018",
+     "ur": "میڈ بائی گوگل 2018"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2018 event full"
+   }
+  },
+  {
+   "id": "pixel_3a",
+   "name": "Pixel 3a",
+   "gen": "g3a",
+   "type": "PHONE",
+   "released": "2019-05-07",
+   "launchApi": 28,
+   "supportEnds": "2022-05",
+   "specs": {
+    "chip": "Snapdragon 670",
+    "ram": "4 GB",
+    "storage": "64 GB",
+    "display": "5.6\" 1080p OLED",
+    "battery": "3,000 mAh",
+    "camera": "12.2 MP rear",
+    "price": "$399"
+   },
+   "faults": [],
+   "latestApi": 31,
+   "officialUrl": "https://www.google.com/search?q=Pixel+3a+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2019-05-07",
+    "event": {
+     "en": "Google I/O 2019 (launch announcement)",
+     "ur": "گوگل آئی/او 2019 (اجرا کا اعلان)"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Announced by Google",
+     "ur": "گوگل کی طرف سے اعلان"
+    },
+    "query": "Google Pixel 3a launch video"
+   }
+  },
+  {
+   "id": "pixel_3a_xl",
+   "name": "Pixel 3a XL",
+   "gen": "g3a",
+   "type": "PHONE",
+   "released": "2019-05-07",
+   "launchApi": 28,
+   "supportEnds": "2022-05",
+   "specs": {
+    "chip": "Snapdragon 670",
+    "ram": "4 GB",
+    "storage": "64 GB",
+    "display": "6.0\" 1080p OLED",
+    "battery": "3,700 mAh",
+    "camera": "12.2 MP rear",
+    "price": "$479"
+   },
+   "faults": [],
+   "latestApi": 31,
+   "officialUrl": "https://www.google.com/search?q=Pixel+3a+XL+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2019-05-07",
+    "event": {
+     "en": "Google I/O 2019 (launch announcement)",
+     "ur": "گوگل آئی/او 2019 (اجرا کا اعلان)"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Announced by Google",
+     "ur": "گوگل کی طرف سے اعلان"
+    },
+    "query": "Google Pixel 3a launch video"
+   }
+  },
+  {
+   "id": "pixel_4",
+   "name": "Pixel 4",
+   "gen": "g4",
+   "type": "PHONE",
+   "released": "2019-10-24",
+   "launchApi": 29,
+   "supportEnds": "2022-10",
+   "specs": {
+    "chip": "Snapdragon 855",
+    "ram": "6 GB",
+    "storage": "64 / 128 GB",
+    "display": "5.7\" 1080p OLED, 90 Hz",
+    "battery": "2,800 mAh",
+    "camera": "12.2 MP + 16 MP telephoto",
+    "protection": "IP68",
+    "price": "$799"
+   },
+   "faults": [],
+   "latestApi": 33,
+   "officialUrl": "https://www.google.com/search?q=Pixel+4+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2019-10-15",
+    "event": {
+     "en": "Made by Google 2019",
+     "ur": "میڈ بائی گوگل 2019"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2019 event full"
+   }
+  },
+  {
+   "id": "pixel_4_xl",
+   "name": "Pixel 4 XL",
+   "gen": "g4",
+   "type": "PHONE",
+   "released": "2019-10-24",
+   "launchApi": 29,
+   "supportEnds": "2022-10",
+   "specs": {
+    "chip": "Snapdragon 855",
+    "ram": "6 GB",
+    "storage": "64 / 128 GB",
+    "display": "6.3\" 1440p OLED, 90 Hz",
+    "battery": "3,700 mAh",
+    "camera": "12.2 MP + 16 MP telephoto",
+    "protection": "IP68",
+    "price": "$899"
+   },
+   "faults": [],
+   "latestApi": 33,
+   "officialUrl": "https://www.google.com/search?q=Pixel+4+XL+site%3Agoogle.com",
+   "officialIsStore": false,
+   "ifixitScore": 4,
+   "ifixitUrl": "https://www.ifixit.com/Device/Google_Pixel_4_XL",
+   "launch": {
+    "date": "2019-10-15",
+    "event": {
+     "en": "Made by Google 2019",
+     "ur": "میڈ بائی گوگل 2019"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2019 event full"
+   }
+  },
+  {
+   "id": "pixel_4a",
+   "name": "Pixel 4a",
+   "gen": "g4a",
+   "type": "PHONE",
+   "released": "2020-08-20",
+   "launchApi": 29,
+   "supportEnds": "2023-08",
+   "specs": {
+    "chip": "Snapdragon 730G",
+    "ram": "6 GB",
+    "storage": "128 GB",
+    "display": "5.81\" 1080p OLED",
+    "battery": "3,140 mAh",
+    "camera": "12.2 MP rear",
+    "price": "$349"
+   },
+   "faults": [
+    {
+     "en": "Battery stability problem: in January 2025 Google pushed a mandatory update that limits battery capacity and charging on affected units, and offered a free battery replacement or compensation.",
+     "ur": "بیٹری کے استحکام کا مسئلہ: جنوری 2025 میں گوگل نے لازمی اپ ڈیٹ جاری کی جو متاثرہ فونز میں بیٹری کی گنجائش اور چارجنگ محدود کرتی ہے، اور مفت بیٹری تبدیلی یا معاوضہ پیش کیا۔",
+     "official": true
+    }
+   ],
+   "latestApi": 33,
+   "officialUrl": "https://www.google.com/search?q=Pixel+4a+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2020-08-03",
+    "event": {
+     "en": "Pixel 4a announcement",
+     "ur": "پکسل 4a کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced online by Google (blog post and video, no live stage event)",
+     "ur": "گوگل نے آن لائن اعلان کیا (بلاگ پوسٹ اور ویڈیو، براہ راست اسٹیج تقریب نہیں)"
+    },
+    "query": "Google Pixel 4a introduction video"
+   }
+  },
+  {
+   "id": "pixel_4a_5g",
+   "name": "Pixel 4a (5G)",
+   "gen": "g4a",
+   "type": "PHONE",
+   "released": "2020-11-05",
+   "launchApi": 30,
+   "supportEnds": "2023-11",
+   "specs": {
+    "chip": "Snapdragon 765G",
+    "ram": "6 GB",
+    "storage": "128 GB",
+    "display": "6.2\" 1080p OLED",
+    "battery": "3,885 mAh",
+    "camera": "12.2 MP + 16 MP ultrawide",
+    "price": "$499"
+   },
+   "faults": [],
+   "latestApi": 33,
+   "officialUrl": "https://www.google.com/search?q=Pixel+4a+(5G)+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2020-09-30",
+    "event": {
+     "en": "Launch Night In (online event)",
+     "ur": "لانچ نائٹ اِن (آن لائن تقریب)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Google Launch Night In 2020 Pixel 5 event"
+   }
+  },
+  {
+   "id": "pixel_5",
+   "name": "Pixel 5",
+   "gen": "g5",
+   "type": "PHONE",
+   "released": "2020-10-15",
+   "launchApi": 30,
+   "supportEnds": "2023-10",
+   "specs": {
+    "chip": "Snapdragon 765G",
+    "ram": "8 GB",
+    "storage": "128 GB",
+    "display": "6.0\" 1080p OLED, 90 Hz",
+    "battery": "4,080 mAh",
+    "camera": "12.2 MP + 16 MP ultrawide",
+    "protection": "IP68",
+    "price": "$699"
+   },
+   "faults": [],
+   "latestApi": 33,
+   "officialUrl": "https://www.google.com/search?q=Pixel+5+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2020-09-30",
+    "event": {
+     "en": "Launch Night In (online event)",
+     "ur": "لانچ نائٹ اِن (آن لائن تقریب)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Google Launch Night In 2020 Pixel 5 event"
+   }
+  },
+  {
+   "id": "pixel_5a",
+   "name": "Pixel 5a (5G)",
+   "gen": "g5",
+   "type": "PHONE",
+   "released": "2021-08-26",
+   "launchApi": 30,
+   "supportEnds": "2024-08",
+   "specs": {
+    "chip": "Snapdragon 765G",
+    "ram": "6 GB",
+    "storage": "128 GB",
+    "display": "6.34\" 1080p OLED",
+    "battery": "4,680 mAh",
+    "camera": "12.2 MP + 16 MP ultrawide",
+    "protection": "IP67",
+    "price": "$449"
+   },
+   "faults": [],
+   "latestApi": 34,
+   "officialUrl": "https://www.google.com/search?q=Pixel+5a+(5G)+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2021-08-17",
+    "event": {
+     "en": "Pixel 5a (5G) announcement",
+     "ur": "پکسل 5a (5G) کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced online by Google (blog post and video, no live stage event)",
+     "ur": "گوگل نے آن لائن اعلان کیا (بلاگ پوسٹ اور ویڈیو، براہ راست اسٹیج تقریب نہیں)"
+    },
+    "query": "Google Pixel 5a 5G introduction video"
+   }
+  },
+  {
+   "id": "pixel_6",
+   "name": "Pixel 6",
+   "gen": "g6",
+   "type": "PHONE",
+   "released": "2021-10-28",
+   "launchApi": 31,
+   "supportEnds": "2026-10",
+   "specs": {
+    "chip": "Google Tensor",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.4\" 1080p AMOLED, 90 Hz",
+    "battery": "4,614 mAh",
+    "camera": "50 MP + 12 MP ultrawide",
+    "protection": "IP68",
+    "price": "$599"
+   },
+   "faults": [
+    {
+     "en": "Slow or unreliable in-display fingerprint sensor at launch. Google blamed enhanced security algorithms and improved it with updates.",
+     "ur": "لانچ کے وقت اسکرین کے اندر لگا فنگر پرنٹ سینسر سست یا ناقابل اعتماد تھا۔ گوگل نے اس کی وجہ بہتر سکیورٹی الگورتھم بتائی اور اپ ڈیٹس سے بہتری کی۔",
+     "official": false
+    },
+    {
+     "en": "Early connectivity (mobile data / Wi-Fi) and display bugs reported on the series.",
+     "ur": "اس سلسلے میں ابتدائی طور پر کنیکٹیویٹی (موبائل ڈیٹا / وائی فائی) اور اسکرین کی خرابیوں کی اطلاعات ملیں۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_6",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2021-10-19",
+    "event": {
+     "en": "Pixel Fall Launch 2021",
+     "ur": "پکسل فال لانچ 2021"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Pixel Fall Launch 2021 Pixel 6 event"
+   }
+  },
+  {
+   "id": "pixel_6_pro",
+   "name": "Pixel 6 Pro",
+   "gen": "g6",
+   "type": "PHONE",
+   "released": "2021-10-28",
+   "launchApi": 31,
+   "supportEnds": "2026-10",
+   "specs": {
+    "chip": "Google Tensor",
+    "ram": "12 GB",
+    "storage": "128 / 256 / 512 GB",
+    "display": "6.71\" 1440p LTPO, 120 Hz",
+    "battery": "5,003 mAh",
+    "camera": "50 MP + 12 MP ultrawide + 48 MP 4x telephoto",
+    "protection": "IP68",
+    "price": "$899"
+   },
+   "faults": [
+    {
+     "en": "Slow or unreliable in-display fingerprint sensor at launch. Google blamed enhanced security algorithms and improved it with updates.",
+     "ur": "لانچ کے وقت اسکرین کے اندر لگا فنگر پرنٹ سینسر سست یا ناقابل اعتماد تھا۔ گوگل نے اس کی وجہ بہتر سکیورٹی الگورتھم بتائی اور اپ ڈیٹس سے بہتری کی۔",
+     "official": false
+    },
+    {
+     "en": "Early connectivity (mobile data / Wi-Fi) and display bugs reported on the series.",
+     "ur": "اس سلسلے میں ابتدائی طور پر کنیکٹیویٹی (موبائل ڈیٹا / وائی فائی) اور اسکرین کی خرابیوں کی اطلاعات ملیں۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_6_pro",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2021-10-19",
+    "event": {
+     "en": "Pixel Fall Launch 2021",
+     "ur": "پکسل فال لانچ 2021"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Pixel Fall Launch 2021 Pixel 6 event"
+   }
+  },
+  {
+   "id": "pixel_6a",
+   "name": "Pixel 6a",
+   "gen": "g6a",
+   "type": "PHONE",
+   "released": "2022-07-28",
+   "launchApi": 31,
+   "supportEnds": "2027-07",
+   "specs": {
+    "chip": "Google Tensor",
+    "ram": "6 GB",
+    "storage": "128 GB",
+    "display": "6.1\" 1080p OLED",
+    "battery": "4,410 mAh",
+    "camera": "12.2 MP + 12 MP ultrawide",
+    "protection": "IP67",
+    "price": "$449"
+   },
+   "faults": [
+    {
+     "en": "Battery overheating risk: after reports of overheating, Google pushed a mandatory update from July 8, 2025 that limits charging on affected units, with free battery replacement from July 21, 2025 or up to $150 compensation.",
+     "ur": "بیٹری کے زیادہ گرم ہونے کا خطرہ: گرم ہونے کی اطلاعات کے بعد گوگل نے 8 جولائی 2025 سے لازمی اپ ڈیٹ جاری کی جو متاثرہ فونز میں چارجنگ محدود کرتی ہے۔ 21 جولائی 2025 سے مفت بیٹری تبدیلی یا 150 ڈالر تک معاوضہ دستیاب ہے۔",
+     "official": true
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_6a",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2022-05-11",
+    "event": {
+     "en": "Google I/O 2022",
+     "ur": "گوگل آئی/او 2022"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Google I/O 2022 Pixel 6a keynote"
+   }
+  },
+  {
+   "id": "pixel_7",
+   "name": "Pixel 7",
+   "gen": "g7",
+   "type": "PHONE",
+   "released": "2022-10-13",
+   "launchApi": 33,
+   "supportEnds": "2027-10",
+   "specs": {
+    "chip": "Google Tensor G2",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.3\" 1080p OLED, 90 Hz",
+    "battery": "4,355 mAh",
+    "camera": "50 MP + 12 MP ultrawide",
+    "protection": "IP68",
+    "price": "$599"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_7",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2022-10-06",
+    "event": {
+     "en": "Made by Google 2022",
+     "ur": "میڈ بائی گوگل 2022"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2022 event full"
+   }
+  },
+  {
+   "id": "pixel_7_pro",
+   "name": "Pixel 7 Pro",
+   "gen": "g7",
+   "type": "PHONE",
+   "released": "2022-10-13",
+   "launchApi": 33,
+   "supportEnds": "2027-10",
+   "specs": {
+    "chip": "Google Tensor G2",
+    "ram": "12 GB",
+    "storage": "128 / 256 / 512 GB",
+    "display": "6.7\" 1440p LTPO, 120 Hz",
+    "battery": "5,000 mAh",
+    "camera": "50 MP + 12 MP ultrawide + 48 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$899"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_7_pro",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2022-10-06",
+    "event": {
+     "en": "Made by Google 2022",
+     "ur": "میڈ بائی گوگل 2022"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2022 event full"
+   }
+  },
+  {
+   "id": "pixel_7a",
+   "name": "Pixel 7a",
+   "gen": "g7a",
+   "type": "PHONE",
+   "released": "2023-05-10",
+   "launchApi": 33,
+   "supportEnds": "2028-05",
+   "specs": {
+    "chip": "Google Tensor G2",
+    "ram": "8 GB",
+    "storage": "128 GB",
+    "display": "6.1\" 1080p OLED, 90 Hz",
+    "battery": "4,385 mAh",
+    "camera": "64 MP + 13 MP ultrawide",
+    "protection": "IP67",
+    "price": "$499"
+   },
+   "faults": [
+    {
+     "en": "Swollen battery reports: Google opened a repair and compensation programme for affected Pixel 7a units in April 2025.",
+     "ur": "بیٹری پھولنے کی اطلاعات: اپریل 2025 میں گوگل نے متاثرہ پکسل 7a کے لیے مرمت اور معاوضے کا پروگرام شروع کیا۔",
+     "official": true
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_7a",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2023-05-10",
+    "event": {
+     "en": "Google I/O 2023",
+     "ur": "گوگل آئی/او 2023"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Google I/O 2023 Pixel Fold Pixel Tablet Pixel 7a"
+   }
+  },
+  {
+   "id": "pixel_fold",
+   "name": "Pixel Fold",
+   "gen": "gfold",
+   "type": "FOLDABLE",
+   "released": "2023-06-27",
+   "launchApi": 33,
+   "supportEnds": "2028-06",
+   "specs": {
+    "chip": "Google Tensor G2",
+    "ram": "12 GB",
+    "storage": "256 / 512 GB",
+    "display": "7.6\" 120 Hz inner, 5.8\" outer",
+    "battery": "4,821 mAh",
+    "camera": "48 MP + 10.8 MP ultrawide + 10.8 MP 5x telephoto",
+    "protection": "IPX8",
+    "price": "$1,799"
+   },
+   "faults": [
+    {
+     "en": "Inner display failures reported soon after launch: debris in the gutter, peeling screen protector, dents and a pink line on some units.",
+     "ur": "لانچ کے فوراً بعد اندرونی اسکرین کی خرابیاں رپورٹ ہوئیں: کناروں میں گرد، اسکرین پروٹیکٹر اکھڑنا، ابھار اور بعض فونز میں گلابی لکیر۔",
+     "official": false
+    },
+    {
+     "en": "Some owners reported a popping noise from the hinge when opening the phone.",
+     "ur": "بعض صارفین نے فون کھولتے وقت قبضے سے ٹک ٹک کی آواز کی شکایت کی۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_fold",
+   "officialIsStore": true,
+   "ifixitScore": 3,
+   "ifixitUrl": "https://www.ifixit.com/Device/Google_Pixel_Fold",
+   "launch": {
+    "date": "2023-05-10",
+    "event": {
+     "en": "Google I/O 2023",
+     "ur": "گوگل آئی/او 2023"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Google I/O 2023 Pixel Fold Pixel Tablet Pixel 7a"
+   }
+  },
+  {
+   "id": "pixel_tablet",
+   "name": "Pixel Tablet",
+   "gen": "gtablet",
+   "type": "TABLET",
+   "released": "2023-06-20",
+   "launchApi": 33,
+   "supportEnds": "2028-06",
+   "specs": {
+    "chip": "Google Tensor G2",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "10.95\" 2560x1600 LCD",
+    "battery": "27 Wh",
+    "camera": "8 MP front and rear",
+    "price": "$499 (with dock)"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_tablet",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2023-05-10",
+    "event": {
+     "en": "Google I/O 2023",
+     "ur": "گوگل آئی/او 2023"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Google I/O 2023 Pixel Fold Pixel Tablet Pixel 7a"
+   }
+  },
+  {
+   "id": "pixel_8",
+   "name": "Pixel 8",
+   "gen": "g8",
+   "type": "PHONE",
+   "released": "2023-10-12",
+   "launchApi": 34,
+   "supportEnds": "2030-10",
+   "specs": {
+    "chip": "Google Tensor G3",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.2\" 1080p OLED, 120 Hz",
+    "battery": "4,575 mAh",
+    "camera": "50 MP + 12 MP ultrawide",
+    "protection": "IP68",
+    "price": "$699"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_8",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2023-10-04",
+    "event": {
+     "en": "Made by Google 2023",
+     "ur": "میڈ بائی گوگل 2023"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2023 event full"
+   }
+  },
+  {
+   "id": "pixel_8_pro",
+   "name": "Pixel 8 Pro",
+   "gen": "g8",
+   "type": "PHONE",
+   "released": "2023-10-12",
+   "launchApi": 34,
+   "supportEnds": "2030-10",
+   "specs": {
+    "chip": "Google Tensor G3",
+    "ram": "12 GB",
+    "storage": "128 / 256 / 512 GB / 1 TB",
+    "display": "6.7\" 1344x2992 LTPO, 120 Hz",
+    "battery": "5,050 mAh",
+    "camera": "50 MP + 48 MP ultrawide + 48 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$999"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_8_pro",
+   "officialIsStore": true,
+   "ifixitScore": 6,
+   "ifixitUrl": "https://www.ifixit.com/Device/Google_Pixel_8_Pro",
+   "launch": {
+    "date": "2023-10-04",
+    "event": {
+     "en": "Made by Google 2023",
+     "ur": "میڈ بائی گوگل 2023"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2023 event full"
+   }
+  },
+  {
+   "id": "pixel_8a",
+   "name": "Pixel 8a",
+   "gen": "g8a",
+   "type": "PHONE",
+   "released": "2024-05-14",
+   "launchApi": 34,
+   "supportEnds": "2031-05",
+   "specs": {
+    "chip": "Google Tensor G3",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.1\" 1080p OLED, 120 Hz",
+    "battery": "4,492 mAh",
+    "camera": "64 MP + 13 MP ultrawide",
+    "protection": "IP67",
+    "price": "$499"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_8a",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2024-05-07",
+    "event": {
+     "en": "Pixel 8a announcement",
+     "ur": "پکسل 8a کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced online by Google (blog post and video, no live stage event)",
+     "ur": "گوگل نے آن لائن اعلان کیا (بلاگ پوسٹ اور ویڈیو، براہ راست اسٹیج تقریب نہیں)"
+    },
+    "query": "Google Pixel 8a introduction video"
+   }
+  },
+  {
+   "id": "pixel_9",
+   "name": "Pixel 9",
+   "gen": "g9",
+   "type": "PHONE",
+   "released": "2024-08-22",
+   "launchApi": 34,
+   "supportEnds": "2031-08",
+   "specs": {
+    "chip": "Google Tensor G4",
+    "ram": "12 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.3\" 1080p Actua OLED, 120 Hz",
+    "battery": "4,700 mAh",
+    "camera": "50 MP + 48 MP ultrawide",
+    "protection": "IP68",
+    "price": "$799"
+   },
+   "faults": [
+    {
+     "en": "Some owners reported the fingerprint sensor stopping after the March 2025 update, and inconsistent auto-brightness. These were software-side reports and were not announced as a hardware fault.",
+     "ur": "کچھ صارفین نے مارچ 2025 کی اپ ڈیٹ کے بعد فنگر پرنٹ سینسر کے رک جانے اور آٹو برائٹنس کے غیر مستقل ہونے کی اطلاع دی۔ یہ سافٹ ویئر سے متعلق شکایات تھیں اور انہیں ہارڈ ویئر کی خرابی کے طور پر اعلان نہیں کیا گیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_9",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2024-08-13",
+    "event": {
+     "en": "Made by Google 2024",
+     "ur": "میڈ بائی گوگل 2024"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2024 event full"
+   }
+  },
+  {
+   "id": "pixel_9_pro",
+   "name": "Pixel 9 Pro",
+   "gen": "g9",
+   "type": "PHONE",
+   "released": "2024-09-04",
+   "launchApi": 34,
+   "supportEnds": "2031-09",
+   "specs": {
+    "chip": "Google Tensor G4",
+    "ram": "16 GB",
+    "storage": "128 / 256 / 512 GB / 1 TB",
+    "display": "6.3\" LTPO OLED, 120 Hz",
+    "battery": "4,700 mAh",
+    "camera": "50 MP + 48 MP ultrawide + 48 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$999"
+   },
+   "faults": [
+    {
+     "en": "Google opened an Extended Repair Program for display problems (a flickering screen or a full-height line) on the Pixel 9 Pro, 9 Pro XL and 9 Pro Fold.",
+     "ur": "گوگل نے پکسل 9 پرو، 9 پرو ایکس ایل اور 9 پرو فولڈ کی اسکرین کی خرابیوں (جھلملاہٹ یا مکمل اونچائی کی لکیر) کے لیے توسیعی مرمتی پروگرام شروع کیا۔",
+     "official": true
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_9_pro",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2024-08-13",
+    "event": {
+     "en": "Made by Google 2024",
+     "ur": "میڈ بائی گوگل 2024"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2024 event full"
+   }
+  },
+  {
+   "id": "pixel_9_pro_xl",
+   "name": "Pixel 9 Pro XL",
+   "gen": "g9",
+   "type": "PHONE",
+   "released": "2024-08-22",
+   "launchApi": 34,
+   "supportEnds": "2031-08",
+   "specs": {
+    "chip": "Google Tensor G4",
+    "ram": "16 GB",
+    "storage": "128 / 256 / 512 GB / 1 TB",
+    "display": "6.8\" LTPO OLED, 120 Hz",
+    "battery": "5,060 mAh",
+    "camera": "50 MP + 48 MP ultrawide + 48 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$1,099"
+   },
+   "faults": [
+    {
+     "en": "Google opened an Extended Repair Program for display problems (a flickering screen or a full-height line) on the Pixel 9 Pro, 9 Pro XL and 9 Pro Fold.",
+     "ur": "گوگل نے پکسل 9 پرو، 9 پرو ایکس ایل اور 9 پرو فولڈ کی اسکرین کی خرابیوں (جھلملاہٹ یا مکمل اونچائی کی لکیر) کے لیے توسیعی مرمتی پروگرام شروع کیا۔",
+     "official": true
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_9_pro_xl",
+   "officialIsStore": true,
+   "ifixitScore": 5,
+   "ifixitUrl": "https://www.ifixit.com/Device/Google_Pixel_9_Pro_XL",
+   "launch": {
+    "date": "2024-08-13",
+    "event": {
+     "en": "Made by Google 2024",
+     "ur": "میڈ بائی گوگل 2024"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2024 event full"
+   }
+  },
+  {
+   "id": "pixel_9_pro_fold",
+   "name": "Pixel 9 Pro Fold",
+   "gen": "g9fold",
+   "type": "FOLDABLE",
+   "released": "2024-09-04",
+   "launchApi": 34,
+   "supportEnds": "2031-09",
+   "specs": {
+    "chip": "Google Tensor G4",
+    "ram": "16 GB",
+    "storage": "256 / 512 GB",
+    "display": "8.0\" inner 120 Hz, 6.3\" outer",
+    "battery": "4,650 mAh",
+    "camera": "48 MP + 10.5 MP ultrawide + 10.8 MP 5x telephoto",
+    "protection": "IPX8",
+    "price": "$1,799"
+   },
+   "faults": [
+    {
+     "en": "The glossy plastic around the inner display picks up marks and scratches quickly, according to long-term reviewers.",
+     "ur": "طویل مدتی جائزہ نگاروں کے مطابق اندرونی اسکرین کے گرد چمکدار پلاسٹک پر نشانات اور خراشیں جلدی پڑ جاتی ہیں۔",
+     "official": false
+    },
+    {
+     "en": "Google opened an Extended Repair Program for display problems (a flickering screen or a full-height line) on the Pixel 9 Pro, 9 Pro XL and 9 Pro Fold.",
+     "ur": "گوگل نے پکسل 9 پرو، 9 پرو ایکس ایل اور 9 پرو فولڈ کی اسکرین کی خرابیوں (جھلملاہٹ یا مکمل اونچائی کی لکیر) کے لیے توسیعی مرمتی پروگرام شروع کیا۔",
+     "official": true
+    },
+    {
+     "en": "A question-mark icon beside the battery was reported on Pixel 9 Pro Fold and 10 Pro Fold units. A reboot clears it for most people; Google had not publicly acknowledged it.",
+     "ur": "پکسل 9 پرو فولڈ اور 10 پرو فولڈ پر بیٹری کے ساتھ سوالیہ نشان کی علامت کی اطلاع ملی۔ زیادہ تر صارفین کے لیے ری بوٹ سے ٹھیک ہو جاتی ہے؛ گوگل نے اسے عوامی طور پر تسلیم نہیں کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_9_pro_fold",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2024-08-13",
+    "event": {
+     "en": "Made by Google 2024",
+     "ur": "میڈ بائی گوگل 2024"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2024 event full"
+   }
+  },
+  {
+   "id": "pixel_9a",
+   "name": "Pixel 9a",
+   "gen": "g9a",
+   "type": "PHONE",
+   "released": "2025-04-10",
+   "launchApi": 35,
+   "supportEnds": "2032-04",
+   "specs": {
+    "chip": "Google Tensor G4",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.3\" 1080p Actua OLED, 120 Hz",
+    "battery": "5,100 mAh",
+    "camera": "48 MP + 13 MP ultrawide",
+    "protection": "IP68",
+    "price": "$499"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_9a",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2025-03-19",
+    "event": {
+     "en": "Pixel 9a announcement",
+     "ur": "پکسل 9a کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced online by Google (blog post and video, no live stage event)",
+     "ur": "گوگل نے آن لائن اعلان کیا (بلاگ پوسٹ اور ویڈیو، براہ راست اسٹیج تقریب نہیں)"
+    },
+    "query": "Google Pixel 9a introduction video"
+   }
+  },
+  {
+   "id": "pixel_10",
+   "name": "Pixel 10",
+   "gen": "g10",
+   "type": "PHONE",
+   "released": "2025-08-28",
+   "launchApi": 36,
+   "supportEnds": "2032-08",
+   "specs": {
+    "chip": "Google Tensor G5",
+    "ram": "12 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.3\" 1080p Actua OLED, 120 Hz",
+    "battery": "4,970 mAh",
+    "camera": "48 MP + 13 MP ultrawide + 10.8 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$799"
+   },
+   "faults": [
+    {
+     "en": "Early software bugs on Pixel 10 phones, including gaming-app crashes, Wi-Fi / Bluetooth toggle problems and crashes while installing or updating apps. Google addressed them in Android 17 QPR1 (September 2026).",
+     "ur": "پکسل 10 فونز میں ابتدائی سافٹ ویئر خرابیاں، جن میں گیمنگ ایپس کا کریش ہونا، وائی فائی / بلوٹوتھ بند کھولنے کے مسائل اور ایپس انسٹال یا اپ ڈیٹ کرتے وقت کریش شامل ہیں۔ گوگل نے انہیں اینڈرائیڈ 17 QPR1 (ستمبر 2026) میں دور کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_10",
+   "officialIsStore": true,
+   "ifixitScore": 6,
+   "ifixitUrl": "https://www.ifixit.com/Device/Google_Pixel_10",
+   "ifixitNote": "provisional",
+   "launch": {
+    "date": "2025-08-20",
+    "event": {
+     "en": "Made by Google 2025",
+     "ur": "میڈ بائی گوگل 2025"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, with host Jimmy Fallon",
+     "ur": "رِک اوسٹرلوہ، میزبان جمی فیلن کے ساتھ"
+    },
+    "query": "Made by Google 2025 event full Pixel 10"
+   }
+  },
+  {
+   "id": "pixel_10_pro",
+   "name": "Pixel 10 Pro",
+   "gen": "g10",
+   "type": "PHONE",
+   "released": "2025-08-28",
+   "launchApi": 36,
+   "supportEnds": "2032-08",
+   "specs": {
+    "chip": "Google Tensor G5",
+    "ram": "16 GB",
+    "storage": "128 / 256 / 512 GB / 1 TB",
+    "display": "6.3\" LTPO OLED, 120 Hz",
+    "battery": "4,870 mAh",
+    "camera": "50 MP + 48 MP ultrawide + 48 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$999"
+   },
+   "faults": [
+    {
+     "en": "Early software bugs on Pixel 10 phones, including gaming-app crashes, Wi-Fi / Bluetooth toggle problems and crashes while installing or updating apps. Google addressed them in Android 17 QPR1 (September 2026).",
+     "ur": "پکسل 10 فونز میں ابتدائی سافٹ ویئر خرابیاں، جن میں گیمنگ ایپس کا کریش ہونا، وائی فائی / بلوٹوتھ بند کھولنے کے مسائل اور ایپس انسٹال یا اپ ڈیٹ کرتے وقت کریش شامل ہیں۔ گوگل نے انہیں اینڈرائیڈ 17 QPR1 (ستمبر 2026) میں دور کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_10_pro",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2025-08-20",
+    "event": {
+     "en": "Made by Google 2025",
+     "ur": "میڈ بائی گوگل 2025"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, with host Jimmy Fallon",
+     "ur": "رِک اوسٹرلوہ، میزبان جمی فیلن کے ساتھ"
+    },
+    "query": "Made by Google 2025 event full Pixel 10"
+   }
+  },
+  {
+   "id": "pixel_10_pro_xl",
+   "name": "Pixel 10 Pro XL",
+   "gen": "g10",
+   "type": "PHONE",
+   "released": "2025-08-28",
+   "launchApi": 36,
+   "supportEnds": "2032-08",
+   "specs": {
+    "chip": "Google Tensor G5",
+    "ram": "16 GB",
+    "storage": "256 / 512 GB / 1 TB",
+    "display": "6.8\" LTPO OLED, 120 Hz",
+    "battery": "5,200 mAh",
+    "camera": "50 MP + 48 MP ultrawide + 48 MP 5x telephoto",
+    "protection": "IP68",
+    "price": "$1,199"
+   },
+   "faults": [
+    {
+     "en": "Early software bugs on Pixel 10 phones, including gaming-app crashes, Wi-Fi / Bluetooth toggle problems and crashes while installing or updating apps. Google addressed them in Android 17 QPR1 (September 2026).",
+     "ur": "پکسل 10 فونز میں ابتدائی سافٹ ویئر خرابیاں، جن میں گیمنگ ایپس کا کریش ہونا، وائی فائی / بلوٹوتھ بند کھولنے کے مسائل اور ایپس انسٹال یا اپ ڈیٹ کرتے وقت کریش شامل ہیں۔ گوگل نے انہیں اینڈرائیڈ 17 QPR1 (ستمبر 2026) میں دور کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_10_pro_xl",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2025-08-20",
+    "event": {
+     "en": "Made by Google 2025",
+     "ur": "میڈ بائی گوگل 2025"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, with host Jimmy Fallon",
+     "ur": "رِک اوسٹرلوہ، میزبان جمی فیلن کے ساتھ"
+    },
+    "query": "Made by Google 2025 event full Pixel 10"
+   }
+  },
+  {
+   "id": "pixel_10_pro_fold",
+   "name": "Pixel 10 Pro Fold",
+   "gen": "g10fold",
+   "type": "FOLDABLE",
+   "released": "2025-10-09",
+   "launchApi": 36,
+   "supportEnds": "2032-10",
+   "specs": {
+    "chip": "Google Tensor G5",
+    "ram": "16 GB",
+    "storage": "256 / 512 GB / 1 TB",
+    "display": "8\" inner 120 Hz, 6.4\" outer",
+    "battery": "5,015 mAh",
+    "protection": "IP68",
+    "price": "$1,799"
+   },
+   "faults": [
+    {
+     "en": "Early software bugs on Pixel 10 phones, including gaming-app crashes, Wi-Fi / Bluetooth toggle problems and crashes while installing or updating apps. Google addressed them in Android 17 QPR1 (September 2026).",
+     "ur": "پکسل 10 فونز میں ابتدائی سافٹ ویئر خرابیاں، جن میں گیمنگ ایپس کا کریش ہونا، وائی فائی / بلوٹوتھ بند کھولنے کے مسائل اور ایپس انسٹال یا اپ ڈیٹ کرتے وقت کریش شامل ہیں۔ گوگل نے انہیں اینڈرائیڈ 17 QPR1 (ستمبر 2026) میں دور کیا۔",
+     "official": false
+    },
+    {
+     "en": "A question-mark icon beside the battery was reported on Pixel 9 Pro Fold and 10 Pro Fold units. A reboot clears it for most people; Google had not publicly acknowledged it.",
+     "ur": "پکسل 9 پرو فولڈ اور 10 پرو فولڈ پر بیٹری کے ساتھ سوالیہ نشان کی علامت کی اطلاع ملی۔ زیادہ تر صارفین کے لیے ری بوٹ سے ٹھیک ہو جاتی ہے؛ گوگل نے اسے عوامی طور پر تسلیم نہیں کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_10_pro_fold",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2025-08-20",
+    "event": {
+     "en": "Made by Google 2025",
+     "ur": "میڈ بائی گوگل 2025"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, with host Jimmy Fallon",
+     "ur": "رِک اوسٹرلوہ، میزبان جمی فیلن کے ساتھ"
+    },
+    "query": "Made by Google 2025 event full Pixel 10"
+   }
+  },
+  {
+   "id": "pixel_10a",
+   "name": "Pixel 10a",
+   "gen": "g10a",
+   "type": "PHONE",
+   "released": "2026-03-05",
+   "launchApi": 36,
+   "supportEnds": "2033-03",
+   "specs": {
+    "chip": "Google Tensor G4",
+    "ram": "8 GB",
+    "storage": "128 / 256 GB",
+    "display": "6.3\" 1080p pOLED, 60-120 Hz",
+    "battery": "5,100 mAh",
+    "camera": "48 MP + 13 MP ultrawide",
+    "protection": "IP68",
+    "price": "$499"
+   },
+   "faults": [
+    {
+     "en": "Early software bugs on Pixel 10 phones, including gaming-app crashes, Wi-Fi / Bluetooth toggle problems and crashes while installing or updating apps. Google addressed them in Android 17 QPR1 (September 2026).",
+     "ur": "پکسل 10 فونز میں ابتدائی سافٹ ویئر خرابیاں، جن میں گیمنگ ایپس کا کریش ہونا، وائی فائی / بلوٹوتھ بند کھولنے کے مسائل اور ایپس انسٹال یا اپ ڈیٹ کرتے وقت کریش شامل ہیں۔ گوگل نے انہیں اینڈرائیڈ 17 QPR1 (ستمبر 2026) میں دور کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_10a",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-02-18",
+    "event": {
+     "en": "Pixel 10a announcement",
+     "ur": "پکسل 10a کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced online by Google (blog post and video, no live stage event)",
+     "ur": "گوگل نے آن لائن اعلان کیا (بلاگ پوسٹ اور ویڈیو، براہ راست اسٹیج تقریب نہیں)"
+    },
+    "query": "Google Pixel 10a introduction video"
+   }
+  },
+  {
+   "id": "pixel_11",
+   "name": "Pixel 11",
+   "gen": "g11",
+   "type": "PHONE",
+   "released": "2026-08-20",
+   "launchApi": 37,
+   "supportEnds": "2033-08",
+   "specs": {
+    "chip": "Google Tensor G6",
+    "ram": "12 GB",
+    "storage": "256 / 512 GB",
+    "display": "6.3\" 1080p Actua OLED, 60-120 Hz",
+    "battery": "4,985 mAh",
+    "price": "$899"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_11",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-08-12",
+    "event": {
+     "en": "Made by Google 2026",
+     "ur": "میڈ بائی گوگل 2026"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Google's devices team (presenter names not confirmed here)",
+     "ur": "گوگل کی ڈیوائسز ٹیم (مقررین کے نام یہاں تصدیق شدہ نہیں)"
+    },
+    "query": "Made by Google 2026 event Pixel 11"
+   }
+  },
+  {
+   "id": "pixel_11_pro",
+   "name": "Pixel 11 Pro",
+   "gen": "g11",
+   "type": "PHONE",
+   "released": "2026-08-20",
+   "launchApi": 37,
+   "supportEnds": "2033-08",
+   "specs": {
+    "chip": "Google Tensor G6",
+    "ram": "12 / 16 GB",
+    "storage": "256 / 512 GB / 1 TB",
+    "display": "6.3\" LTPO OLED, 120 Hz",
+    "battery": "4,850 mAh",
+    "price": "$1,099"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_11_pro",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-08-12",
+    "event": {
+     "en": "Made by Google 2026",
+     "ur": "میڈ بائی گوگل 2026"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Google's devices team (presenter names not confirmed here)",
+     "ur": "گوگل کی ڈیوائسز ٹیم (مقررین کے نام یہاں تصدیق شدہ نہیں)"
+    },
+    "query": "Made by Google 2026 event Pixel 11"
+   }
+  },
+  {
+   "id": "pixel_11_pro_xl",
+   "name": "Pixel 11 Pro XL",
+   "gen": "g11",
+   "type": "PHONE",
+   "released": "2026-08-20",
+   "launchApi": 37,
+   "supportEnds": "2033-08",
+   "specs": {
+    "chip": "Google Tensor G6",
+    "ram": "12 / 16 GB",
+    "storage": "256 / 512 GB / 1 TB",
+    "display": "6.8\" LTPO OLED, 120 Hz",
+    "battery": "5,115 mAh",
+    "price": "$1,299"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_11_pro_xl",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-08-12",
+    "event": {
+     "en": "Made by Google 2026",
+     "ur": "میڈ بائی گوگل 2026"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Google's devices team (presenter names not confirmed here)",
+     "ur": "گوگل کی ڈیوائسز ٹیم (مقررین کے نام یہاں تصدیق شدہ نہیں)"
+    },
+    "query": "Made by Google 2026 event Pixel 11"
+   }
+  },
+  {
+   "id": "pixel_11_pro_fold",
+   "name": "Pixel 11 Pro Fold",
+   "gen": "g11",
+   "type": "FOLDABLE",
+   "released": "2026-08-20",
+   "launchApi": 37,
+   "supportEnds": "2033-08",
+   "specs": {
+    "chip": "Google Tensor G6",
+    "ram": "16 GB",
+    "storage": "256 / 512 GB / 1 TB",
+    "battery": "4,806 mAh (reported)",
+    "price": "$1,899"
+   },
+   "faults": [],
+   "latestApi": 37,
+   "officialUrl": "https://store.google.com/product/pixel_11_pro_fold",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-08-12",
+    "event": {
+     "en": "Made by Google 2026",
+     "ur": "میڈ بائی گوگل 2026"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Google's devices team (presenter names not confirmed here)",
+     "ur": "گوگل کی ڈیوائسز ٹیم (مقررین کے نام یہاں تصدیق شدہ نہیں)"
+    },
+    "query": "Made by Google 2026 event Pixel 11"
+   }
+  },
+  {
+   "id": "nexus_one",
+   "name": "Nexus One",
+   "gen": "n_one",
+   "type": "PHONE",
+   "released": "2010-01-05",
+   "launchApi": 7,
+   "supportEnds": "Ended 2011 (last update Android 2.3.6)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon QSD8250, 1 GHz",
+    "ram": "512 MB",
+    "storage": "512 MB + microSD up to 32 GB",
+    "display": "3.7\" AMOLED, 480 x 800",
+    "battery": "1,400 mAh",
+    "camera": "5 MP with LED flash",
+    "protection": "—",
+    "price": "$529 unlocked ($179 on contract)"
+   },
+   "faults": [
+    {
+     "en": "Reported touch-screen responsiveness problems and weak 3G reception on some networks; Google investigated the 3G reports in early 2010.",
+     "ur": "کچھ نیٹ ورکس پر ٹچ اسکرین کی حساسیت اور کمزور 3G سگنل کی شکایات ملیں؛ گوگل نے 2010 کے آغاز میں 3G رپورٹس کی تحقیق کی۔",
+     "official": false
+    }
+   ],
+   "latestApi": 10,
+   "officialUrl": "https://www.google.com/search?q=Nexus+One+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2010-01-05",
+    "event": {
+     "en": "Nexus One press event",
+     "ur": "نیکسس ون کی پریس تقریب"
+    },
+    "place": {
+     "en": "Mountain View, USA",
+     "ur": "ماؤنٹین ویو، امریکہ"
+    },
+    "presenter": {
+     "en": "Google's Android team (Andy Rubin)",
+     "ur": "گوگل کی اینڈرائیڈ ٹیم (اینڈی روبن)"
+    },
+    "query": "Google Nexus One announcement 2010"
+   }
+  },
+  {
+   "id": "nexus_s",
+   "name": "Nexus S",
+   "gen": "n_s",
+   "type": "PHONE",
+   "released": "2010-12-16",
+   "launchApi": 9,
+   "supportEnds": "Ended 2013 (last update Android 4.1.2)",
+   "specs": {
+    "chip": "Samsung Hummingbird, 1 GHz",
+    "ram": "512 MB",
+    "storage": "16 GB (no microSD)",
+    "display": "4.0\" Super AMOLED Contour Display, 480 x 800",
+    "battery": "1,500 mAh",
+    "camera": "5 MP + VGA front camera",
+    "protection": "—",
+    "price": "$529 unlocked / $199 on contract"
+   },
+   "faults": [
+    {
+     "en": "No widely documented hardware fault found in our sources; owners mostly noted the missing microSD slot and modest battery life.",
+     "ur": "ہمارے ذرائع میں کوئی وسیع طور پر دستاویزی ہارڈ ویئر خرابی نہیں ملی؛ صارفین نے زیادہ تر مائیکرو ایس ڈی سلاٹ کی کمی اور معمولی بیٹری کا ذکر کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 16,
+   "officialUrl": "https://www.google.com/search?q=Nexus+S+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2010-12-06",
+    "event": {
+     "en": "Nexus S announcement with Android 2.3",
+     "ur": "اینڈرائیڈ 2.3 کے ساتھ نیکسس ایس کا اعلان"
+    },
+    "place": {
+     "en": "Online / press",
+     "ur": "آن لائن / پریس"
+    },
+    "presenter": {
+     "en": "Announced by Google and Samsung",
+     "ur": "گوگل اور سام سنگ کی طرف سے اعلان"
+    },
+    "query": "Google Nexus S announcement Gingerbread"
+   }
+  },
+  {
+   "id": "galaxy_nexus",
+   "name": "Galaxy Nexus",
+   "gen": "n_galaxy",
+   "type": "PHONE",
+   "released": "2011-11-17",
+   "launchApi": 14,
+   "supportEnds": "Ended 2013 (last update Android 4.3)",
+   "specs": {
+    "chip": "TI OMAP 4460, 1.2 GHz dual-core",
+    "ram": "1 GB",
+    "storage": "16 / 32 GB (no microSD)",
+    "display": "4.65\" HD Super AMOLED, 720 x 1280",
+    "battery": "1,750 mAh",
+    "camera": "5 MP, 1.3 MP front",
+    "protection": "—",
+    "price": "$299 on contract (US)"
+   },
+   "faults": [
+    {
+     "en": "Camera quality and battery life were widely criticised; some LTE models were also reported to have unstable connectivity.",
+     "ur": "کیمرے کے معیار اور بیٹری پر وسیع تنقید ہوئی؛ کچھ ایل ٹی ای ماڈلز میں کنکٹیوٹی کے غیر مستحکم ہونے کی بھی اطلاعات ملیں۔",
+     "official": false
+    }
+   ],
+   "latestApi": 18,
+   "officialUrl": "https://www.google.com/search?q=Galaxy+Nexus+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2011-10-19",
+    "event": {
+     "en": "Google and Samsung event (Android 4.0 launch)",
+     "ur": "گوگل اور سام سنگ کی تقریب (اینڈرائیڈ 4.0 کا اجرا)"
+    },
+    "place": {
+     "en": "Hong Kong",
+     "ur": "ہانگ کانگ"
+    },
+    "presenter": {
+     "en": "Google's Android team with Samsung",
+     "ur": "گوگل کی اینڈرائیڈ ٹیم، سام سنگ کے ساتھ"
+    },
+    "query": "Galaxy Nexus Ice Cream Sandwich launch event 2011"
+   }
+  },
+  {
+   "id": "nexus_4",
+   "name": "Nexus 4",
+   "gen": "n_4",
+   "type": "PHONE",
+   "released": "2012-11-13",
+   "launchApi": 17,
+   "supportEnds": "Ended 2015 (last update Android 5.1.1)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon S4 Pro APQ8064, 1.5 GHz quad-core",
+    "ram": "2 GB",
+    "storage": "8 / 16 GB",
+    "display": "4.7\" IPS, 768 x 1280",
+    "battery": "2,100 mAh",
+    "camera": "8 MP, 1.3 MP front",
+    "protection": "Corning Gorilla Glass 2",
+    "price": "$299 (8 GB) / $349 (16 GB)"
+   },
+   "faults": [
+    {
+     "en": "The glass back and front cracked easily, and battery life was short. LTE was not officially supported even though the hardware had a dormant LTE band.",
+     "ur": "اگلا اور پچھلا شیشہ آسانی سے ٹوٹ جاتا تھا اور بیٹری کم چلتی تھی۔ سرکاری طور پر ایل ٹی ای سپورٹ نہیں تھی حالانکہ ہارڈ ویئر میں ایک غیر فعال ایل ٹی ای بینڈ موجود تھا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 22,
+   "officialUrl": "https://www.google.com/search?q=Nexus+4+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2012-10-29",
+    "event": {
+     "en": "Nexus 4 and Nexus 10 announcement (event cancelled by Hurricane Sandy)",
+     "ur": "نیکسس 4 اور نیکسس 10 کا اعلان (طوفان سینڈی کی وجہ سے تقریب منسوخ)"
+    },
+    "place": {
+     "en": "Online / press",
+     "ur": "آن لائن / پریس"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ)"
+    },
+    "query": "Nexus 4 Nexus 10 announcement Android 4.2"
+   }
+  },
+  {
+   "id": "nexus_7_2012",
+   "name": "Nexus 7 (2012)",
+   "gen": "n_7_2012",
+   "type": "TABLET",
+   "released": "2012-07-13",
+   "launchApi": 16,
+   "supportEnds": "Ended 2015 (last update Android 5.1.1)",
+   "specs": {
+    "chip": "NVIDIA Tegra 3, 1.2 GHz quad-core",
+    "ram": "1 GB",
+    "storage": "8 / 16 GB",
+    "display": "7\" IPS, 800 x 1280",
+    "battery": "4,325 mAh",
+    "camera": "1.2 MP front only",
+    "protection": "—",
+    "price": "$199 (8 GB) / $249 (16 GB)"
+   },
+   "faults": [
+    {
+     "en": "Many owners reported the tablet slowing down after updates because of storage and memory performance; Android 4.3 added TRIM support to help.",
+     "ur": "بہت سے صارفین نے اپ ڈیٹس کے بعد اسٹوریج اور میموری کی کارکردگی کی وجہ سے ٹیبلیٹ کے سست ہونے کی اطلاع دی؛ اینڈرائیڈ 4.3 نے TRIM سپورٹ شامل کر کے مدد کی۔",
+     "official": false
+    }
+   ],
+   "latestApi": 22,
+   "officialUrl": "https://www.google.com/search?q=Nexus+7+(2012)+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2012-06-27",
+    "event": {
+     "en": "Google I/O 2012",
+     "ur": "گوگل آئی/او 2012"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Hugo Barra, Google's Android product lead",
+     "ur": "ہیوگو بارا، گوگل کے اینڈرائیڈ پروڈکٹ سربراہ"
+    },
+    "query": "Google I/O 2012 keynote Nexus 7 announcement"
+   }
+  },
+  {
+   "id": "nexus_10",
+   "name": "Nexus 10",
+   "gen": "n_10",
+   "type": "TABLET",
+   "released": "2012-11-13",
+   "launchApi": 17,
+   "supportEnds": "Ended 2015 (last update Android 5.1.1)",
+   "specs": {
+    "chip": "Samsung Exynos 5250, 1.7 GHz dual-core",
+    "ram": "2 GB",
+    "storage": "16 / 32 GB",
+    "display": "10.1\" PLS, 2560 x 1600",
+    "battery": "9,000 mAh",
+    "camera": "5 MP, 1.9 MP front",
+    "protection": "Corning Gorilla Glass 2",
+    "price": "$399 (16 GB) / $499 (32 GB)"
+   },
+   "faults": [
+    {
+     "en": "No widely documented hardware fault found in our sources; reviewers noted fast battery drain under heavy use.",
+     "ur": "ہمارے ذرائع میں کوئی وسیع طور پر دستاویزی ہارڈ ویئر خرابی نہیں ملی؛ ناقدین نے بھاری استعمال میں بیٹری کے تیزی سے ختم ہونے کا ذکر کیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 22,
+   "officialUrl": "https://www.google.com/search?q=Nexus+10+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2012-10-29",
+    "event": {
+     "en": "Nexus 4 and Nexus 10 announcement (event cancelled by Hurricane Sandy)",
+     "ur": "نیکسس 4 اور نیکسس 10 کا اعلان (طوفان سینڈی کی وجہ سے تقریب منسوخ)"
+    },
+    "place": {
+     "en": "Online / press",
+     "ur": "آن لائن / پریس"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ)"
+    },
+    "query": "Nexus 4 Nexus 10 announcement Android 4.2"
+   }
+  },
+  {
+   "id": "nexus_5",
+   "name": "Nexus 5",
+   "gen": "n_5",
+   "type": "PHONE",
+   "released": "2013-11-01",
+   "launchApi": 19,
+   "supportEnds": "Ended 2016 (last update Android 6.0.1)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon 800, 2.3 GHz quad-core",
+    "ram": "2 GB",
+    "storage": "16 / 32 GB",
+    "display": "4.95\" Full HD IPS, 1080 x 1920",
+    "battery": "2,300 mAh",
+    "camera": "8 MP with optical image stabilisation, 1.3 MP front",
+    "protection": "Corning Gorilla Glass 3",
+    "price": "$349 (16 GB) / $399 (32 GB)"
+   },
+   "faults": [
+    {
+     "en": "Battery life and camera speed were criticised at launch; software updates improved the camera, but the battery stayed a weak point.",
+     "ur": "لانچ کے وقت بیٹری اور کیمرے کی رفتار پر تنقید ہوئی؛ سافٹ ویئر اپ ڈیٹس سے کیمرا بہتر ہوا مگر بیٹری کمزور پہلو رہی۔",
+     "official": false
+    }
+   ],
+   "latestApi": 23,
+   "officialUrl": "https://www.google.com/search?q=Nexus+5+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2013-10-31",
+    "event": {
+     "en": "Nexus 5 and Android 4.4 KitKat announcement",
+     "ur": "نیکسس 5 اور اینڈرائیڈ 4.4 کٹ کیٹ کا اعلان"
+    },
+    "place": {
+     "en": "Online / press",
+     "ur": "آن لائن / پریس"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ)"
+    },
+    "query": "Nexus 5 announcement KitKat Google"
+   }
+  },
+  {
+   "id": "nexus_7_2013",
+   "name": "Nexus 7 (2013)",
+   "gen": "n_7_2013",
+   "type": "TABLET",
+   "released": "2013-07-26",
+   "launchApi": 18,
+   "supportEnds": "Ended 2016 (last update Android 6.0.1)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon S4 Pro APQ8064, 1.5 GHz quad-core",
+    "ram": "2 GB",
+    "storage": "16 / 32 GB",
+    "display": "7\" IPS, 1200 x 1920",
+    "battery": "3,950 mAh",
+    "camera": "5 MP rear, 1.2 MP front",
+    "protection": "—",
+    "price": "$229 (16 GB) / $269 (32 GB)"
+   },
+   "faults": [
+    {
+     "en": "Owners reported GPS accuracy problems and touch-screen glitches on some units, and slowdowns after later Android updates.",
+     "ur": "کچھ یونٹس پر جی پی ایس کی درستی کے مسائل اور ٹچ اسکرین کی خرابیوں اور بعد کی اینڈرائیڈ اپ ڈیٹس کے بعد سست روی کی اطلاعات ملیں۔",
+     "official": false
+    }
+   ],
+   "latestApi": 23,
+   "officialUrl": "https://www.google.com/search?q=Nexus+7+(2013)+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2013-07-24",
+    "event": {
+     "en": "Breakfast with Sundar Pichai",
+     "ur": "بریک فاسٹ ود سندر پچائی"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Sundar Pichai",
+     "ur": "سندر پچائی"
+    },
+    "query": "Breakfast with Sundar Pichai 2013 Nexus 7"
+   }
+  },
+  {
+   "id": "nexus_6",
+   "name": "Nexus 6",
+   "gen": "n_6",
+   "type": "PHONE",
+   "released": "2014-11-10",
+   "launchApi": 21,
+   "supportEnds": "Ended 2017 (last update Android 7.1.1)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon 805, 2.7 GHz quad-core",
+    "ram": "3 GB",
+    "storage": "32 / 64 GB",
+    "display": "5.96\" AMOLED, 1440 x 2560",
+    "battery": "3,220 mAh",
+    "camera": "13 MP with optical image stabilisation, 2 MP front",
+    "protection": "Corning Gorilla Glass 3, splash resistant",
+    "price": "$649 (32 GB) / $699 (64 GB)"
+   },
+   "faults": [
+    {
+     "en": "No widely documented hardware fault found in our sources; many reviews said it was too big and too expensive.",
+     "ur": "ہمارے ذرائع میں کوئی وسیع طور پر دستاویزی ہارڈ ویئر خرابی نہیں ملی؛ بہت سے جائزوں نے اسے بہت بڑا اور مہنگا قرار دیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 25,
+   "officialUrl": "https://www.google.com/search?q=Nexus+6+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2014-10-15",
+    "event": {
+     "en": "Nexus 6, Nexus 9 and Android 5.0 Lollipop announcement",
+     "ur": "نیکسس 6، نیکسس 9 اور اینڈرائیڈ 5.0 لالی پاپ کا اعلان"
+    },
+    "place": {
+     "en": "Online / press",
+     "ur": "آن لائن / پریس"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post and video)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ اور ویڈیو)"
+    },
+    "query": "Nexus 6 Nexus 9 Android Lollipop announcement"
+   }
+  },
+  {
+   "id": "nexus_9",
+   "name": "Nexus 9",
+   "gen": "n_9",
+   "type": "TABLET",
+   "released": "2014-11-03",
+   "launchApi": 21,
+   "supportEnds": "Ended 2017 (last update Android 7.1.1)",
+   "specs": {
+    "chip": "NVIDIA Tegra K1 64-bit, 2.3 GHz dual-core",
+    "ram": "2 GB",
+    "storage": "16 / 32 GB",
+    "display": "8.9\" IPS, 2048 x 1536",
+    "battery": "6,700 mAh",
+    "camera": "8 MP, 1.6 MP front",
+    "protection": "—",
+    "price": "$399 (16 GB) / $479 (32 GB)"
+   },
+   "faults": [
+    {
+     "en": "Some units had backlight bleed and a creaking back, and performance became sluggish over time.",
+     "ur": "کچھ یونٹس میں بیک لائٹ بلیڈ اور پچھلے حصے کی چرچراہٹ تھی، اور وقت کے ساتھ کارکردگی سست ہو گئی۔",
+     "official": false
+    }
+   ],
+   "latestApi": 25,
+   "officialUrl": "https://www.google.com/search?q=Nexus+9+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2014-10-15",
+    "event": {
+     "en": "Nexus 6, Nexus 9 and Android 5.0 Lollipop announcement",
+     "ur": "نیکسس 6، نیکسس 9 اور اینڈرائیڈ 5.0 لالی پاپ کا اعلان"
+    },
+    "place": {
+     "en": "Online / press",
+     "ur": "آن لائن / پریس"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post and video)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ اور ویڈیو)"
+    },
+    "query": "Nexus 6 Nexus 9 Android Lollipop announcement"
+   }
+  },
+  {
+   "id": "nexus_5x",
+   "name": "Nexus 5X",
+   "gen": "n_5x_6p",
+   "type": "PHONE",
+   "released": "2015-10-26",
+   "launchApi": 23,
+   "supportEnds": "Ended 2018 (last update Android 8.1)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon 808, 1.8 GHz hexa-core",
+    "ram": "2 GB",
+    "storage": "16 / 32 GB",
+    "display": "5.2\" Full HD IPS, 1080 x 1920",
+    "battery": "2,700 mAh",
+    "camera": "12.3 MP, 5 MP front",
+    "protection": "Corning Gorilla Glass 3",
+    "price": "$379 (16 GB) / $429 (32 GB)"
+   },
+   "faults": [
+    {
+     "en": "Many units suffered random shutdowns and boot loops that left the phone unable to start; a US class action followed.",
+     "ur": "بہت سے یونٹس میں اچانک بند ہونے اور بوٹ لوپ کے مسائل ہوئے جن سے فون چالو نہیں ہوتا تھا؛ امریکہ میں اجتماعی مقدمہ بھی دائر ہوا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 27,
+   "officialUrl": "https://www.google.com/search?q=Nexus+5X+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2015-09-29",
+    "event": {
+     "en": "Google event: Nexus 5X, Nexus 6P and Android 6.0",
+     "ur": "گوگل کی تقریب: نیکسس 5X، نیکسس 6P اور اینڈرائیڈ 6.0"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Sundar Pichai and Google's Android team",
+     "ur": "سندر پچائی اور گوگل کی اینڈرائیڈ ٹیم"
+    },
+    "query": "Google event 2015 Nexus 5X Nexus 6P Chromecast"
+   }
+  },
+  {
+   "id": "nexus_6p",
+   "name": "Nexus 6P",
+   "gen": "n_5x_6p",
+   "type": "PHONE",
+   "released": "2015-10-19",
+   "launchApi": 23,
+   "supportEnds": "Ended 2018 (last update Android 8.1)",
+   "specs": {
+    "chip": "Qualcomm Snapdragon 810 v2.1, 2.0 GHz octa-core",
+    "ram": "3 GB",
+    "storage": "32 / 64 / 128 GB",
+    "display": "5.7\" AMOLED, 1440 x 2560",
+    "battery": "3,450 mAh",
+    "camera": "12.3 MP, 8 MP front",
+    "protection": "Corning Gorilla Glass 4, aluminium body",
+    "price": "$499 (32 GB) / $549 (64 GB) / $649 (128 GB)"
+   },
+   "faults": [
+    {
+     "en": "Widespread boot loops and sudden shutdowns were reported, and a US class action over the 6P followed.",
+     "ur": "وسیع پیمانے پر بوٹ لوپ اور اچانک بند ہونے کی اطلاعات ملیں، اور 6P کے بارے میں امریکہ میں اجتماعی مقدمہ دائر ہوا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 27,
+   "officialUrl": "https://www.google.com/search?q=Nexus+6P+Nexus+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2015-09-29",
+    "event": {
+     "en": "Google event: Nexus 5X, Nexus 6P and Android 6.0",
+     "ur": "گوگل کی تقریب: نیکسس 5X، نیکسس 6P اور اینڈرائیڈ 6.0"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Sundar Pichai and Google's Android team",
+     "ur": "سندر پچائی اور گوگل کی اینڈرائیڈ ٹیم"
+    },
+    "query": "Google event 2015 Nexus 5X Nexus 6P Chromecast"
+   }
+  },
+  {
+   "id": "chromebook_pixel_2013",
+   "name": "Chromebook Pixel (2013)",
+   "gen": "g_cbp",
+   "type": "LAPTOP",
+   "released": "2013-02-28",
+   "launchApi": 0,
+   "supportEnds": "Chrome OS auto-updates have ended; see Google's auto-update policy",
+   "specs": {
+    "os": "Chrome OS",
+    "chip": "Intel Core i5-3427U, 1.8 GHz",
+    "ram": "4 GB",
+    "storage": "32 GB SSD (64 GB with LTE)",
+    "display": "12.85\" touchscreen, 2560 x 1700 (3:2)",
+    "battery": "59 Wh (about 5 hours)",
+    "camera": "720p webcam",
+    "ports": "2 x USB 2.0, Mini DisplayPort, SD card slot, headphone/mic",
+    "price": "$1,299 ($1,449 with LTE)"
+   },
+   "faults": [
+    {
+     "en": "No widely documented hardware fault found in our sources. That is not a guarantee.",
+     "ur": "ہمارے ذرائع میں کوئی وسیع طور پر دستاویزی ہارڈ ویئر خرابی نہیں ملی۔ یہ کوئی ضمانت نہیں ہے۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://www.google.com/search?q=Chromebook+Pixel+2013+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2013-02-21",
+    "event": {
+     "en": "Chromebook Pixel announcement",
+     "ur": "کروم بک پکسل کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ)"
+    },
+    "query": "Chromebook Pixel Google announcement 2013"
+   }
+  },
+  {
+   "id": "chromebook_pixel_2015",
+   "name": "Chromebook Pixel (2015)",
+   "gen": "g_cbp",
+   "type": "LAPTOP",
+   "released": "2015-03-11",
+   "launchApi": 0,
+   "supportEnds": "Chrome OS auto-updates have ended; see Google's auto-update policy",
+   "specs": {
+    "os": "Chrome OS",
+    "chip": "Intel Core i5-5200U or Core i7-5500U",
+    "ram": "8 / 16 GB",
+    "storage": "32 / 64 GB SSD",
+    "display": "12.85\" touchscreen, 2560 x 1700 (3:2)",
+    "battery": "Up to 12 hours (Google's figure)",
+    "camera": "720p webcam",
+    "ports": "2 x USB-C, 2 x USB 3.0, SD card slot, headphone/mic",
+    "price": "$999 / $1,299"
+   },
+   "faults": [
+    {
+     "en": "Concerns about non-compliant third-party USB-C cables and chargers followed its launch, since it was one of the first laptops to rely on USB-C.",
+     "ur": "اس کے اجرا کے بعد غیر معیاری تیسرے فریق یو ایس بی سی کیبلز اور چارجرز کے بارے میں خدشات سامنے آئے، کیونکہ یہ یو ایس بی سی پر انحصار کرنے والے اولین لیپ ٹاپس میں سے تھا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://www.google.com/search?q=Chromebook+Pixel+2015+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2015-03-11",
+    "event": {
+     "en": "Chromebook Pixel (2015) announcement",
+     "ur": "کروم بک پکسل (2015) کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ)"
+    },
+    "query": "Chromebook Pixel 2015 Google announcement"
+   }
+  },
+  {
+   "id": "pixelbook",
+   "name": "Pixelbook",
+   "gen": "g_pixelbook",
+   "type": "LAPTOP",
+   "released": "2017-10-30",
+   "launchApi": 0,
+   "supportEnds": "See Google's Chromebook auto-update policy",
+   "specs": {
+    "os": "Chrome OS",
+    "chip": "Intel Core i5-7Y57 or Core i7-7Y75",
+    "ram": "8 / 16 GB",
+    "storage": "128 / 256 / 512 GB",
+    "display": "12.3\" touchscreen, 2400 x 1600, 360-degree hinge",
+    "battery": "Up to 10 hours (Google's figure)",
+    "camera": "720p webcam",
+    "ports": "2 x USB-C, headphone jack",
+    "price": "From $999"
+   },
+   "faults": [
+    {
+     "en": "No widely documented hardware fault found in our sources. That is not a guarantee.",
+     "ur": "ہمارے ذرائع میں کوئی وسیع طور پر دستاویزی ہارڈ ویئر خرابی نہیں ملی۔ یہ کوئی ضمانت نہیں ہے۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://store.google.com/us/product/google_pixelbook_specs",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2017-10-04",
+    "event": {
+     "en": "Made by Google 2017",
+     "ur": "میڈ بائی گوگل 2017"
+    },
+    "place": {
+     "en": "San Francisco, USA",
+     "ur": "سان فرانسسکو، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2017 event full"
+   }
+  },
+  {
+   "id": "pixel_slate",
+   "name": "Pixel Slate",
+   "gen": "g_slate",
+   "type": "LAPTOP",
+   "released": "2018-12",
+   "launchApi": 0,
+   "supportEnds": "See Google's Chromebook auto-update policy",
+   "specs": {
+    "os": "Chrome OS",
+    "chip": "Intel Celeron, Core m3, Core i5 or Core i7 (8th generation)",
+    "ram": "4 / 8 / 16 GB",
+    "storage": "32 / 64 / 128 / 256 GB",
+    "display": "12.3\" touchscreen, 3000 x 2000",
+    "battery": "Up to 10 hours (Google's figure)",
+    "camera": "8 MP rear, 8 MP front",
+    "ports": "2 x USB-C, headphone jack",
+    "price": "From $599 (keyboard sold separately)"
+   },
+   "faults": [
+    {
+     "en": "Lower-spec models with Celeron and Core m3 chips were criticised for slow performance, and early tablet-mode software felt unfinished. Google stopped planning new Pixel Slate hardware in 2019.",
+     "ur": "سیلیرون اور کور ایم 3 چپس والے کم درجے کے ماڈلز کو سست کارکردگی پر تنقید ملی، اور ابتدائی ٹیبلیٹ موڈ سافٹ ویئر ادھورا محسوس ہوا۔ گوگل نے 2019 میں پکسل سلیٹ کے نئے ہارڈ ویئر کا منصوبہ ختم کر دیا۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://www.google.com/search?q=Pixel+Slate+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2018-10-09",
+    "event": {
+     "en": "Made by Google 2018",
+     "ur": "میڈ بائی گوگل 2018"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2018 event full"
+   }
+  },
+  {
+   "id": "pixelbook_go",
+   "name": "Pixelbook Go",
+   "gen": "g_pbgo",
+   "type": "LAPTOP",
+   "released": "2019-10",
+   "launchApi": 0,
+   "supportEnds": "See Google's Chromebook auto-update policy",
+   "specs": {
+    "os": "Chrome OS",
+    "chip": "Intel Core m3, Core i5 or Core i7 (8th generation)",
+    "ram": "8 / 16 GB",
+    "storage": "64 / 128 / 256 GB",
+    "display": "13.3\" touchscreen, Full HD (1920 x 1080) or 4K",
+    "battery": "Up to 12 hours (Google's figure)",
+    "camera": "1080p webcam",
+    "ports": "2 x USB-C, headphone jack",
+    "price": "From $649"
+   },
+   "faults": [
+    {
+     "en": "No widely documented hardware fault found in our sources. That is not a guarantee.",
+     "ur": "ہمارے ذرائع میں کوئی وسیع طور پر دستاویزی ہارڈ ویئر خرابی نہیں ملی۔ یہ کوئی ضمانت نہیں ہے۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://www.google.com/search?q=Pixelbook+Go+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2019-10-15",
+    "event": {
+     "en": "Made by Google 2019",
+     "ur": "میڈ بائی گوگل 2019"
+    },
+    "place": {
+     "en": "New York, USA",
+     "ur": "نیویارک، امریکہ"
+    },
+    "presenter": {
+     "en": "Rick Osterloh, Google's head of devices",
+     "ur": "رِک اوسٹرلوہ، گوگل کے ڈیوائسز کے سربراہ"
+    },
+    "query": "Made by Google 2019 event full"
+   }
+  },
+  {
+   "id": "googlebook_acer_14",
+   "name": "Acer Googlebook 14",
+   "gen": "g_googlebook",
+   "type": "LAPTOP",
+   "released": "2026-10-04",
+   "launchApi": 0,
+   "supportEnds": "Googlebook updates: Google says feature updates will be faster than on traditional laptops (support period to be confirmed)",
+   "specs": {
+    "os": "Googlebook OS (Android-based, codename Aluminium OS)",
+    "chip": "Intel Core Ultra 5 325 (NPU up to 49 TOPS)",
+    "ram": "16 GB LPDDR5X",
+    "storage": "512 GB NVMe SSD",
+    "display": "14\" 2.8K (2880 × 1800) OLED touchscreen, 120 Hz, 500 nits, 100% DCI-P3, Gorilla Glass, USI 2.0 stylus support",
+    "battery": "71 Wh, up to 16 hours of web browsing, 100 W USB-C charging",
+    "camera": "5 MP FHD webcam with privacy shutter",
+    "protection": "Google Titan C security chip, fingerprint reader, camera shutter",
+    "ports": "1 × USB4 (Thunderbolt 4), 2 × USB 3.2 Gen 2 Type-C, 3.5 mm audio combo",
+    "weight": "2.51 lb (1.14 kg), 360° convertible",
+    "dimensions": "312 × 222.9 × 13.9 mm",
+    "wireless": "Wi-Fi 7, Bluetooth 6.0",
+    "price": "From $899"
+   },
+   "faults": [
+    {
+     "en": "Google warned that some Android apps may not run well on Intel-based Googlebooks at launch.",
+     "ur": "گوگل نے خبردار کیا کہ انٹیل پر مبنی گوگل بکس پر لانچ کے وقت کچھ اینڈرائیڈ ایپس اچھی طرح نہیں چلیں گی۔",
+     "official": true
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://googlebook.google/shop/acer-googlebook-14",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-09-21",
+    "event": {
+     "en": "Googlebook reveal (May 12, 2026) and launch announcement (September 21, 2026)",
+     "ur": "گوگل بک کا اعلان (12 مئی 2026) اور اجرا کا اعلان (21 ستمبر 2026)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google; teased with Rick Osterloh at Snapdragon Summit",
+     "ur": "گوگل کی طرف سے اعلان؛ رِک اوسٹرلوہ کے ساتھ سنیپ ڈریگن سمٹ میں اشارہ"
+    },
+    "query": "Googlebook launch Google Aluminium OS announcement"
+   },
+   "specsUrl": "https://store.google.com/product/acer_googlebook_specs",
+   "ifixitUrl": "https://www.ifixit.com/laptop-repairability",
+   "ifixitNote": "iFixit hasn't published a teardown or repairability score for this Googlebook yet. This opens iFixit's laptop repairability scores."
+  },
+  {
+   "id": "googlebook_dell_xps",
+   "name": "Dell XPS Googlebook",
+   "gen": "g_googlebook",
+   "type": "LAPTOP",
+   "released": "2026-10-04",
+   "launchApi": 0,
+   "supportEnds": "Googlebook updates: Google says feature updates will be faster than on traditional laptops (support period to be confirmed)",
+   "specs": {
+    "os": "Googlebook OS (Android-based, codename Aluminium OS)",
+    "chip": "Qualcomm Snapdragon X Elite X1E-80-100 (NPU up to 45 TOPS)",
+    "ram": "16 GB LPDDR5X (32 GB option)",
+    "storage": "512 GB PCIe Gen 4 SSD",
+    "display": "13.4\" 2.5K (2560 × 1600) IPS LCD touchscreen, 30–120 Hz, 500 nits, anti-glare",
+    "battery": "52 Wh, up to 18 hours, 65 W USB-C charging",
+    "camera": "2 MP webcam",
+    "protection": "Google Titan C2 security chip, fingerprint reader",
+    "ports": "2 × USB Type-C 3.2 (10 Gbps) with DisplayPort 1.4 and Power Delivery",
+    "weight": "2.2 lb (1.0 kg)",
+    "dimensions": "296.9 × 200.7 × 12.7 mm",
+    "wireless": "Wi-Fi 7, Bluetooth 5.4",
+    "price": "From $999 (Google Store)"
+   },
+   "faults": [
+    {
+     "en": "Too new for a reliable fault history; none reported in our sources yet.",
+     "ur": "قابل اعتماد خرابی کی تاریخ کے لیے بہت نیا ہے؛ ہمارے ذرائع میں ابھی تک کوئی اطلاع نہیں۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://googlebook.google/shop/xps-googlebook",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-09-21",
+    "event": {
+     "en": "Googlebook reveal (May 12, 2026) and launch announcement (September 21, 2026)",
+     "ur": "گوگل بک کا اعلان (12 مئی 2026) اور اجرا کا اعلان (21 ستمبر 2026)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google; teased with Rick Osterloh at Snapdragon Summit",
+     "ur": "گوگل کی طرف سے اعلان؛ رِک اوسٹرلوہ کے ساتھ سنیپ ڈریگن سمٹ میں اشارہ"
+    },
+    "query": "Googlebook launch Google Aluminium OS announcement"
+   },
+   "specsUrl": "https://store.google.com/product/xps_googlebook_specs",
+   "ifixitUrl": "https://www.ifixit.com/laptop-repairability",
+   "ifixitNote": "iFixit hasn't published a teardown or repairability score for this Googlebook yet. This opens iFixit's laptop repairability scores."
+  },
+  {
+   "id": "googlebook_hp_14",
+   "name": "HP Googlebook 14",
+   "gen": "g_googlebook",
+   "type": "LAPTOP",
+   "released": "2026-10-04",
+   "launchApi": 0,
+   "supportEnds": "Googlebook updates: Google says feature updates will be faster than on traditional laptops (support period to be confirmed)",
+   "specs": {
+    "os": "Googlebook OS (Android-based, codename Aluminium OS)",
+    "chip": "Qualcomm Snapdragon X Elite X1E-80-100, 12 cores up to 4.0 GHz (NPU 45 TOPS)",
+    "ram": "16 GB LPDDR5X-8448 (32 GB option)",
+    "storage": "512 GB NVMe SSD (1 TB option)",
+    "display": "14\" 3K (2880 × 1800) OLED touchscreen, up to 120 Hz, 500 nits, 100% DCI-P3, Gorilla Glass 3",
+    "battery": "70 Wh, up to 19 hours, 65 W USB-C GaN charger",
+    "camera": "5 MP IR webcam with privacy shutter",
+    "protection": "Google Titan C2 security chip, fingerprint reader, face unlock",
+    "ports": "2 × USB-C (10 Gbps, Power Delivery, DisplayPort 1.4), 3.5 mm audio combo",
+    "weight": "2.74 lb (1.24 kg)",
+    "dimensions": "311.1 × 216.6 × 10.9 mm",
+    "wireless": "Wi-Fi 7, Bluetooth 5.4",
+    "price": "From $1,299"
+   },
+   "faults": [
+    {
+     "en": "Too new for a reliable fault history; none reported in our sources yet.",
+     "ur": "قابل اعتماد خرابی کی تاریخ کے لیے بہت نیا ہے؛ ہمارے ذرائع میں ابھی تک کوئی اطلاع نہیں۔",
+     "official": false
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://googlebook.google/shop/hp-googlebook-14",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-09-21",
+    "event": {
+     "en": "Googlebook reveal (May 12, 2026) and launch announcement (September 21, 2026)",
+     "ur": "گوگل بک کا اعلان (12 مئی 2026) اور اجرا کا اعلان (21 ستمبر 2026)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google; teased with Rick Osterloh at Snapdragon Summit",
+     "ur": "گوگل کی طرف سے اعلان؛ رِک اوسٹرلوہ کے ساتھ سنیپ ڈریگن سمٹ میں اشارہ"
+    },
+    "query": "Googlebook launch Google Aluminium OS announcement"
+   },
+   "specsUrl": "https://www.hp.com/us-en/shop/mlp/hp-googlebook",
+   "ifixitUrl": "https://www.ifixit.com/laptop-repairability",
+   "ifixitNote": "iFixit hasn't published a teardown or repairability score for this Googlebook yet. This opens iFixit's laptop repairability scores."
+  },
+  {
+   "id": "googlebook_asus_14",
+   "name": "ASUS Googlebook 14",
+   "gen": "g_googlebook",
+   "type": "LAPTOP",
+   "released": "2026-10-04",
+   "launchApi": 0,
+   "supportEnds": "Googlebook updates: Google says feature updates will be faster than on traditional laptops (support period to be confirmed)",
+   "specs": {
+    "os": "Googlebook OS (Android-based, codename Aluminium OS)",
+    "chip": "Intel Core Ultra 5 325 or Core Ultra 7 (NPU up to 49 TOPS)",
+    "ram": "16 GB LPDDR5X",
+    "storage": "512 GB PCIe 4.0 SSD",
+    "display": "14\" 3K (2880 × 1800) OLED touchscreen, 120 Hz, 450 nits (1,000 nits HDR peak), matte anti-glare, Gorilla Glass",
+    "battery": "70 Wh, up to 18 hours of video or 16 hours of web browsing",
+    "camera": "FHD (1080p) webcam with privacy shutter",
+    "protection": "Google Titan C2 security chip, fingerprint reader, camera shutter",
+    "ports": "2 × Thunderbolt 4 USB-C, 2 × USB 3.2 Gen 2 Type-A, HDMI 2.1b, 3.5 mm audio combo",
+    "weight": "2.18 lb (0.99 kg)",
+    "dimensions": "310.9 × 212.8 × 10.9–16.4 mm",
+    "wireless": "Wi-Fi 7, Bluetooth 6.0",
+    "price": "From $1,299"
+   },
+   "faults": [
+    {
+     "en": "Google warned that some Android apps may not run well on Intel-based Googlebooks at launch.",
+     "ur": "گوگل نے خبردار کیا کہ انٹیل پر مبنی گوگل بکس پر لانچ کے وقت کچھ اینڈرائیڈ ایپس اچھی طرح نہیں چلیں گی۔",
+     "official": true
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://googlebook.google/shop/asus-googlebook-14",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-09-21",
+    "event": {
+     "en": "Googlebook reveal (May 12, 2026) and launch announcement (September 21, 2026)",
+     "ur": "گوگل بک کا اعلان (12 مئی 2026) اور اجرا کا اعلان (21 ستمبر 2026)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google; teased with Rick Osterloh at Snapdragon Summit",
+     "ur": "گوگل کی طرف سے اعلان؛ رِک اوسٹرلوہ کے ساتھ سنیپ ڈریگن سمٹ میں اشارہ"
+    },
+    "query": "Googlebook launch Google Aluminium OS announcement"
+   },
+   "specsUrl": "https://press.asus.com/news/press-releases/asus-googlebook-14-gemini-intelligence/",
+   "ifixitUrl": "https://www.ifixit.com/laptop-repairability",
+   "ifixitNote": "iFixit hasn't published a teardown or repairability score for this Googlebook yet. This opens iFixit's laptop repairability scores."
+  },
+  {
+   "id": "googlebook_lenovo_15",
+   "name": "Lenovo Googlebook 15",
+   "gen": "g_googlebook",
+   "type": "LAPTOP",
+   "released": "2026-10-04",
+   "launchApi": 0,
+   "supportEnds": "Googlebook updates: Google says feature updates will be faster than on traditional laptops (support period to be confirmed)",
+   "specs": {
+    "os": "Googlebook OS (Android-based, codename Aluminium OS)",
+    "chip": "Intel Core Ultra 5 325 (NPU 47 TOPS)",
+    "ram": "16 GB LPDDR5X (up to 32 GB announced)",
+    "storage": "512 GB SSD (replaceable M.2 2242)",
+    "display": "15.3\" 2.8K (2880 × 1800) OLED touchscreen, 120 Hz, anti-glare, anti-fingerprint",
+    "battery": "70 Wh, up to 13 hours (Google's figure; Lenovo quotes 12.5), 65 W USB-C charging",
+    "camera": "5 MP webcam with physical shutter",
+    "protection": "Google Titan C2 security chip, fingerprint reader, face unlock, camera shutter",
+    "ports": "2 × Thunderbolt 4 (one each side), 1 × USB 3.2 Type-A, HDMI 2.0, 3.5 mm audio combo",
+    "weight": "2.84 lb (1.29 kg)",
+    "dimensions": "341 × 236 × 15.9 mm",
+    "wireless": "Wi-Fi 7, Bluetooth 5.4",
+    "price": "From $1,099"
+   },
+   "faults": [
+    {
+     "en": "Google warned that some Android apps may not run well on Intel-based Googlebooks at launch.",
+     "ur": "گوگل نے خبردار کیا کہ انٹیل پر مبنی گوگل بکس پر لانچ کے وقت کچھ اینڈرائیڈ ایپس اچھی طرح نہیں چلیں گی۔",
+     "official": true
+    }
+   ],
+   "latestApi": 0,
+   "officialUrl": "https://googlebook.google/shop/lenovo-googlebook-15",
+   "officialIsStore": true,
+   "launch": {
+    "date": "2026-09-21",
+    "event": {
+     "en": "Googlebook reveal (May 12, 2026) and launch announcement (September 21, 2026)",
+     "ur": "گوگل بک کا اعلان (12 مئی 2026) اور اجرا کا اعلان (21 ستمبر 2026)"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google; teased with Rick Osterloh at Snapdragon Summit",
+     "ur": "گوگل کی طرف سے اعلان؛ رِک اوسٹرلوہ کے ساتھ سنیپ ڈریگن سمٹ میں اشارہ"
+    },
+    "query": "Googlebook launch Google Aluminium OS announcement"
+   },
+   "specsUrl": "https://store.google.com/product/lenovo_googlebook_specs",
+   "ifixitUrl": "https://www.ifixit.com/laptop-repairability",
+   "ifixitNote": "iFixit hasn't published a teardown or repairability score for this Googlebook yet. This opens iFixit's laptop repairability scores."
+  },
+  {
+   "id": "pixel_tag",
+   "name": "Pixel Tag",
+   "gen": "g_pixeltag",
+   "type": "ACCESSORY",
+   "released": "2026-11-11",
+   "launchApi": 0,
+   "supportEnds": "To be confirmed by Google",
+   "latestApi": 0,
+   "specs": {
+    "os": "Works with Android 9 or later",
+    "ports": "Bluetooth tracker on Google's Find Hub network",
+    "price": "$29.99 (one) / $99.99 (four-pack)"
+   },
+   "faults": [
+    {
+     "en": "Too new for a reliable fault history; none reported in our sources yet.",
+     "ur": "قابل اعتماد خرابی کی تاریخ کے لیے بہت نیا ہے؛ ہمارے ذرائع میں ابھی تک کوئی اطلاع نہیں۔",
+     "official": false
+    }
+   ],
+   "officialUrl": "https://www.google.com/search?q=Pixel+Tag+site%3Agoogle.com",
+   "officialIsStore": false,
+   "launch": {
+    "date": "2026-11-10",
+    "event": {
+     "en": "November 2026 Pixel Drop announcement",
+     "ur": "نومبر 2026 پکسل ڈراپ کا اعلان"
+    },
+    "place": {
+     "en": "Online",
+     "ur": "آن لائن"
+    },
+    "presenter": {
+     "en": "Announced by Google (blog post)",
+     "ur": "گوگل کی طرف سے اعلان (بلاگ پوسٹ)"
+    },
+    "query": "Google Pixel Tag launch November 2026 Pixel Drop"
+   }
+  }
+ ]
+}
