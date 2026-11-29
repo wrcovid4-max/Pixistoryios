@@ -34,11 +34,11 @@ struct AnalysisView:View {
     LabeledContent("Favourites",value:String(devices.filter{$0.favorite}.count))
     LabeledContent("Recorded upgrades",value:String(upgrades))
    }
-   if !byType.isEmpty {Section("Devices by category"){Chart(byType,id:\.0){item in BarMark(x:.value("Category",item.0),y:.value("Devices",item.1)).foregroundStyle(by:.value("Category",item.0))}.frame(height:220)}}
-   if !byBrand.isEmpty {Section("Top brands"){Chart(byBrand,id:\.0){item in BarMark(x:.value("Brand",item.0),y:.value("Devices",item.1))}.frame(height:220)}}
-   if !byAndroid.isEmpty {Section("Android versions"){Chart(byAndroid,id:\.0){item in BarMark(x:.value("Version",item.0),y:.value("Devices",item.1))}.frame(height:220)}}
-   if !byYear.isEmpty {Section("Release years"){Chart(byYear,id:\.0){item in BarMark(x:.value("Year",item.0),y:.value("Devices",item.1))}.frame(height:220)}}
-   if !patchBuckets.isEmpty {Section("Security patch health"){Chart(patchBuckets,id:\.0){item in SectorMark(angle:.value("Devices",item.1),innerRadius:.ratio(0.58),angularInset:2).foregroundStyle(by:.value("Patch age",item.0))}.frame(height:220)}}
+   if !byType.isEmpty {Section("Devices by category"){Chart { ForEach(Array(byType.enumerated()),id:\.offset){_,item in BarMark(x:.value("Category",item.0),y:.value("Devices",item.1)).foregroundStyle(by:.value("Category",item.0))} }.frame(height:220)}}
+   if !byBrand.isEmpty {Section("Top brands"){Chart { ForEach(Array(byBrand.enumerated()),id:\.offset){_,item in BarMark(x:.value("Brand",item.0),y:.value("Devices",item.1))} }.frame(height:220)}}
+   if !byAndroid.isEmpty {Section("Android versions"){Chart { ForEach(Array(byAndroid.enumerated()),id:\.offset){_,item in BarMark(x:.value("Version",item.0),y:.value("Devices",item.1))} }.frame(height:220)}}
+   if !byYear.isEmpty {Section("Release years"){Chart { ForEach(Array(byYear.enumerated()),id:\.offset){_,item in BarMark(x:.value("Year",item.0),y:.value("Devices",item.1))} }.frame(height:220)}}
+   if !patchBuckets.isEmpty {Section("Security patch health"){Chart { ForEach(Array(patchBuckets.enumerated()),id:\.offset){_,item in SectorMark(angle:.value("Devices",item.1),innerRadius:.ratio(0.58),angularInset:2).foregroundStyle(by:.value("Patch age",item.0))} }.frame(height:220)}}
    Section("Collection insights") {
     LabeledContent("Total storage",value:"\(owned.compactMap{$0.storageGb}.reduce(0,+)) GB")
     LabeledContent("Total RAM",value:"\(owned.compactMap{$0.ramGb}.reduce(0,+)) GB")
@@ -46,9 +46,9 @@ struct AnalysisView:View {
     if let newest=owned.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}
     if !owned.isEmpty {LabeledContent("Average release age",value:String(format:"%.1f years",owned.compactMap{$0.releaseYear}.map{Double(Calendar.current.component(.year,from:Date())-$0)}.reduce(0,+)/Double(max(1,owned.compactMap{$0.releaseYear}.count))))}
    }
-   if !spend.isEmpty {Section("Recorded purchase spending"){ForEach(spend,id:\.0){item in LabeledContent(item.0,value:item.1.formatted(.number.precision(.fractionLength(2))))}}}
+   if !spend.isEmpty {Section("Recorded purchase spending"){ForEach(Array(spend.enumerated()),id:\.offset){_,item in LabeledContent(item.0,value:item.1.formatted(.number.precision(.fractionLength(2))))}}}
    let palette=Dictionary(grouping:owned.filter{!$0.colorHex.isEmpty},by:{$0.colorHex}).map{($0.key,$0.value.count)}.sorted{$0.1>$1.1}
-   if !palette.isEmpty {Section("Collection colour palette"){ForEach(palette,id:\.0){item in HStack{RoundedRectangle(cornerRadius:6).fill(Color(hex:item.0)).frame(width:28,height:28);Text(item.0);Spacer();Text("×\(item.1)").foregroundStyle(.secondary)}}}}
+   if !palette.isEmpty {Section("Collection colour palette"){ForEach(Array(palette.enumerated()),id:\.offset){_,item in HStack{RoundedRectangle(cornerRadius:6).fill(Color(hex:item.0)).frame(width:28,height:28);Text(item.0);Spacer();Text("×\(item.1)").foregroundStyle(.secondary)}}}}
   }.navigationTitle("Analysis")
  }
 }
