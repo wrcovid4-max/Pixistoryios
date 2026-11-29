@@ -24,7 +24,7 @@ enum DeviceCondition:String,CaseIterable,Identifiable {case new="NEW",excellent=
  @Attribute(.unique) var id:String;var title:String;var drawingData:Data;var createdAt:Date
  init(title:String,drawingData:Data){id=UUID().uuidString;self.title=title;self.drawingData=drawingData;createdAt = .now}
 }
-struct LocalizedText:Decodable{let en:String?;let ur:String?;var display:String{en ?? ur ?? ""}}
+struct LocalizedText:Decodable{let en:String?;let ur:String?;var display:String{let language=UserDefaults.standard.string(forKey:"appLanguage") ?? "en";return language == "ur" ? (ur ?? en ?? "") : (en ?? ur ?? "")}}
 struct PixelDrop:Decodable,Identifiable{let id:String;let date:String;let title:LocalizedText;let tie:LocalizedText?;let summary:LocalizedText;let features:[LocalizedText];let devices:[String]?;let note:LocalizedText?}
 struct PixelDropsFile:Decodable{let drops:[PixelDrop]}
 struct CatalogDevice:Decodable,Identifiable{let name:String;let brand:String;let type:String;let year:Int?;var id:String{name}}

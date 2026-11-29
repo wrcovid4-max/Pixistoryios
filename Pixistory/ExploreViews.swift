@@ -116,6 +116,7 @@ struct SettingsView:View {
  @Query private var messages:[ChatMessageRecord]
  @Query private var files:[DeviceFileRecord]
  @AppStorage("defaultCurrency") private var defaultCurrency="PKR"
+ @AppStorage("appLanguage") private var appLanguage="en"
  @AppStorage("appTheme") private var appTheme="system"
  @AppStorage("patchAlerts") private var patchAlerts=false
  @AppStorage("patchAlertDays") private var patchAlertDays=180
@@ -127,7 +128,7 @@ struct SettingsView:View {
  private var newline:String {String(UnicodeScalar(10)!)}
  var body:some View {
   Form {
-   Section("Appearance"){Picker("Theme",selection:$appTheme){Text("System").tag("system");Text("Light").tag("light");Text("Dark").tag("dark")}}
+   Section("Appearance"){Picker("Theme",selection:$appTheme){Text("System").tag("system");Text("Light").tag("light");Text("Dark").tag("dark")};Picker("App language",selection:$appLanguage){Text("English").tag("en");Text("اردو").tag("ur")}}
    Section("Collection preferences"){TextField("Default currency",text:$defaultCurrency).textInputAutocapitalization(.characters).autocorrectionDisabled();TextField("Asset tag prefix",text:$assetPrefix);Stepper("Asset tag digits: \(assetDigits)",value:$assetDigits,in:1...8);Toggle("Include device category in asset tags",isOn:$assetUseCategory)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
