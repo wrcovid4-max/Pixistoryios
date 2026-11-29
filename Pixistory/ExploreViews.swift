@@ -35,10 +35,10 @@ private struct PixelDropDetailView:View {
   List {
    Section{Text(drop.summary.display);if let tie=drop.tie{LabeledContent("Android release",value:tie.display)};LabeledContent("Release date",value:drop.date)}
    if let note=drop.note{Section("Note"){Text(note.display)}}
-   Section("What's included"){ForEach(Array(drop.features.enumerated()),id:\\.offset){_,feature in Label(feature.display,systemImage:"sparkle")}}
+   Section("What's included"){ForEach(Array(drop.features.enumerated()),id:\.offset){_,feature in Label(feature.display,systemImage:"sparkle")}}
    Section("Supported devices") {
     if let ids=drop.devices,!ids.isEmpty {
-     ForEach(ids,id:\\.self){id in
+     ForEach(ids,id:\.self){id in
       let model=PixelKnowledgeStore.data?.models.first{$0.id==id}
       HStack{Text(model?.name ?? id);Spacer();if ownedIDs.contains(id){Label("In your collection",systemImage:"checkmark.circle.fill").font(.caption).foregroundStyle(.secondary)}}
      }
