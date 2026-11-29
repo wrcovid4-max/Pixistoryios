@@ -5,6 +5,7 @@ import PencilKit
 import UIKit
 import UniformTypeIdentifiers
 import UserNotifications
+import BackgroundTasks
 struct ShelfView:View {
  let devices:[DeviceRecord]
  @State private var currentIndex=0
@@ -196,7 +197,7 @@ struct SettingsView:View {
    Section("Shelf display"){Toggle("Match card tint to device colour",isOn:$shelfMatchColor)}
    Section("Cloud sync"){Text("Cloud sync is not configured in this iOS target. The Android app uses Firebase Authentication and Firestore; an iOS Firebase project configuration is required before account sync can be enabled.").font(.footnote).foregroundStyle(.secondary)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
-   Section("News notifications"){Toggle("Pixel Drops",isOn:$notifDrops);Toggle("New devices",isOn:$notifDevices);Toggle("Leaks and reports",isOn:$notifLeaks);Toggle("Discontinued products",isOn:$notifKilled);Toggle("Feature availability",isOn:$notifAvailability);Text("Checks the public Pixistory news feed when the app opens. The first check records existing entries without sending old alerts.").font(.footnote).foregroundStyle(.secondary)}
+   Section("News notifications"){Toggle("Pixel Drops",isOn:$notifDrops);Toggle("New devices",isOn:$notifDevices);Toggle("Leaks and reports",isOn:$notifLeaks);Toggle("Discontinued products",isOn:$notifKilled);Toggle("Feature availability",isOn:$notifAvailability);Text("Pixistory checks for new stories periodically when iOS grants background refresh time. You can also refresh by opening the app. The first check records existing entries without sending old alerts.").font(.footnote).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
    Section("Export and restore"){ShareLink(item:ShareablePNG(data:exportCard.pngData() ?? Data()),preview:SharePreview("Pixistory collection card",image:Image(uiImage:exportCard))){Label("Share collection card",systemImage:"photo")};ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportPDF,preview:SharePreview("Pixistory collection.pdf")){Label("Export PDF",systemImage:"doc.richtext")};ShareLink(item:exportLabels,preview:SharePreview("Pixistory asset labels.pdf")){Label("Export asset labels",systemImage:"barcode")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
    Section("About"){LabeledContent("Version",value:Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0");Text("Pixistory is a device collection and Google Pixel history companion for iPhone and iPad. Your collection is stored locally on this device.");Link("Android source repository",destination:URL(string:"https://github.com/wrcovid4-max/PixistoryAS")!);Link("iOS source repository",destination:URL(string:"https://github.com/wrcovid4-max/Pixistoryios")!)}
@@ -208,13 +209,13 @@ struct SettingsView:View {
    catch{importMessage="Could not restore backup: \(error.localizedDescription)"}
   }
   .task{updatePatchReminder();await NewsAlerts.check()}
-  .onChange(of:newsAlertsEnabled){_,enabled in if enabled{requestNewsPermission()}}
+  .onChange(of:newsAlertsEnabled){_,enabled in if enabled{requestNewsPermission()}else{BGTaskScheduler.shared.cancel(taskRequestWithIdentifier:"com.wrcovid.pixistory.news-refresh")}}
   .onChange(of:patchAlerts){_,_ in updatePatchReminder()}
   .onChange(of:patchAlertDays){_,_ in updatePatchReminder()}
   .onChange(of:assetPrefix){_,value in let cleaned=String(value.uppercased().prefix(6));if cleaned != value{assetPrefix=cleaned}}
  }
  private var newsAlertsEnabled:Bool{notifDrops || notifDevices || notifLeaks || notifKilled || notifAvailability}
- private func requestNewsPermission(){Task{let granted=(try? await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound,.badge])) ?? false;if granted{await NewsAlerts.check()}}}
+ private func requestNewsPermission(){Task{let granted=(try? await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound,.badge])) ?? false;if granted{await NewsAlerts.check()};NewsRefreshScheduler.schedule()}}
  private func updatePatchReminder(){
   let center=UNUserNotificationCenter.current()
   guard patchAlerts else{center.removePendingNotificationRequests(withIdentifiers:["pixistory.patch-reminder"]);return}
@@ -379,12 +380,15 @@ struct ShareablePNG:Transferable {
 private struct PixelNewsFeed:Decodable {let items:[PixelNewsItem]}
 private struct PixelNewsItem:Decodable {let id:String;let type:String;let title:String;let body:String;let url:String?}
 enum NewsAlerts {
- static func check() async {
+ static var isEnabled:Bool{["notifDrops","notifDevices","notifLeaks","notifKilled","notifAvailability"].contains{UserDefaults.standard.bool(forKey:$0)}}
+ static func check() async -> Bool {
   let prefs=UserDefaults.standard
   let enabled=["notifDrops","notifDevices","notifLeaks","notifKilled","notifAvailability"].contains{prefs.bool(forKey:$0)}
-  guard enabled,let url=URL(string:"https://raw.githubusercontent.com/wrcovid4-max/PixistoryAS/main/feed/news.json"),
-        let (data,_)=try? await URLSession.shared.data(from:url),
-        let feed=try? JSONDecoder().decode(PixelNewsFeed.self,from:data) else{return}
+  guard enabled else{return true}
+  guard let url=URL(string:"https://raw.githubusercontent.com/wrcovid4-max/PixistoryAS/main/feed/news.json"),
+        let (data,response)=try? await URLSession.shared.data(from:url),
+        (response as? HTTPURLResponse)?.statusCode == 200,
+        let feed=try? JSONDecoder().decode(PixelNewsFeed.self,from:data) else{return false}
   let current=Set(feed.items.map{$0.id})
   let seen=Set(prefs.stringArray(forKey:"seenNewsIDs") ?? [])
   if !prefs.bool(forKey:"newsFeedInitialized") {
@@ -402,5 +406,6 @@ enum NewsAlerts {
    }
   }
   prefs.set(Array(seen.union(current)).sorted(),forKey:"seenNewsIDs")
+  return true
  }
 }

@@ -1,0 +1,1746 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Devices": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلات"
+          }
+        }
+      }
+    },
+    "Shelf": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شیلف"
+          }
+        }
+      }
+    },
+    "Pixel Drops": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسل ڈراپس"
+          }
+        }
+      }
+    },
+    "Discover": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دریافت"
+          }
+        }
+      }
+    },
+    "Features": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصوصیات"
+          }
+        }
+      }
+    },
+    "Ask Pixi": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسی سے پوچھیں"
+          }
+        }
+      }
+    },
+    "Analysis": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجزیہ"
+          }
+        }
+      }
+    },
+    "Drawings": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈرائنگز"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتیبات"
+          }
+        }
+      }
+    },
+    "Collection": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن"
+          }
+        }
+      }
+    },
+    "Explore": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دریافت"
+          }
+        }
+      }
+    },
+    "Personal": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذاتی"
+          }
+        }
+      }
+    },
+    "Your shelf is empty": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی شیلف خالی ہے"
+          }
+        }
+      }
+    },
+    "Add an owned device to display it here.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہاں دکھانے کے لیے اپنی ملکیت کا آلہ شامل کریں۔"
+          }
+        }
+      }
+    },
+    "Search Pixel Drops": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسل ڈراپس تلاش کریں"
+          }
+        }
+      }
+    },
+    "Includes devices in your collection": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے کلیکشن میں موجود آلات شامل ہیں"
+          }
+        }
+      }
+    },
+    "Android release": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اینڈرائیڈ ریلیز"
+          }
+        }
+      }
+    },
+    "Release date": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجرا کی تاریخ"
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوٹ"
+          }
+        }
+      }
+    },
+    "What's included": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس میں کیا شامل ہے"
+          }
+        }
+      }
+    },
+    "Supported devices": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معاون آلات"
+          }
+        }
+      }
+    },
+    "In your collection": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے کلیکشن میں"
+          }
+        }
+      }
+    },
+    "Find a device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلہ تلاش کریں"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شامل کریں"
+          }
+        }
+      }
+    },
+    "New drawing": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نئی ڈرائنگ"
+          }
+        }
+      }
+    },
+    "Draw a phone": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فون بنائیں"
+          }
+        }
+      }
+    },
+    "Drawing title": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈرائنگ کا عنوان"
+          }
+        }
+      }
+    },
+    "Phone sketch": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فون کا خاکہ"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محفوظ کریں"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منسوخ کریں"
+          }
+        }
+      }
+    },
+    "Collection overview": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن کا جائزہ"
+          }
+        }
+      }
+    },
+    "Total devices": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کل آلات"
+          }
+        }
+      }
+    },
+    "Wishlist": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خواہشات کی فہرست"
+          }
+        }
+      }
+    },
+    "Sold / gone": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فروخت شدہ"
+          }
+        }
+      }
+    },
+    "Favourites": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پسندیدہ"
+          }
+        }
+      }
+    },
+    "Recorded upgrades": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریکارڈ شدہ اپ گریڈز"
+          }
+        }
+      }
+    },
+    "Devices by category": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قسم کے لحاظ سے آلات"
+          }
+        }
+      }
+    },
+    "Top brands": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایاں برانڈز"
+          }
+        }
+      }
+    },
+    "Android versions": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اینڈرائیڈ ورژنز"
+          }
+        }
+      }
+    },
+    "Release years": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجرا کے سال"
+          }
+        }
+      }
+    },
+    "Security patch health": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیکیورٹی پیچ کی حالت"
+          }
+        }
+      }
+    },
+    "Collection insights": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن کی تفصیلات"
+          }
+        }
+      }
+    },
+    "Total storage": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کل اسٹوریج"
+          }
+        }
+      }
+    },
+    "Total RAM": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کل ریم"
+          }
+        }
+      }
+    },
+    "Oldest device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قدیم ترین آلہ"
+          }
+        }
+      }
+    },
+    "Newest release": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تازہ ترین ریلیز"
+          }
+        }
+      }
+    },
+    "Average release age": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اوسط عمر"
+          }
+        }
+      }
+    },
+    "Recorded purchase spending": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریکارڈ شدہ خریداری کے اخراجات"
+          }
+        }
+      }
+    },
+    "Collection colour palette": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن کے رنگ"
+          }
+        }
+      }
+    },
+    "Under 90 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 دن سے کم"
+          }
+        }
+      }
+    },
+    "90–180 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 سے 180 دن"
+          }
+        }
+      }
+    },
+    "Over 180 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 دن سے زیادہ"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نامعلوم"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ظاہری شکل"
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تھیم"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سسٹم"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روشن"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گہرا"
+          }
+        }
+      }
+    },
+    "App language": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایپ کی زبان"
+          }
+        }
+      }
+    },
+    "English": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انگریزی"
+          }
+        }
+      }
+    },
+    "Collection preferences": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن کی ترجیحات"
+          }
+        }
+      }
+    },
+    "Default currency": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طے شدہ کرنسی"
+          }
+        }
+      }
+    },
+    "Asset tag prefix": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اثاثہ ٹیگ کا سابقہ"
+          }
+        }
+      }
+    },
+    "Include device category in asset tags": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اثاثہ ٹیگ میں آلے کی قسم شامل کریں"
+          }
+        }
+      }
+    },
+    "Shelf display": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شیلف ڈسپلے"
+          }
+        }
+      }
+    },
+    "Match card tint to device colour": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کارڈ کا رنگ آلے کے رنگ کے مطابق رکھیں"
+          }
+        }
+      }
+    },
+    "Cloud sync": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلاؤڈ سنک"
+          }
+        }
+      }
+    },
+    "Cloud sync is not configured in this iOS target. The Android app uses Firebase Authentication and Firestore; an iOS Firebase project configuration is required before account sync can be enabled.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس iOS ورژن میں کلاؤڈ سنک ابھی ترتیب نہیں دیا گیا۔ اکاؤنٹ سنک فعال کرنے کے لیے iOS کی Firebase ترتیب درکار ہے۔"
+          }
+        }
+      }
+    },
+    "Security patch reminders": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیکیورٹی پیچ کی یاددہانیاں"
+          }
+        }
+      }
+    },
+    "Remind me about old security patches": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پرانے سیکیورٹی پیچ کے بارے میں یاد دلائیں"
+          }
+        }
+      }
+    },
+    "Remind when older than": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس مدت سے پرانا ہونے پر یاد دلائیں"
+          }
+        }
+      }
+    },
+    "90 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 دن"
+          }
+        }
+      }
+    },
+    "180 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 دن"
+          }
+        }
+      }
+    },
+    "270 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "270 دن"
+          }
+        }
+      }
+    },
+    "365 days": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 دن"
+          }
+        }
+      }
+    },
+    "News notifications": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خبروں کی اطلاعات"
+          }
+        }
+      }
+    },
+    "New devices": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نئے آلات"
+          }
+        }
+      }
+    },
+    "Leaks and reports": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لیکس اور رپورٹس"
+          }
+        }
+      }
+    },
+    "Discontinued products": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بند کی گئی مصنوعات"
+          }
+        }
+      }
+    },
+    "Feature availability": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصوصیات کی دستیابی"
+          }
+        }
+      }
+    },
+    "Pixistory checks for new stories periodically when iOS grants background refresh time. You can also refresh by opening the app. The first check records existing entries without sending old alerts.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جب iOS پس منظر میں ریفریش کی اجازت دیتا ہے تو پکس اسٹوری نئی خبریں چیک کرتی ہے۔ ایپ کھولنے پر بھی چیک کیا جاتا ہے۔ پہلی بار موجودہ خبروں کا ریکارڈ بنایا جاتا ہے، پرانی اطلاعات نہیں بھیجی جاتیں۔"
+          }
+        }
+      }
+    },
+    "Platform": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پلیٹ فارم"
+          }
+        }
+      }
+    },
+    "iOS and iPadOS": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS اور iPadOS"
+          }
+        }
+      }
+    },
+    "Storage": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسٹوریج"
+          }
+        }
+      }
+    },
+    "Apple Pencil": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایپل پینسل"
+          }
+        }
+      }
+    },
+    "Export and restore": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایکسپورٹ اور بحالی"
+          }
+        }
+      }
+    },
+    "Share collection card": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن کارڈ شیئر کریں"
+          }
+        }
+      }
+    },
+    "Export full backup": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکمل بیک اپ ایکسپورٹ کریں"
+          }
+        }
+      }
+    },
+    "Restore from backup": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیک اپ سے بحال کریں"
+          }
+        }
+      }
+    },
+    "Export CSV": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV ایکسپورٹ کریں"
+          }
+        }
+      }
+    },
+    "Export PDF": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF ایکسپورٹ کریں"
+          }
+        }
+      }
+    },
+    "Export asset labels": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اثاثہ لیبلز ایکسپورٹ کریں"
+          }
+        }
+      }
+    },
+    "Export text": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن ایکسپورٹ کریں"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعارف"
+          }
+        }
+      }
+    },
+    "Pixistory is a device collection and Google Pixel history companion for iPhone and iPad. Your collection is stored locally on this device.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکس اسٹوری آئی فون اور آئی پیڈ کے لیے آلات کا کلیکشن اور گوگل پکسل کی تاریخ کا ساتھی ہے۔ آپ کا کلیکشن اسی ڈیوائس پر محفوظ رہتا ہے۔"
+          }
+        }
+      }
+    },
+    "Android source repository": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اینڈرائیڈ سورس ریپوزٹری"
+          }
+        }
+      }
+    },
+    "iOS source repository": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS سورس ریپوزٹری"
+          }
+        }
+      }
+    },
+    "Local data": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقامی ڈیٹا"
+          }
+        }
+      }
+    },
+    "Saved drawings": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محفوظ شدہ ڈرائنگز"
+          }
+        }
+      }
+    },
+    "Attachments": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منسلک فائلیں"
+          }
+        }
+      }
+    },
+    "Ask Pixi messages": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسی کے پیغامات"
+          }
+        }
+      }
+    },
+    "Delete all devices": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمام آلات حذف کریں"
+          }
+        }
+      }
+    },
+    "Identity": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شناخت"
+          }
+        }
+      }
+    },
+    "Device name": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلے کا نام"
+          }
+        }
+      }
+    },
+    "Brand": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برانڈ"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماڈل"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قسم"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حیثیت"
+          }
+        }
+      }
+    },
+    "Condition": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت"
+          }
+        }
+      }
+    },
+    "Favourite": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پسندیدہ"
+          }
+        }
+      }
+    },
+    "Specifications": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصوصیات"
+          }
+        }
+      }
+    },
+    "Release year": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجرا کا سال"
+          }
+        }
+      }
+    },
+    "Known Android release": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معلوم اینڈرائیڈ ریلیز"
+          }
+        }
+      }
+    },
+    "Custom / unspecified": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسبِ ضرورت / غیر متعین"
+          }
+        }
+      }
+    },
+    "Android API level": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اینڈرائیڈ API لیول"
+          }
+        }
+      }
+    },
+    "Security patch": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیکیورٹی پیچ"
+          }
+        }
+      }
+    },
+    "Build number": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلڈ نمبر"
+          }
+        }
+      }
+    },
+    "Serial number": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیریل نمبر"
+          }
+        }
+      }
+    },
+    "Colour name": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رنگ کا نام"
+          }
+        }
+      }
+    },
+    "Colour hex": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رنگ کا HEX کوڈ"
+          }
+        }
+      }
+    },
+    "Storage (GB)": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسٹوریج (GB)"
+          }
+        }
+      }
+    },
+    "RAM (GB)": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریم (GB)"
+          }
+        }
+      }
+    },
+    "Organisation": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنظیم"
+          }
+        }
+      }
+    },
+    "Group": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گروپ"
+          }
+        }
+      }
+    },
+    "Custom fields JSON": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسبِ ضرورت فیلڈز JSON"
+          }
+        }
+      }
+    },
+    "Purchase": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خریداری"
+          }
+        }
+      }
+    },
+    "Purchase date": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خریداری کی تاریخ"
+          }
+        }
+      }
+    },
+    "Price": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قیمت"
+          }
+        }
+      }
+    },
+    "Currency": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کرنسی"
+          }
+        }
+      }
+    },
+    "Asset tag": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اثاثہ ٹیگ"
+          }
+        }
+      }
+    },
+    "Generate asset tag": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اثاثہ ٹیگ بنائیں"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصویر"
+          }
+        }
+      }
+    },
+    "Choose device photo": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلے کی تصویر منتخب کریں"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوٹس"
+          }
+        }
+      }
+    },
+    "New device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نیا آلہ"
+          }
+        }
+      }
+    },
+    "Edit device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلہ میں ترمیم کریں"
+          }
+        }
+      }
+    },
+    "Directory": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈائریکٹری"
+          }
+        }
+      }
+    },
+    "Availability": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیابی"
+          }
+        }
+      }
+    },
+    "Graveyard": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بند شدہ سروسز"
+          }
+        }
+      }
+    },
+    "Fold apps": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فولڈ ایپس"
+          }
+        }
+      }
+    },
+    "Googlebooks": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوگل بکس"
+          }
+        }
+      }
+    },
+    "Search features and apps": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصوصیات اور ایپس تلاش کریں"
+          }
+        }
+      }
+    },
+    "Country": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملک"
+          }
+        }
+      }
+    },
+    "Google features": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوگل کی خصوصیات"
+          }
+        }
+      }
+    },
+    "Feature data unavailable": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصوصیات کا ڈیٹا دستیاب نہیں"
+          }
+        }
+      }
+    },
+    "Source / details": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماخذ / تفصیلات"
+          }
+        }
+      }
+    },
+    "Pixel Fold apps": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسل فولڈ ایپس"
+          }
+        }
+      }
+    },
+    "Googlebook apps": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوگل بک ایپس"
+          }
+        }
+      }
+    },
+    "Directory unavailable": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈائریکٹری دستیاب نہیں"
+          }
+        }
+      }
+    },
+    "Available": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیاب"
+          }
+        }
+      }
+    },
+    "Unavailable": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیاب نہیں"
+          }
+        }
+      }
+    },
+    "Varies": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مختلف ہو سکتا ہے"
+          }
+        }
+      }
+    },
+    "Not listed as available": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیاب فہرست میں شامل نہیں"
+          }
+        }
+      }
+    },
+    "Availability conditions": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیابی کی شرائط"
+          }
+        }
+      }
+    },
+    "Location-based": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقام پر مبنی"
+          }
+        }
+      }
+    },
+    "Language-based": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زبان پر مبنی"
+          }
+        }
+      }
+    },
+    "Pixel-exclusive": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صرف پکسل کے لیے"
+          }
+        }
+      }
+    },
+    "Available from": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیاب ہونے کی تاریخ"
+          }
+        }
+      }
+    },
+    "Service": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سروس"
+          }
+        }
+      }
+    },
+    "Availability data source": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیابی کے ڈیٹا کا ماخذ"
+          }
+        }
+      }
+    },
+    "Your collection-aware assistant for devices and Android.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے آلات اور اینڈرائیڈ کے بارے میں مددگار معاون۔"
+          }
+        }
+      }
+    },
+    "Which devices need a software update?": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کن آلات کو سافٹ ویئر اپ ڈیٹ کی ضرورت ہے؟"
+          }
+        }
+      }
+    },
+    "Summarise my collection.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میرے کلیکشن کا خلاصہ بتائیں۔"
+          }
+        }
+      }
+    },
+    "Which Android versions am I missing?": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میرے پاس کون سے اینڈرائیڈ ورژنز نہیں ہیں؟"
+          }
+        }
+      }
+    },
+    "What is my oldest device?": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میرا سب سے پرانا آلہ کون سا ہے؟"
+          }
+        }
+      }
+    },
+    "You": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ"
+          }
+        }
+      }
+    },
+    "Pixi is thinking…": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسی سوچ رہا ہے…"
+          }
+        }
+      }
+    },
+    "Message Pixi…": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسی کو پیغام لکھیں…"
+          }
+        }
+      }
+    },
+    "Clear chat": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چیٹ صاف کریں"
+          }
+        }
+      }
+    },
+    "Select a device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایک آلہ منتخب کریں"
+          }
+        }
+      }
+    },
+    "Choose an item or add a device.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوئی آلہ منتخب کریں یا نیا شامل کریں۔"
+          }
+        }
+      }
+    },
+    "Search your devices": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپنے آلات تلاش کریں"
+          }
+        }
+      }
+    },
+    "Add device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلہ شامل کریں"
+          }
+        }
+      }
+    },
+    "Custom fields": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسبِ ضرورت فیلڈز"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -6,6 +6,7 @@ enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="
 struct ContentView:View {
  @Environment(\.modelContext) private var context
  @AppStorage("defaultCurrency") private var defaultCurrency="PKR"
+ @AppStorage("appLanguage") private var appLanguage="en"
  @Query(filter:#Predicate<DeviceRecord>{!$0.deleted},sort:\DeviceRecord.name) private var devices:[DeviceRecord]
  @State private var section:AppSection? = .devices;@State private var selection:String?;@State private var search="";@State private var showNew=false;@State private var editing:DeviceRecord?;@State private var statusFilter="All";@State private var typeFilter="All";@State private var sortOrder="Name"
  private var filtered:[DeviceRecord] {
@@ -30,6 +31,8 @@ struct ContentView:View {
   .sheet(item:$editing){DeviceEditorView(device:$0,isNew:false)}
   .onChange(of:section){_,s in if s != .devices{selection=nil}}
   .task{await NewsAlerts.check()}
+  .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))
+  .environment(\.layoutDirection,appLanguage == "ur" ? .rightToLeft : .leftToRight)
  }
  @ViewBuilder private var contentColumn:some View {
   switch section ?? .devices {
