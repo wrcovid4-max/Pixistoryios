@@ -20,7 +20,7 @@ struct PixelDropsView:View {
  @State private var failed=false
  @State private var query=""
  private var ownedIDs:Set<String>{Set(devices.filter{$0.deviceStatus == .owned}.compactMap{PixelKnowledgeStore.match(name:$0.name,model:$0.model)?.id})}
- private var filtered:[PixelDrop]{drops.filter{query.isEmpty || $0.title.display.localizedCaseInsensitiveContains(query) || $0.summary.display.localizedCaseInsensitiveContains(query) || $0.date.localizedCaseInsensitiveContains(query) || $0.features.contains{$0.display.localizedCaseInsensitiveContains(query)} || $0.devices.contains{PixelKnowledgeStore.data?.models.first(where:{$0.id==$0})?.name.localizedCaseInsensitiveContains(query) == true}}}
+ private var filtered:[PixelDrop]{drops.filter{query.isEmpty || $0.title.display.localizedCaseInsensitiveContains(query) || $0.summary.display.localizedCaseInsensitiveContains(query) || $0.date.localizedCaseInsensitiveContains(query) || $0.features.contains{$0.display.localizedCaseInsensitiveContains(query)}}}
  var body:some View {
   List(filtered.sorted{$0.date>$1.date}){drop in
    NavigationLink{PixelDropDetailView(drop:drop,ownedIDs:ownedIDs)}label:{
