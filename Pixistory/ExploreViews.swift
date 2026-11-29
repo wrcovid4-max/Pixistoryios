@@ -211,7 +211,9 @@ struct SettingsView:View {
   .onChange(of:patchAlerts){_,_ in updatePatchReminder()}
   .onChange(of:patchAlertDays){_,_ in updatePatchReminder()}
  }
- private var newsAlertsEnabled:Bool{notifDrops || notifDevices || notifLeaks || notifKilled || notifAvailability}\n private func requestNewsPermission(){Task{let granted=(try? await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound,.badge])) ?? false;if granted{await NewsAlerts.check()}}}\n private func updatePatchReminder(){
+ private var newsAlertsEnabled:Bool{notifDrops || notifDevices || notifLeaks || notifKilled || notifAvailability}
+ private func requestNewsPermission(){Task{let granted=(try? await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound,.badge])) ?? false;if granted{await NewsAlerts.check()}}}
+ private func updatePatchReminder(){
   let center=UNUserNotificationCenter.current()
   guard patchAlerts else{center.removePendingNotificationRequests(withIdentifiers:["pixistory.patch-reminder"]);return}
   Task {
