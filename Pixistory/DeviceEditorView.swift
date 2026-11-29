@@ -1,9 +1,13 @@
 import SwiftUI
 import SwiftData
-import PhotosUI\nimport SwiftUI
+import PhotosUI
 struct DeviceEditorView:View {
  @Environment(\.modelContext) private var context;@Environment(\.dismiss) private var dismiss
- @Bindable var device:DeviceRecord;let isNew:Bool;@State private var selectedPhoto:PhotosPickerItem?\n @AppStorage("assetPrefix") private var assetPrefix="PX"\n @AppStorage("assetDigits") private var assetDigits=4\n @AppStorage("assetUseCategory") private var assetUseCategory=true\n @AppStorage("nextAssetNumber") private var nextAssetNumber=1
+ @Bindable var device:DeviceRecord;let isNew:Bool;@State private var selectedPhoto:PhotosPickerItem?
+ @AppStorage("assetPrefix") private var assetPrefix="PX"
+ @AppStorage("assetDigits") private var assetDigits=4
+ @AppStorage("assetUseCategory") private var assetUseCategory=true
+ @AppStorage("nextAssetNumber") private var nextAssetNumber=1
  var body:some View{NavigationStack{Form{
  Section("Identity"){TextField("Device name",text:$device.name);TextField("Brand",text:$device.brand);TextField("Model",text:$device.model);Picker("Type",selection:$device.type){ForEach(DeviceType.allCases){Text($0.label).tag($0.rawValue)}};Picker("Status",selection:$device.status){ForEach(DeviceStatus.allCases){Text($0.label).tag($0.rawValue)}};Picker("Condition",selection:$device.condition){ForEach(DeviceCondition.allCases){Text($0.label).tag($0.rawValue)}};Toggle("Favourite",isOn:$device.favorite)}
  Section("Specifications"){TextField("Release year",value:$device.releaseYear,format:.number).keyboardType(.numberPad);TextField("Android version",text:$device.androidVersion);TextField("Android API level",value:$device.apiLevel,format:.number).keyboardType(.numberPad);TextField("Security patch",text:$device.securityPatch);TextField("Build number",text:$device.buildNumber);TextField("Serial number",text:$device.serial);TextField("Colour name",text:$device.colorName);TextField("Colour hex",text:$device.colorHex);TextField("Storage (GB)",value:$device.storageGb,format:.number).keyboardType(.numberPad);TextField("RAM (GB)",value:$device.ramGb,format:.number).keyboardType(.numberPad)}
