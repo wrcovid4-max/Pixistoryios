@@ -9,6 +9,7 @@ struct ShelfView:View {
  let devices:[DeviceRecord]
  @State private var currentIndex=0
  @State private var autoAdvance=true
+ @AppStorage("shelfMatchColor") private var shelfMatchColor=true
  private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
  var body:some View {
   ZStack {
@@ -50,6 +51,7 @@ struct ShelfView:View {
 }
 private struct ShelfDeviceCard:View {
  let device:DeviceRecord
+ let matchColor:Bool
  var body:some View {
   VStack(spacing:16) {
    if let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:360,maxHeight:300).clipShape(RoundedRectangle(cornerRadius:24))}
@@ -175,7 +177,9 @@ struct SettingsView:View {
  @AppStorage("patchAlerts") private var patchAlerts=false
  @AppStorage("patchAlertDays") private var patchAlertDays=180
  @AppStorage("assetPrefix") private var assetPrefix="PX"
- @AppStorage("assetDigits") private var assetDigits=4\n @AppStorage("nextAssetNumber") private var nextAssetNumber=1\n @AppStorage("shelfMatchColor") private var shelfMatchColor=true
+ @AppStorage("assetDigits") private var assetDigits=4
+ @AppStorage("nextAssetNumber") private var nextAssetNumber=1
+ @AppStorage("shelfMatchColor") private var shelfMatchColor=true
  @AppStorage("assetUseCategory") private var assetUseCategory=true
  @State private var importing=false
  @State private var importMessage:String?
@@ -184,6 +188,8 @@ struct SettingsView:View {
   Form {
    Section("Appearance"){Picker("Theme",selection:$appTheme){Text("System").tag("system");Text("Light").tag("light");Text("Dark").tag("dark")};Picker("App language",selection:$appLanguage){Text("English").tag("en");Text("اردو").tag("ur")}}
    Section("Collection preferences"){TextField("Default currency",text:$defaultCurrency).textInputAutocapitalization(.characters).autocorrectionDisabled();TextField("Asset tag prefix",text:$assetPrefix);Stepper("Asset tag digits: \(assetDigits)",value:$assetDigits,in:1...8);Toggle("Include device category in asset tags",isOn:$assetUseCategory)}
+   Section("Shelf display"){Toggle("Match card tint to device colour",isOn:$shelfMatchColor)}
+   Section("Cloud sync"){Text("Cloud sync is not configured in this iOS target. The Android app uses Firebase Authentication and Firestore; an iOS Firebase project configuration is required before account sync can be enabled.").font(.footnote).foregroundStyle(.secondary)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
    Section("Export and restore"){ShareLink(item:ShareablePNG(data:exportCard.pngData() ?? Data()),preview:SharePreview("Pixistory collection card",image:Image(uiImage:exportCard))){Label("Share collection card",systemImage:"photo")};ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportPDF,preview:SharePreview("Pixistory collection.pdf")){Label("Export PDF",systemImage:"doc.richtext")};ShareLink(item:exportLabels,preview:SharePreview("Pixistory asset labels.pdf")){Label("Export asset labels",systemImage:"barcode")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
