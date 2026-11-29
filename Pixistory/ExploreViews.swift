@@ -154,3 +154,24 @@ struct SettingsView:View {
   try context.save()
  }
 }
+
+
+struct PixelInsightsView:View {
+ let model:PixelModelData
+ var body:some View {
+  VStack(alignment:.leading,spacing:14) {
+   if let generation=PixelKnowledgeStore.data?.generations.first(where:{$0.id==model.gen}) {
+    VStack(alignment:.leading,spacing:6){Text(generation.name.display).font(.headline);Text(generation.history.display).font(.body);if !generation.features.isEmpty{Text("Generation highlights").font(.subheadline.weight(.semibold));ForEach(Array(generation.features.enumerated()),id:\\.offset){_,feature in Label(feature.display,systemImage:"sparkle").font(.subheadline)}}}
+   }
+   if let launch=model.launch {
+    VStack(alignment:.leading,spacing:5){Text("Launch").font(.headline);LabeledContent("Date",value:launch.date);LabeledContent("Event",value:launch.event.display);LabeledContent("Place",value:launch.place.display);LabeledContent("Presenter",value:launch.presenter.display);if let url=URL(string:"https://www.youtube.com/results?search_query="+(launch.query.addingPercentEncoding(withAllowedCharacters:.urlQueryAllowed) ?? "")){Link("Find launch event",destination:url)}}
+   }
+   VStack(alignment:.leading,spacing:5){Text("Specifications").font(.headline);ForEach(model.specs.keys.sorted(),id:\\.self){key in LabeledContent(key.capitalized,value:model.specs[key] ?? "")};LabeledContent("Released",value:model.released);LabeledContent("Launch Android API",value:String(model.launchApi));LabeledContent("Latest Android API",value:String(model.latestApi ?? 0));LabeledContent("Support ends",value:model.supportEnds)}
+   if let score=model.ifixitScore {LabeledContent("iFixit repair score",value:String(format:"%.0f/10",score))}
+   if let url=model.officialUrl,let link=URL(string:url){Link("Official product information",destination:link)}
+   if let url=model.specsUrl,let link=URL(string:url){Link("Full technical specifications",destination:link)}
+   if let url=model.ifixitUrl,let link=URL(string:url){Link("Repair information",destination:link)}
+   VStack(alignment:.leading,spacing:6){Text("Known issues").font(.headline);if model.faults.isEmpty{Text("No known issues are listed in the reference data.").foregroundStyle(.secondary)}else{ForEach(Array(model.faults.enumerated()),id:\\.offset){_,fault in VStack(alignment:.leading,spacing:3){Text(fault.official == true ? "Officially acknowledged":"Reported issue").font(.caption.weight(.semibold)).foregroundStyle(.secondary);Text(fault.display)}}}}
+  }.padding(.vertical,6)
+ }
+}

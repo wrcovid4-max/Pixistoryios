@@ -58,3 +58,29 @@ extension DeviceRecord {
  var addedAt:Date
  init(deviceId:String,displayName:String,mime:String,data:Data){id=UUID().uuidString;self.deviceId=deviceId;self.displayName=displayName;self.mime=mime;self.data=data;addedAt = .now}
 }
+
+
+struct PixelKnowledgeFile:Decodable { let generations:[PixelGenerationData]; let models:[PixelModelData] }
+struct PixelGenerationData:Decodable,Identifiable {
+ let id:String;let name:LocalizedText;let year:Int;let history:LocalizedText;let features:[LocalizedText]
+}
+struct PixelModelData:Decodable,Identifiable {
+ let id:String;let name:String;let gen:String;let type:String;let released:String;let launchApi:Int;let supportEnds:String
+ let specs:[String:String];let faults:[PixelFaultData];let latestApi:Int?;let officialUrl:String?;let officialIsStore:Bool?
+ let ifixitScore:Double?;let ifixitUrl:String?;let ifixitNote:String?;let specsUrl:String?;let launch:PixelLaunchData?
+}
+struct PixelFaultData:Decodable { let en:String?;let ur:String?;let official:Bool?;var display:String{en ?? ur ?? ""} }
+struct PixelLaunchData:Decodable {
+ let date:String;let event:LocalizedText;let place:LocalizedText;let presenter:LocalizedText;let query:String
+}
+enum PixelKnowledgeStore {
+ static let data:PixelKnowledgeFile? = {
+  guard let url=Bundle.main.url(forResource:"pixel_knowledge",withExtension:"json"),let bytes=try? Data(contentsOf:url) else{return nil}
+  return try? JSONDecoder().decode(PixelKnowledgeFile.self,from:bytes)
+ }()
+ static func match(name:String,model:String)->PixelModelData? {
+  func norm(_ s:String)->String{s.lowercased().replacingOccurrences(of:"google",with:"").filter{$0.isLetter || $0.isNumber}}
+  let candidates=[name,model].map(norm).filter{$0.contains("pixel") || $0.contains("nexus") || $0.contains("googlebook") || $0.contains("chromebook")}
+  return data?.models.first{m in candidates.contains(norm(m.name))}
+ }
+}
