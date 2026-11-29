@@ -61,7 +61,7 @@ struct SettingsView:View {
    Section("Collection preferences"){TextField("Default currency",text:$defaultCurrency).textInputAutocapitalization(.characters).autocorrectionDisabled();TextField("Asset tag prefix",text:$assetPrefix);Stepper("Asset tag digits: \(assetDigits)",value:$assetDigits,in:1...8);Toggle("Include device category in asset tags",isOn:$assetUseCategory)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
-   Section("Export and restore"){ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
+   Section("Export and restore"){ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportPDF,preview:SharePreview("Pixistory collection.pdf")){Label("Export PDF",systemImage:"doc.richtext")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
    Section("Local data"){LabeledContent("Saved drawings",value:"\(drawings.count)");LabeledContent("Attachments",value:"\(files.count)");LabeledContent("Ask Pixi messages",value:"\(messages.count)");Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}}
   }
   .navigationTitle("Settings")
@@ -102,6 +102,24 @@ struct SettingsView:View {
   let header="Name,Brand,Model,Type,Status,Release year,Android version,API level,Security patch,Storage GB,RAM GB,Price,Currency,Condition,Asset tag,Notes"
   let rows=devices.map{d in [d.name,d.brand,d.model,d.type,d.status,d.releaseYear.map(String.init) ?? "",d.androidVersion,d.apiLevel.map(String.init) ?? "",d.securityPatch,d.storageGb.map(String.init) ?? "",d.ramGb.map(String.init) ?? "",d.price.map(String.init) ?? "",d.currency,d.condition,d.assetTag,d.notes].map(csv).joined(separator:",")}
   return ([header]+rows).joined(separator:newline)
+ }
+ private var exportPDF:Data {
+  let page=CGRect(x:0,y:0,width:612,height:792)
+  let renderer=UIGraphicsPDFRenderer(bounds:page)
+  let lines=devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label) | \($0.androidVersion) | \($0.notes)"}
+  return renderer.pdfData { pdf in
+   for start in stride(from:0,to:max(lines.count,1),by:32) {
+    pdf.beginPage()
+    let title="Pixistory — Device Collection"
+    (title as NSString).draw(at:CGPoint(x:42,y:36),withAttributes:[.font:UIFont.boldSystemFont(ofSize:18)])
+    let date=Date().formatted(date:.long,time:.omitted)
+    (date as NSString).draw(at:CGPoint(x:42,y:62),withAttributes:[.font:UIFont.systemFont(ofSize:9),.foregroundColor:UIColor.secondaryLabel])
+    let end=min(start+32,lines.count)
+    let pageLines=lines.isEmpty ? ["No devices in this collection."] : Array(lines[start..<end])
+    (pageLines.joined(separator:"\n") as NSString).draw(in:CGRect(x:42,y:94,width:528,height:650),withAttributes:[.font:UIFont.systemFont(ofSize:10),.foregroundColor:UIColor.label])
+    ("Page \(start/32+1)" as NSString).draw(at:CGPoint(x:530,y:760),withAttributes:[.font:UIFont.systemFont(ofSize:8),.foregroundColor:UIColor.secondaryLabel])
+   }
+  }
  }
  private var exportText:String{devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)"+newline+$0.notes}.joined(separator:newline+newline)}
  private func csv(_ value:String)->String{"\""+value.replacingOccurrences(of:"\"",with:"\"\"")+"\""}
