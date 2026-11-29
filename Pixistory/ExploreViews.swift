@@ -100,7 +100,7 @@ struct SettingsView:View {
  }
  private var exportCSV:String {
   let header="Name,Brand,Model,Type,Status,Release year,Android version,API level,Security patch,Storage GB,RAM GB,Price,Currency,Condition,Asset tag,Notes"
-  let rows=devices.map{d in [d.name,d.brand,d.model,d.type,d.status,d.releaseYear.map(String.init) ?? "",d.androidVersion,d.apiLevel.map(String.init) ?? "",d.securityPatch,d.storageGb.map(String.init) ?? "",d.ramGb.map(String.init) ?? "",d.price.map(String.init) ?? "",d.currency,d.condition,d.assetTag,d.notes].map(csv).joined(separator:",")}
+  let rows=devices.map(csvRow)
   return ([header]+rows).joined(separator:newline)
  }
  private var exportPDF:Data {
@@ -122,6 +122,19 @@ struct SettingsView:View {
   }
  }
  private var exportText:String{devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)"+newline+$0.notes}.joined(separator:newline+newline)}
+ private func csvRow(_ d:DeviceRecord)->String {
+  var fields:[String]=[]
+  fields.append(d.name);fields.append(d.brand);fields.append(d.model);fields.append(d.type);fields.append(d.status)
+  fields.append(d.releaseYear.map{String($0)} ?? "")
+  fields.append(d.androidVersion)
+  fields.append(d.apiLevel.map{String($0)} ?? "")
+  fields.append(d.securityPatch)
+  fields.append(d.storageGb.map{String($0)} ?? "")
+  fields.append(d.ramGb.map{String($0)} ?? "")
+  fields.append(d.price.map{String($0)} ?? "")
+  fields.append(d.currency);fields.append(d.condition);fields.append(d.assetTag);fields.append(d.notes)
+  return fields.map(csv).joined(separator:",")
+ }
  private func csv(_ value:String)->String{"\""+value.replacingOccurrences(of:"\"",with:"\"\"")+"\""}
  private func restore(_ data:Data)throws {
   guard let root=try JSONSerialization.jsonObject(with:data) as? [String:Any],root["devices"] != nil else{throw CocoaError(.fileReadCorruptFile)}
