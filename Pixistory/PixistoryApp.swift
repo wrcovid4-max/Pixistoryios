@@ -22,7 +22,6 @@ private final class PixistoryAppDelegate:NSObject,UIApplicationDelegate {
   return true
  }
  private func handle(_ task:BGAppRefreshTask) {
-  NewsRefreshScheduler.schedule()
   let work=Task { let success=await NewsAlerts.check();task.setTaskCompleted(success:success);NewsRefreshScheduler.schedule() }
   task.expirationHandler={work.cancel()}
  }

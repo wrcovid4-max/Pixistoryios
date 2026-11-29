@@ -387,6 +387,7 @@ enum NewsAlerts {
   guard enabled else{return true}
   guard let url=URL(string:"https://raw.githubusercontent.com/wrcovid4-max/PixistoryAS/main/feed/news.json"),
         let (data,response)=try? await URLSession.shared.data(from:url),
+        !Task.isCancelled,
         (response as? HTTPURLResponse)?.statusCode == 200,
         let feed=try? JSONDecoder().decode(PixelNewsFeed.self,from:data) else{return false}
   let current=Set(feed.items.map{$0.id})

@@ -22,7 +22,7 @@ struct ContentView:View {
  private var selected:DeviceRecord?{devices.first{$0.id==selection}}
  var body:some View {
   NavigationSplitView {
-   List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog,.features]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.askPixi,.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
+   List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label(LocalizedStringKey($0.rawValue),systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog,.features]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.askPixi,.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
   } content:{contentColumn} detail:{
    if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
    else{ContentUnavailableView("Select a device",systemImage:"iphone",description:Text("Choose an item or add a device."))}
