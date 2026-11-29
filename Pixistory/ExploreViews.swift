@@ -186,7 +186,7 @@ struct SettingsView:View {
    Section("Collection preferences"){TextField("Default currency",text:$defaultCurrency).textInputAutocapitalization(.characters).autocorrectionDisabled();TextField("Asset tag prefix",text:$assetPrefix);Stepper("Asset tag digits: \(assetDigits)",value:$assetDigits,in:1...8);Toggle("Include device category in asset tags",isOn:$assetUseCategory)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
-   Section("Export and restore"){ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportPDF,preview:SharePreview("Pixistory collection.pdf")){Label("Export PDF",systemImage:"doc.richtext")};ShareLink(item:exportLabels,preview:SharePreview("Pixistory asset labels.pdf")){Label("Export asset labels",systemImage:"barcode")};;ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
+   Section("Export and restore"){ShareLink(item:exportCard,preview:SharePreview("Pixistory collection card",image:Image(uiImage:exportCard))){Label("Share collection card",systemImage:"photo")};ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportPDF,preview:SharePreview("Pixistory collection.pdf")){Label("Export PDF",systemImage:"doc.richtext")};ShareLink(item:exportLabels,preview:SharePreview("Pixistory asset labels.pdf")){Label("Export asset labels",systemImage:"barcode")};;ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
    Section("Local data"){LabeledContent("Saved drawings",value:"\(drawings.count)");LabeledContent("Attachments",value:"\(files.count)");LabeledContent("Ask Pixi messages",value:"\(messages.count)");Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}}
   }
   .navigationTitle("Settings")
@@ -214,6 +214,11 @@ struct SettingsView:View {
    let request=UNNotificationRequest(identifier:"pixistory.patch-reminder",content:content,trigger:trigger)
    try? await center.add(request)
   }
+ }
+ private var exportCard:UIImage {
+  let renderer=ImageRenderer(content:CollectionShareCard(devices:devices))
+  renderer.scale=3
+  return renderer.uiImage ?? UIImage()
  }
  private var exportJSON:Data {
   let deviceRows=devices.map{d -> [String:Any] in ["id":d.id,"name":d.name,"brand":d.brand,"model":d.model,"type":d.type,"status":d.status,"releaseYear":d.releaseYear as Any? ?? NSNull(),"apiLevel":d.apiLevel as Any? ?? NSNull(),"androidVersion":d.androidVersion,"securityPatch":d.securityPatch,"buildNumber":d.buildNumber,"serial":d.serial,"colorHex":d.colorHex,"colorName":d.colorName,"storageGb":d.storageGb as Any? ?? NSNull(),"ramGb":d.ramGb as Any? ?? NSNull(),"purchaseDate":d.purchaseDate?.timeIntervalSince1970 as Any? ?? NSNull(),"price":d.price as Any? ?? NSNull(),"currency":d.currency,"condition":d.condition,"notes":d.notes,"groupName":d.groupName,"favorite":d.favorite,"assetTag":d.assetTag,"customFieldsJSON":d.customFieldsJSON,"upgradesJSON":d.upgradesJSON,"createdAt":d.createdAt.timeIntervalSince1970,"updatedAt":d.updatedAt.timeIntervalSince1970,"deleted":d.deleted,"photoBase64":d.photoData?.base64EncodedString() ?? ""]}
@@ -323,4 +328,26 @@ struct PixelInsightsView:View {
    VStack(alignment:.leading,spacing:6){Text("Known issues").font(.headline);if model.faults.isEmpty{Text("No known issues are listed in the reference data.").foregroundStyle(.secondary)}else{ForEach(Array(model.faults.enumerated()),id:\.offset){_,fault in VStack(alignment:.leading,spacing:3){Text(fault.official == true ? "Officially acknowledged":"Reported issue").font(.caption.weight(.semibold)).foregroundStyle(.secondary);Text(fault.display)}}}}
   }.padding(.vertical,6)
  }
+}
+
+
+struct CollectionShareCard:View {
+ let devices:[DeviceRecord]
+ private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
+ private var categories:[(String,Int)]{Dictionary(grouping:owned,by:{$0.deviceType.label}).map{($0.key,$0.value.count)}.sorted{$0.1>$1.1}.prefix(5).map{$0}}
+ var body:some View {
+  VStack(alignment:.leading,spacing:18) {
+   Text("MY DEVICE COLLECTION").font(.caption.weight(.bold)).tracking(2).foregroundStyle(.white.opacity(0.7))
+   Text("Pixistory").font(.system(size:34,weight:.bold,design:.rounded)).foregroundStyle(.white)
+   Text(String(owned.count)).font(.system(size:78,weight:.light,design:.rounded)).foregroundStyle(.white)
+   Text("devices owned").font(.title3).foregroundStyle(.white.opacity(0.78))
+   HStack(spacing:28){metric(devices.filter{$0.deviceStatus == .wishlist}.count,"Wishlist");metric(devices.filter{$0.deviceStatus == .sold}.count,"Sold");metric(devices.filter{$0.favorite}.count,"Favourites")}
+   Divider().overlay(.white.opacity(0.25))
+   Text("COLLECTION BREAKDOWN").font(.caption.weight(.bold)).tracking(1.5).foregroundStyle(.white.opacity(0.7))
+   ForEach(Array(categories.enumerated()),id:\.offset){_,item in HStack{Text(item.0).foregroundStyle(.white);Spacer();Text(String(item.1)).fontWeight(.semibold).foregroundStyle(.white)}}
+   Spacer()
+   Text("Created with Pixistory").font(.caption).foregroundStyle(.white.opacity(0.6))
+  }.padding(28).frame(width:360,height:450,alignment:.topLeading).background(LinearGradient(colors:[Color(red:0.04,green:0.08,blue:0.16),Color(red:0.10,green:0.20,blue:0.42),Color(red:0.22,green:0.12,blue:0.36)],startPoint:.topLeading,endPoint:.bottomTrailing))
+ }
+ @ViewBuilder private func metric(_ value:Int,_ label:String)->some View{VStack(alignment:.leading,spacing:3){Text(String(value)).font(.title2.weight(.semibold)).foregroundStyle(.white);Text(label).font(.caption).foregroundStyle(.white.opacity(0.65))}}
 }
