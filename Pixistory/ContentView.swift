@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="Shelf",drops="Pixel Drops",catalog="Discover",analysis="Analysis",drawings="Drawings",settings="Settings";var id:String{rawValue};var symbol:String{switch self{case .devices:"iphone.gen3";case .shelf:"square.grid.2x2";case .drops:"sparkles";case .catalog:"magnifyingglass";case .analysis:"chart.bar.xaxis";case .drawings:"pencil.tip.crop.circle";case .settings:"gearshape"}}}
+enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="Shelf",drops="Pixel Drops",catalog="Discover",features="Features",analysis="Analysis",drawings="Drawings",settings="Settings";var id:String{rawValue};var symbol:String{switch self{case .devices:"iphone.gen3";case .shelf:"square.grid.2x2";case .drops:"sparkles";case .catalog:"magnifyingglass";case .features:"globe";case .analysis:"chart.bar.xaxis";case .drawings:"pencil.tip.crop.circle";case .settings:"gearshape"}}}
 struct ContentView:View {
  @Environment(\.modelContext) private var context
  @Query(filter:#Predicate<DeviceRecord>{!$0.deleted},sort:\DeviceRecord.name) private var devices:[DeviceRecord]
@@ -9,7 +9,7 @@ struct ContentView:View {
  private var selected:DeviceRecord?{devices.first{$0.id==selection}}
  var body:some View {
   NavigationSplitView {
-   List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
+   List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog,.features]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
   } content:{contentColumn} detail:{
    if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
    else{ContentUnavailableView("Select a device",systemImage:"iphone",description:Text("Choose an item or add a device."))}
@@ -26,6 +26,7 @@ struct ContentView:View {
   case .shelf:ShelfView(devices:devices)
   case .drops:PixelDropsView()
   case .catalog:CatalogView{item in let d=DeviceRecord(name:item.name,brand:item.brand,type:DeviceType(rawValue:item.type) ?? .phone);context.insert(d);selection=d.id;section = .devices}
+  case .features:FeaturesView()
   case .analysis:AnalysisView(devices:devices)
   case .drawings:DrawingLibraryView()
   case .settings:SettingsView()
