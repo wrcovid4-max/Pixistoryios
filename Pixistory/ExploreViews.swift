@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 import SwiftData
 import PencilKit
 import UIKit
@@ -10,9 +11,49 @@ struct ShelfView:View {
 }
 struct AnalysisView:View {
  let devices:[DeviceRecord]
- var body:some View{List{Section("Collection overview"){LabeledContent("Total devices",value:"\(devices.count)");LabeledContent("Owned",value:"\(devices.filter{$0.deviceStatus == .owned}.count)");LabeledContent("Wishlist",value:"\(devices.filter{$0.deviceStatus == .wishlist}.count)");LabeledContent("Sold / gone",value:"\(devices.filter{$0.deviceStatus == .sold}.count)");LabeledContent("Favourites",value:"\(devices.filter{$0.favorite}.count)")}
- Section("By category"){ForEach(DeviceType.allCases){type in let n=devices.filter{$0.deviceType == type}.count;if n>0{HStack{Text(type.label);Spacer();Text("\(n)").foregroundStyle(.secondary)}}}}
- Section("Collection insights"){LabeledContent("Total storage",value:"\(devices.compactMap{$0.storageGb}.reduce(0,+)) GB");LabeledContent("Total RAM",value:"\(devices.compactMap{$0.ramGb}.reduce(0,+)) GB");LabeledContent("Recorded upgrades",value:"\(devices.reduce(0){$0+$1.upgradeEntries.count})");if let oldest=devices.filter({$0.releaseYear != nil}).min(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Oldest device",value:"\(oldest.name) (\(oldest.releaseYear!))")};if let newest=devices.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}}}.navigationTitle("Analysis")}
+ private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
+ private var byType:[(String,Int)]{Dictionary(grouping:owned,by:{$0.deviceType.label}).map{($0.key,$0.value.count)}.sorted{$0.1>$1.1}}
+ private var byBrand:[(String,Int)]{Dictionary(grouping:owned.filter{!$0.brand.isEmpty},by:{$0.brand}).map{($0.key,$0.value.count)}.sorted{$0.1>$1.1}.prefix(8).map{$0}}
+ private var byAndroid:[(String,Int)]{Dictionary(grouping:owned.filter{!$0.androidVersion.isEmpty},by:{$0.androidVersion}).map{($0.key,$0.value.count)}.sorted{$0.0.localizedStandardCompare($1.0) == .orderedAscending}}
+ private var byYear:[(String,Int)]{Dictionary(grouping:owned.compactMap{$0.releaseYear},by:{$0}).map{(String($0.key),$0.value.count)}.sorted{$0.0<$1.0}}
+ private var patchBuckets:[(String,Int)] {
+  var fresh=0,aging=0,old=0,unknown=0
+  let formatter=DateFormatter();formatter.dateFormat="yyyy-MM-dd";formatter.locale=Locale(identifier:"en_US_POSIX")
+  for d in owned {guard let date=formatter.date(from:d.securityPatch)else{unknown += 1;continue};let days=Calendar.current.dateComponents([.day],from:date,to:Date()).day ?? 0;if days<90{fresh += 1}else if days<180{aging += 1}else{old += 1}}
+  return [("Under 90 days",fresh),("90–180 days",aging),("Over 180 days",old),("Unknown",unknown)].filter{$0.1>0}
+ }
+ private var spend:[(String,Double)]{Dictionary(grouping:devices.filter{$0.deviceStatus != .wishlist && $0.price != nil},by:{$0.currency}).map{($0.key,$0.value.reduce(0){$0+($1.price ?? 0)})}.sorted{$0.0<$1.0}}
+ private var upgrades:Int{devices.reduce(0){$0+$1.upgradeEntries.count}}
+ var body:some View {
+  List {
+   Section("Collection overview") {
+    LabeledContent("Total devices",value:String(devices.count))
+    LabeledContent("Owned",value:String(owned.count))
+    LabeledContent("Wishlist",value:String(devices.filter{$0.deviceStatus == .wishlist}.count))
+    LabeledContent("Sold / gone",value:String(devices.filter{$0.deviceStatus == .sold}.count))
+    LabeledContent("Favourites",value:String(devices.filter{$0.favorite}.count))
+    LabeledContent("Recorded upgrades",value:String(upgrades))
+   }
+   if !byType.isEmpty {Section("Devices by category"){Chart(byType,id:\.0){item in BarMark(x:.value("Category",item.0),y:.value("Devices",item.1)).foregroundStyle(by:.value("Category",item.0))}.frame(height:220)}}
+   if !byBrand.isEmpty {Section("Top brands"){Chart(byBrand,id:\.0){item in BarMark(x:.value("Brand",item.0),y:.value("Devices",item.1))}.frame(height:220)}}
+   if !byAndroid.isEmpty {Section("Android versions"){Chart(byAndroid,id:\.0){item in BarMark(x:.value("Version",item.0),y:.value("Devices",item.1))}.frame(height:220)}}
+   if !byYear.isEmpty {Section("Release years"){Chart(byYear,id:\.0){item in BarMark(x:.value("Year",item.0),y:.value("Devices",item.1))}.frame(height:220)}}
+   if !patchBuckets.isEmpty {Section("Security patch health"){Chart(patchBuckets,id:\.0){item in SectorMark(angle:.value("Devices",item.1),innerRadius:.ratio(0.58),angularInset:2).foregroundStyle(by:.value("Patch age",item.0))}.frame(height:220)}}
+   Section("Collection insights") {
+    LabeledContent("Total storage",value:"\(owned.compactMap{$0.storageGb}.reduce(0,+)) GB")
+    LabeledContent("Total RAM",value:"\(owned.compactMap{$0.ramGb}.reduce(0,+)) GB")
+    if let oldest=owned.filter({$0.releaseYear != nil}).min(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Oldest device",value:"\(oldest.name) (\(oldest.releaseYear!))")}
+    if let newest=owned.filter({$0.releaseYear != nil}).max(by:{$0.releaseYear! < $1.releaseYear!}){LabeledContent("Newest release",value:"\(newest.name) (\(newest.releaseYear!))")}
+    if !owned.isEmpty {LabeledContent("Average release age",value:String(format:"%.1f years",owned.compactMap{$0.releaseYear}.map{Double(Calendar.current.component(.year,from:Date())-$0)}.reduce(0,+)/Double(max(1,owned.compactMap{$0.releaseYear}.count))))}
+   }
+   if !spend.isEmpty {Section("Recorded purchase spending"){ForEach(spend,id:\.0){item in LabeledContent(item.0,value:item.1.formatted(.number.precision(.fractionLength(2))))}}}
+   let palette=Dictionary(grouping:owned.filter{!$0.colorHex.isEmpty},by:{$0.colorHex}).map{($0.key,$0.value.count)}.sorted{$0.1>$1.1}
+   if !palette.isEmpty {Section("Collection colour palette"){ForEach(palette,id:\.0){item in HStack{RoundedRectangle(cornerRadius:6).fill(Color(hex:item.0)).frame(width:28,height:28);Text(item.0);Spacer();Text("×\(item.1)").foregroundStyle(.secondary)}}}}
+  }.navigationTitle("Analysis")
+ }
+}
+private extension Color {
+ init(hex:String){let raw=hex.trimmingCharacters(in:CharacterSet.alphanumerics.inverted);let value=UInt64(raw,radix:16) ?? 0;self.init(.sRGB,red:Double((value>>16)&255)/255,green:Double((value>>8)&255)/255,blue:Double(value&255)/255,opacity:1)}
 }
 struct PixelDropsView:View {
  @Query(filter:#Predicate<DeviceRecord>{!$0.deleted}) private var devices:[DeviceRecord]
