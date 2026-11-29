@@ -3,6 +3,7 @@ import SwiftData
 import PencilKit
 import UIKit
 import UniformTypeIdentifiers
+import UserNotifications
 struct ShelfView:View {
  let devices:[DeviceRecord];private let columns=[GridItem(.adaptive(minimum:170),spacing:14)]
  var body:some View{ScrollView{LazyVGrid(columns:columns,spacing:14){ForEach(devices){d in VStack(alignment:.leading,spacing:7){if let data=d.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFill().frame(height:120).clipped()}else{Image(systemName:"iphone.gen3").font(.system(size:44)).frame(maxWidth:.infinity).frame(height:120).background(.quaternary)};Text(d.name).font(.headline);Text(d.brand).font(.caption).foregroundStyle(.secondary);Text(d.deviceStatus.label).font(.caption2).padding(6).background(.thinMaterial,in:Capsule())}.padding(10).background(.background,in:RoundedRectangle(cornerRadius:16)).overlay(RoundedRectangle(cornerRadius:16).stroke(.quaternary))}}.padding()}.navigationTitle("Shelf")}
@@ -44,36 +45,53 @@ struct SettingsView:View {
  @Query private var drawings:[SavedDrawing]
  @Query private var messages:[ChatMessageRecord]
  @Query private var files:[DeviceFileRecord]
+ @AppStorage("defaultCurrency") private var defaultCurrency="PKR"
+ @AppStorage("appTheme") private var appTheme="system"
+ @AppStorage("patchAlerts") private var patchAlerts=false
+ @AppStorage("patchAlertDays") private var patchAlertDays=180
+ @AppStorage("assetPrefix") private var assetPrefix="PX"
+ @AppStorage("assetDigits") private var assetDigits=4
+ @AppStorage("assetUseCategory") private var assetUseCategory=true
  @State private var importing=false
  @State private var importMessage:String?
  private var newline:String {String(UnicodeScalar(10)!)}
  var body:some View {
   Form {
+   Section("Appearance"){Picker("Theme",selection:$appTheme){Text("System").tag("system");Text("Light").tag("light");Text("Dark").tag("dark")}}
+   Section("Collection preferences"){TextField("Default currency",text:$defaultCurrency).textInputAutocapitalization(.characters).autocorrectionDisabled();TextField("Asset tag prefix",text:$assetPrefix);Stepper("Asset tag digits: \(assetDigits)",value:$assetDigits,in:1...8);Toggle("Include device category in asset tags",isOn:$assetUseCategory)}
+   Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
-   Section("Export and restore") {
-    ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")}
-    Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true}
-    if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)}
-    ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")}
-    ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}
-   }
-   Section("Local data") {
-    LabeledContent("Saved drawings",value:"\(drawings.count)")
-    LabeledContent("Attachments",value:"\(files.count)")
-    LabeledContent("Ask Pixi messages",value:"\(messages.count)")
-    Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}
-   }
+   Section("Export and restore"){ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
+   Section("Local data"){LabeledContent("Saved drawings",value:"\(drawings.count)");LabeledContent("Attachments",value:"\(files.count)");LabeledContent("Ask Pixi messages",value:"\(messages.count)");Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}}
   }
   .navigationTitle("Settings")
   .fileImporter(isPresented:$importing,allowedContentTypes:[.json],allowsMultipleSelection:false){result in
-   do {let url=try result.get().first ?? {throw CocoaError(.fileReadNoSuchFile)}();let access=url.startAccessingSecurityScopedResource();defer{if access{url.stopAccessingSecurityScopedResource()}};let data=try Data(contentsOf:url);try restore(data);importMessage="Backup restored successfully."}
+   do{let url=try result.get().first ?? {throw CocoaError(.fileReadNoSuchFile)}();let access=url.startAccessingSecurityScopedResource();defer{if access{url.stopAccessingSecurityScopedResource()}};try restore(Data(contentsOf:url));importMessage="Backup restored successfully."}
    catch{importMessage="Could not restore backup: \(error.localizedDescription)"}
+  }
+  .task{updatePatchReminder()}
+  .onChange(of:patchAlerts){_,_ in updatePatchReminder()}
+  .onChange(of:patchAlertDays){_,_ in updatePatchReminder()}
+ }
+ private func updatePatchReminder(){
+  let center=UNUserNotificationCenter.current()
+  guard patchAlerts else{center.removePendingNotificationRequests(withIdentifiers:["pixistory.patch-reminder"]);return}
+  Task {
+   let granted=(try? await center.requestAuthorization(options:[.alert,.sound,.badge])) ?? false
+   guard granted else{return}
+   let formatter=DateFormatter();formatter.dateFormat="yyyy-MM-dd";formatter.locale=Locale(identifier:"en_US_POSIX")
+   let cutoff=Calendar.current.date(byAdding:.day,value:-patchAlertDays,to:Date()) ?? Date()
+   let stale=devices.filter{$0.deviceStatus == .owned && !($0.securityPatch.isEmpty) && (formatter.date(from:$0.securityPatch) ?? Date()) < cutoff}
+   guard !stale.isEmpty else{center.removePendingNotificationRequests(withIdentifiers:["pixistory.patch-reminder"]);return}
+   let content=UNMutableNotificationContent();content.title="Review your device security patches";content.body="\(stale.count) owned device(s) have a security patch older than your reminder threshold.";content.sound = .default
+   var components=DateComponents();components.hour=9;components.minute=0
+   let trigger=UNCalendarNotificationTrigger(dateMatching:components,repeats:true)
+   let request=UNNotificationRequest(identifier:"pixistory.patch-reminder",content:content,trigger:trigger)
+   try? await center.add(request)
   }
  }
  private var exportJSON:Data {
-  let deviceRows=devices.map{d -> [String:Any] in
-   ["id":d.id,"name":d.name,"brand":d.brand,"model":d.model,"type":d.type,"status":d.status,"releaseYear":d.releaseYear as Any? ?? NSNull(),"apiLevel":d.apiLevel as Any? ?? NSNull(),"androidVersion":d.androidVersion,"securityPatch":d.securityPatch,"buildNumber":d.buildNumber,"serial":d.serial,"colorHex":d.colorHex,"colorName":d.colorName,"storageGb":d.storageGb as Any? ?? NSNull(),"ramGb":d.ramGb as Any? ?? NSNull(),"purchaseDate":d.purchaseDate?.timeIntervalSince1970 as Any? ?? NSNull(),"price":d.price as Any? ?? NSNull(),"currency":d.currency,"condition":d.condition,"notes":d.notes,"groupName":d.groupName,"favorite":d.favorite,"assetTag":d.assetTag,"customFieldsJSON":d.customFieldsJSON,"upgradesJSON":d.upgradesJSON,"createdAt":d.createdAt.timeIntervalSince1970,"updatedAt":d.updatedAt.timeIntervalSince1970,"deleted":d.deleted,"photoBase64":d.photoData?.base64EncodedString() ?? ""]
-  }
+  let deviceRows=devices.map{d -> [String:Any] in ["id":d.id,"name":d.name,"brand":d.brand,"model":d.model,"type":d.type,"status":d.status,"releaseYear":d.releaseYear as Any? ?? NSNull(),"apiLevel":d.apiLevel as Any? ?? NSNull(),"androidVersion":d.androidVersion,"securityPatch":d.securityPatch,"buildNumber":d.buildNumber,"serial":d.serial,"colorHex":d.colorHex,"colorName":d.colorName,"storageGb":d.storageGb as Any? ?? NSNull(),"ramGb":d.ramGb as Any? ?? NSNull(),"purchaseDate":d.purchaseDate?.timeIntervalSince1970 as Any? ?? NSNull(),"price":d.price as Any? ?? NSNull(),"currency":d.currency,"condition":d.condition,"notes":d.notes,"groupName":d.groupName,"favorite":d.favorite,"assetTag":d.assetTag,"customFieldsJSON":d.customFieldsJSON,"upgradesJSON":d.upgradesJSON,"createdAt":d.createdAt.timeIntervalSince1970,"updatedAt":d.updatedAt.timeIntervalSince1970,"deleted":d.deleted,"photoBase64":d.photoData?.base64EncodedString() ?? ""]}
   let fileRows=files.map{["id":$0.id,"deviceId":$0.deviceId,"displayName":$0.displayName,"mime":$0.mime,"dataBase64":$0.data.base64EncodedString(),"addedAt":$0.addedAt.timeIntervalSince1970] as [String:Any]}
   let drawingRows=drawings.map{["id":$0.id,"title":$0.title,"drawingBase64":$0.drawingData.base64EncodedString(),"createdAt":$0.createdAt.timeIntervalSince1970] as [String:Any]}
   let chatRows=messages.map{["id":$0.id,"role":$0.role,"text":$0.text,"createdAt":$0.createdAt.timeIntervalSince1970] as [String:Any]}
@@ -85,44 +103,23 @@ struct SettingsView:View {
   let rows=devices.map{d in [d.name,d.brand,d.model,d.type,d.status,d.releaseYear.map(String.init) ?? "",d.androidVersion,d.apiLevel.map(String.init) ?? "",d.securityPatch,d.storageGb.map(String.init) ?? "",d.ramGb.map(String.init) ?? "",d.price.map(String.init) ?? "",d.currency,d.condition,d.assetTag,d.notes].map(csv).joined(separator:",")}
   return ([header]+rows).joined(separator:newline)
  }
- private var exportText:String {
-  devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)"+newline+$0.notes}.joined(separator:newline+newline)
- }
+ private var exportText:String{devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)"+newline+$0.notes}.joined(separator:newline+newline)}
  private func csv(_ value:String)->String{"\""+value.replacingOccurrences(of:"\"",with:"\"\"")+"\""}
  private func restore(_ data:Data)throws {
-  guard let root=try JSONSerialization.jsonObject(with:data) as? [String:Any],(root["format"] as? String)=="Pixistory full backup" || root["devices"] != nil else{throw CocoaError(.fileReadCorruptFile)}
+  guard let root=try JSONSerialization.jsonObject(with:data) as? [String:Any],root["devices"] != nil else{throw CocoaError(.fileReadCorruptFile)}
   for row in root["devices"] as? [[String:Any]] ?? [] {
    guard let id=row["id"] as? String else{continue}
    let d=devices.first{$0.id==id} ?? DeviceRecord()
-   d.id=id;d.name=row["name"] as? String ?? "";d.brand=row["brand"] as? String ?? "";d.model=row["model"] as? String ?? "";d.type=row["type"] as? String ?? "OTHER";d.status=row["status"] as? String ?? "OWNED"
-   d.releaseYear=row["releaseYear"] as? Int;d.apiLevel=row["apiLevel"] as? Int;d.androidVersion=row["androidVersion"] as? String ?? "";d.securityPatch=row["securityPatch"] as? String ?? "";d.buildNumber=row["buildNumber"] as? String ?? "";d.serial=row["serial"] as? String ?? "";d.colorHex=row["colorHex"] as? String ?? "";d.colorName=row["colorName"] as? String ?? "";d.storageGb=row["storageGb"] as? Int;d.ramGb=row["ramGb"] as? Int
+   d.id=id;d.name=row["name"] as? String ?? "";d.brand=row["brand"] as? String ?? "";d.model=row["model"] as? String ?? "";d.type=row["type"] as? String ?? "OTHER";d.status=row["status"] as? String ?? "OWNED";d.releaseYear=row["releaseYear"] as? Int;d.apiLevel=row["apiLevel"] as? Int;d.androidVersion=row["androidVersion"] as? String ?? "";d.securityPatch=row["securityPatch"] as? String ?? "";d.buildNumber=row["buildNumber"] as? String ?? "";d.serial=row["serial"] as? String ?? "";d.colorHex=row["colorHex"] as? String ?? "";d.colorName=row["colorName"] as? String ?? "";d.storageGb=row["storageGb"] as? Int;d.ramGb=row["ramGb"] as? Int
    if let t=row["purchaseDate"] as? Double{d.purchaseDate=Date(timeIntervalSince1970:t)}
    d.price=row["price"] as? Double;d.currency=row["currency"] as? String ?? "PKR";d.condition=row["condition"] as? String ?? "GOOD";d.notes=row["notes"] as? String ?? "";d.groupName=row["groupName"] as? String ?? "";d.favorite=row["favorite"] as? Bool ?? false;d.assetTag=row["assetTag"] as? String ?? "";d.customFieldsJSON=row["customFieldsJSON"] as? String ?? "{}";d.upgradesJSON=row["upgradesJSON"] as? String ?? "[]";d.deleted=row["deleted"] as? Bool ?? false
    if let b=row["photoBase64"] as? String{d.photoData=Data(base64Encoded:b)}
    if let t=row["createdAt"] as? Double{d.createdAt=Date(timeIntervalSince1970:t)};if let t=row["updatedAt"] as? Double{d.updatedAt=Date(timeIntervalSince1970:t)}
    if !devices.contains(where:{$0.id==id}){context.insert(d)}
   }
-  for row in root["files"] as? [[String:Any]] ?? [] {
-   guard let id=row["id"] as? String,let encoded=row["dataBase64"] as? String,let bytes=Data(base64Encoded:encoded) else{continue}
-   let f=files.first{$0.id==id} ?? DeviceFileRecord(deviceId:row["deviceId"] as? String ?? "",displayName:row["displayName"] as? String ?? "Attachment",mime:row["mime"] as? String ?? "application/octet-stream",data:bytes)
-   f.id=id;f.deviceId=row["deviceId"] as? String ?? "";f.displayName=row["displayName"] as? String ?? "Attachment";f.mime=row["mime"] as? String ?? "application/octet-stream";f.data=bytes
-   if let t=row["addedAt"] as? Double{f.addedAt=Date(timeIntervalSince1970:t)}
-   if !files.contains(where:{$0.id==id}){context.insert(f)}
-  }
-  for row in root["drawings"] as? [[String:Any]] ?? [] {
-   guard let id=row["id"] as? String,let encoded=row["drawingBase64"] as? String,let bytes=Data(base64Encoded:encoded) else{continue}
-   let d=drawings.first{$0.id==id} ?? SavedDrawing(title:row["title"] as? String ?? "Drawing",drawingData:bytes)
-   d.id=id;d.title=row["title"] as? String ?? "Drawing";d.drawingData=bytes
-   if let t=row["createdAt"] as? Double{d.createdAt=Date(timeIntervalSince1970:t)}
-   if !drawings.contains(where:{$0.id==id}){context.insert(d)}
-  }
-  for row in root["chat"] as? [[String:Any]] ?? [] {
-   guard let id=row["id"] as? String else{continue}
-   let m=messages.first{$0.id==id} ?? ChatMessageRecord(role:row["role"] as? String ?? "assistant",text:row["text"] as? String ?? "")
-   m.id=id;m.role=row["role"] as? String ?? "assistant";m.text=row["text"] as? String ?? ""
-   if let t=row["createdAt"] as? Double{m.createdAt=Date(timeIntervalSince1970:t)}
-   if !messages.contains(where:{$0.id==id}){context.insert(m)}
-  }
+  for row in root["files"] as? [[String:Any]] ?? [] {guard let id=row["id"] as? String,let b=row["dataBase64"] as? String,let bytes=Data(base64Encoded:b) else{continue};let f=files.first{$0.id==id} ?? DeviceFileRecord(deviceId:row["deviceId"] as? String ?? "",displayName:row["displayName"] as? String ?? "Attachment",mime:row["mime"] as? String ?? "application/octet-stream",data:bytes);f.id=id;f.deviceId=row["deviceId"] as? String ?? "";f.displayName=row["displayName"] as? String ?? "Attachment";f.mime=row["mime"] as? String ?? "application/octet-stream";f.data=bytes;if let t=row["addedAt"] as? Double{f.addedAt=Date(timeIntervalSince1970:t)};if !files.contains(where:{$0.id==id}){context.insert(f)}}
+  for row in root["drawings"] as? [[String:Any]] ?? [] {guard let id=row["id"] as? String,let b=row["drawingBase64"] as? String,let bytes=Data(base64Encoded:b) else{continue};let d=drawings.first{$0.id==id} ?? SavedDrawing(title:row["title"] as? String ?? "Drawing",drawingData:bytes);d.id=id;d.title=row["title"] as? String ?? "Drawing";d.drawingData=bytes;if let t=row["createdAt"] as? Double{d.createdAt=Date(timeIntervalSince1970:t)};if !drawings.contains(where:{$0.id==id}){context.insert(d)}}
+  for row in root["chat"] as? [[String:Any]] ?? [] {guard let id=row["id"] as? String else{continue};let m=messages.first{$0.id==id} ?? ChatMessageRecord(role:row["role"] as? String ?? "assistant",text:row["text"] as? String ?? "");m.id=id;m.role=row["role"] as? String ?? "assistant";m.text=row["text"] as? String ?? "";if let t=row["createdAt"] as? Double{m.createdAt=Date(timeIntervalSince1970:t)};if !messages.contains(where:{$0.id==id}){context.insert(m)}}
   try context.save()
  }
 }
