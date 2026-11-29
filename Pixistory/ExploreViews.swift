@@ -6,8 +6,62 @@ import UIKit
 import UniformTypeIdentifiers
 import UserNotifications
 struct ShelfView:View {
- let devices:[DeviceRecord];private let columns=[GridItem(.adaptive(minimum:170),spacing:14)]
- var body:some View{ScrollView{LazyVGrid(columns:columns,spacing:14){ForEach(devices){d in VStack(alignment:.leading,spacing:7){if let data=d.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFill().frame(height:120).clipped()}else{Image(systemName:"iphone.gen3").font(.system(size:44)).frame(maxWidth:.infinity).frame(height:120).background(.quaternary)};Text(d.name).font(.headline);Text(d.brand).font(.caption).foregroundStyle(.secondary);Text(d.deviceStatus.label).font(.caption2).padding(6).background(.thinMaterial,in:Capsule())}.padding(10).background(.background,in:RoundedRectangle(cornerRadius:16)).overlay(RoundedRectangle(cornerRadius:16).stroke(.quaternary))}}.padding()}.navigationTitle("Shelf")}
+ let devices:[DeviceRecord]
+ @State private var currentIndex=0
+ @State private var autoAdvance=true
+ private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
+ var body:some View {
+  ZStack {
+   LinearGradient(colors:[Color(red:0.025,green:0.04,blue:0.09),Color(red:0.08,green:0.12,blue:0.25),Color(red:0.12,green:0.08,blue:0.22)],startPoint:.topLeading,endPoint:.bottomTrailing).ignoresSafeArea()
+   if owned.isEmpty {ContentUnavailableView("Your shelf is empty",systemImage:"square.grid.2x2",description:Text("Add an owned device to display it here.")).foregroundStyle(.white)}
+   else {
+    VStack(spacing:18) {
+     TimelineView(.periodic(from:.now,by:1)){context in
+      VStack(spacing:3){Text(context.date.formatted(date:.omitted,time:.shortened)).font(.system(size:48,weight:.light,design:.rounded)).monospacedDigit();Text(context.date.formatted(date:.complete,time:.omitted)).font(.subheadline).foregroundStyle(.white.opacity(0.72))}
+     }.foregroundStyle(.white).padding(.top,16)
+     TabView(selection:$currentIndex) {
+      ForEach(Array(owned.enumerated()),id:\.element.id){index,device in
+       ShelfDeviceCard(device:device).tag(index).padding(.horizontal,18)
+      }
+     }.tabViewStyle(.page(indexDisplayMode:.never)).frame(maxHeight:.infinity)
+     HStack(spacing:22) {
+      Button{withAnimation{currentIndex=(currentIndex-1+owned.count)%owned.count}}label:{Image(systemName:"chevron.left").font(.title3).frame(width:48,height:48).background(.white.opacity(0.12),in:Circle())}.disabled(owned.count<2)
+      Button{autoAdvance.toggle()}label:{Image(systemName:autoAdvance ? "pause.fill":"play.fill").font(.title3).frame(width:56,height:56).background(.white.opacity(0.18),in:Circle())}
+      Button{withAnimation{currentIndex=(currentIndex+1)%owned.count}}label:{Image(systemName:"chevron.right").font(.title3).frame(width:48,height:48).background(.white.opacity(0.12),in:Circle())}.disabled(owned.count<2)
+     }.buttonStyle(.plain).foregroundStyle(.white).padding(.bottom,20)
+     Text("\(currentIndex+1) of \(owned.count) devices").font(.caption).foregroundStyle(.white.opacity(0.65)).padding(.bottom,10)
+    }.padding(.horizontal,12)
+   }
+  }
+  .navigationTitle("Shelf")
+  .navigationBarTitleDisplayMode(.inline)
+  .toolbarColorScheme(.dark,for:.navigationBar)
+  .task(id:autoAdvance) {
+   guard autoAdvance,owned.count>1 else{return}
+   while !Task.isCancelled {
+    try? await Task.sleep(for:.seconds(7.6))
+    if Task.isCancelled{return}
+    withAnimation(.easeInOut(duration:0.6)){currentIndex=(currentIndex+1)%owned.count}
+   }
+  }
+  .onAppear{UIApplication.shared.isIdleTimerDisabled=true}
+  .onDisappear{UIApplication.shared.isIdleTimerDisabled=false}
+ }
+}
+private struct ShelfDeviceCard:View {
+ let device:DeviceRecord
+ var body:some View {
+  VStack(spacing:16) {
+   if let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:360,maxHeight:300).clipShape(RoundedRectangle(cornerRadius:24))}
+   else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:110,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:270)}
+   VStack(spacing:6) {
+    Text(device.name.isEmpty ? device.model : device.name).font(.system(size:30,weight:.semibold,design:.rounded)).multilineTextAlignment(.center)
+    Text([device.brand,device.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.white.opacity(0.7))
+    HStack(spacing:8){Text(device.deviceType.label);if !device.androidVersion.isEmpty{Text("·");Text("Android \(device.androidVersion)")};if let year=device.releaseYear{Text("·");Text(String(year))}}.font(.caption).foregroundStyle(.white.opacity(0.68))
+   }.foregroundStyle(.white)
+   if !device.notes.isEmpty{Text(device.notes).font(.subheadline).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).lineLimit(3).padding(.horizontal,20)}
+  }.padding(22).frame(maxWidth:520).frame(maxWidth:.infinity,maxHeight:.infinity).background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:30)).overlay(RoundedRectangle(cornerRadius:30).stroke(.white.opacity(0.13),lineWidth:1))
+ }
 }
 struct AnalysisView:View {
  let devices:[DeviceRecord]
