@@ -392,7 +392,7 @@ enum NewsAlerts {
   let current=Set(feed.items.map{$0.id})
   let seen=Set(prefs.stringArray(forKey:"seenNewsIDs") ?? [])
   if !prefs.bool(forKey:"newsFeedInitialized") {
-   prefs.set(Array(current),forKey:"seenNewsIDs");prefs.set(true,forKey:"newsFeedInitialized");return
+   prefs.set(Array(current),forKey:"seenNewsIDs");prefs.set(true,forKey:"newsFeedInitialized");return true
   }
   let center=UNUserNotificationCenter.current()
   for item in feed.items where !seen.contains(item.id) {
