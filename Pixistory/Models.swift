@@ -10,10 +10,10 @@ enum DeviceCondition:String,CaseIterable,Identifiable {case new="NEW",excellent=
  var colorHex:String;var colorName:String;var storageGb:Int?;var ramGb:Int?;var purchaseDate:Date?;var price:Double?;var currency:String
  var condition:String;var notes:String;var groupName:String;var favorite:Bool;var assetTag:String;var photoData:Data?
  var customFieldsJSON:String;var upgradesJSON:String;var createdAt:Date;var updatedAt:Date;var deleted:Bool
- init(name:String="",brand:String="",model:String="",type:DeviceType = .phone,status:DeviceStatus = .owned) {
+ init(name:String="",brand:String="",model:String="",type:DeviceType = .phone,status:DeviceStatus = .owned,currency:String="PKR") {
   id=UUID().uuidString;self.name=name;self.brand=brand;self.model=model;self.type=type.rawValue;self.status=status.rawValue
   releaseYear=nil;apiLevel=nil;androidVersion="";securityPatch="";buildNumber="";serial="";colorHex="";colorName=""
-  storageGb=nil;ramGb=nil;purchaseDate=nil;price=nil;currency="PKR";condition=DeviceCondition.good.rawValue
+  storageGb=nil;ramGb=nil;purchaseDate=nil;price=nil;self.currency=currency;condition=DeviceCondition.good.rawValue
   notes="";groupName="";favorite=false;assetTag="";photoData=nil;customFieldsJSON="{}";upgradesJSON="[]";createdAt = .now;updatedAt = .now;deleted=false
  }
  var deviceType:DeviceType{DeviceType(rawValue:type) ?? .other}

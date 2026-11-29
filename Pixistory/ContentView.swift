@@ -5,6 +5,7 @@ import CoreImage.CIFilterBuiltins
 enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="Shelf",drops="Pixel Drops",catalog="Discover",features="Features",askPixi="Ask Pixi",analysis="Analysis",drawings="Drawings",settings="Settings";var id:String{rawValue};var symbol:String{switch self{case .devices:"iphone.gen3";case .shelf:"square.grid.2x2";case .drops:"sparkles";case .catalog:"magnifyingglass";case .features:"globe";case .askPixi:"sparkles";case .analysis:"chart.bar.xaxis";case .drawings:"pencil.tip.crop.circle";case .settings:"gearshape"}}}
 struct ContentView:View {
  @Environment(\.modelContext) private var context
+ @AppStorage("defaultCurrency") private var defaultCurrency="PKR"
  @Query(filter:#Predicate<DeviceRecord>{!$0.deleted},sort:\DeviceRecord.name) private var devices:[DeviceRecord]
  @State private var section:AppSection? = .devices;@State private var selection:String?;@State private var search="";@State private var showNew=false;@State private var editing:DeviceRecord?;@State private var statusFilter="All";@State private var typeFilter="All";@State private var sortOrder="Name"
  private var filtered:[DeviceRecord] {
@@ -25,7 +26,7 @@ struct ContentView:View {
    if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
    else{ContentUnavailableView("Select a device",systemImage:"iphone",description:Text("Choose an item or add a device."))}
   }
-  .sheet(isPresented:$showNew){DeviceEditorView(device:DeviceRecord(),isNew:true)}
+  .sheet(isPresented:$showNew){DeviceEditorView(device:DeviceRecord(currency:defaultCurrency),isNew:true)}
   .sheet(item:$editing){DeviceEditorView(device:$0,isNew:false)}
   .onChange(of:section){_,s in if s != .devices{selection=nil}}
  }
@@ -45,7 +46,7 @@ struct ContentView:View {
    .navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}}}
   case .shelf:ShelfView(devices:devices)
   case .drops:PixelDropsView()
-  case .catalog:CatalogView{item in let d=DeviceRecord(name:item.name,brand:item.brand,type:DeviceType(rawValue:item.type) ?? .phone);context.insert(d);selection=d.id;section = .devices}
+  case .catalog:CatalogView{item in let d=DeviceRecord(name:item.name,brand:item.brand,type:DeviceType(rawValue:item.type) ?? .phone,currency:defaultCurrency);context.insert(d);selection=d.id;section = .devices}
   case .features:FeaturesView()
   case .askPixi:AskPixiView()
   case .analysis:AnalysisView(devices:devices)
