@@ -64,13 +64,28 @@ struct DeviceDetailView:View {
  @State private var importing=false
  @State private var showUpgrade=false
  private var files:[DeviceFileRecord]{allFiles.filter{$0.deviceId==device.id}.sorted{$0.addedAt>$1.addedAt}}
+ private var customFields:[(String,String)] {
+  guard let data=device.customFieldsJSON.data(using:.utf8),let values=try? JSONSerialization.jsonObject(with:data) as? [String:String] else{return []}
+  return values.sorted{$0.key.localizedStandardCompare($1.key) == .orderedAscending}.map{($0.key,$0.value)}
+ }
+ private var shareSummary:String {
+  var lines=[device.name, [device.brand,device.model].filter{!$0.isEmpty}.joined(separator:" "),device.deviceType.label,device.deviceStatus.label]
+  if !device.androidVersion.isEmpty{lines.append("Android "+device.androidVersion)}
+  if let api=device.apiLevel{lines.append("API level "+String(api))}
+  if !device.securityPatch.isEmpty{lines.append("Security patch "+device.securityPatch)}
+  if let year=device.releaseYear{lines.append("Release year "+String(year))}
+  if !device.assetTag.isEmpty{lines.append("Asset tag "+device.assetTag)}
+  if !device.notes.isEmpty{lines.append(device.notes)}
+  return lines.filter{!$0.isEmpty}.joined(separator:"\n")
+ }
  var body:some View {
   Form {
    Section{HStack{Spacer();Image(systemName:"iphone.gen3").font(.system(size:72)).foregroundStyle(.secondary);Spacer()}.padding()}
    Section("Device"){LabeledContent("Name",value:device.name);LabeledContent("Brand",value:device.brand);LabeledContent("Model",value:device.model);LabeledContent("Type",value:device.deviceType.label);LabeledContent("Status",value:device.deviceStatus.label);LabeledContent("Condition",value:device.deviceCondition.label);if !device.assetTag.isEmpty{LabeledContent("Asset tag",value:device.assetTag)}}
    if !device.assetTag.isEmpty { Section("Asset tag") { Text(device.assetTag).font(.headline).textSelection(.enabled); if let image=assetBarcode(device.assetTag){Image(uiImage:image).resizable().interpolation(.none).scaledToFit().frame(height:72).frame(maxWidth:.infinity)} } }
-   Section("Specifications"){if let y=device.releaseYear{LabeledContent("Release year",value:String(y))};if !device.androidVersion.isEmpty{LabeledContent("Android version",value:device.androidVersion)};if let a=device.apiLevel{LabeledContent("API level",value:String(a))};if !device.securityPatch.isEmpty{LabeledContent("Security patch",value:device.securityPatch)};if let s=device.storageGb{LabeledContent("Storage",value:"\(s) GB")};if let r=device.ramGb{LabeledContent("RAM",value:"\(r) GB")};if !device.colorName.isEmpty{LabeledContent("Colour",value:device.colorName)};if !device.buildNumber.isEmpty{LabeledContent("Build",value:device.buildNumber)};if !device.serial.isEmpty{LabeledContent("Serial",value:device.serial)}}
-   if let pixel=PixelKnowledgeStore.match(name:device.name,model:device.model){Section("Google device history"){PixelInsightsView(model:pixel)};if let latest=pixel.latestApi,latest > (device.apiLevel ?? 0),let version=AndroidVersionCatalog.version(for:latest){Section("Latest supported Android"){LabeledContent("Latest version",value:"Android \(version)");Button("Mark device as updated",systemImage:"checkmark.circle"){var entries=device.upgradeEntries;entries.append(DeviceUpgrade(from:device.androidVersion,to:version,note:"Marked as latest supported release"));if let data=try? JSONEncoder().encode(entries),let json=String(data:data,encoding:.utf8){device.upgradesJSON=json};device.androidVersion=version;device.apiLevel=latest;device.updatedAt = .now;try? context.save()}}}}
+   Section("Specifications"){if let y=device.releaseYear{LabeledContent("Release year",value:String(y))};if !device.androidVersion.isEmpty{LabeledContent("Android version",value:device.androidVersion)};if let a=device.apiLevel{LabeledContent("API level",value:String(a))};if !device.securityPatch.isEmpty{LabeledContent("Security patch",value:device.securityPatch)};if let s=device.storageGb{LabeledContent("Storage",value:"\(s) GB")};if let r=device.ramGb{LabeledContent("RAM",value:"\(r) GB")};if !device.colorName.isEmpty{LabeledContent("Colour",value:device.colorName)};if !device.buildNumber.isEmpty{LabeledContent("Build",value:device.buildNumber)};if !device.serial.isEmpty{LabeledContent("Serial",value:device.serial)};if !device.groupName.isEmpty{LabeledContent("Group",value:device.groupName)}}
+   if let purchase=device.purchaseDate {Section("Purchase"){LabeledContent("Purchase date",value:purchase.formatted(date:.abbreviated,time:.omitted));if let price=device.price{LabeledContent("Price",value:"\(price.formatted(.number.precision(.fractionLength(2)))) \(device.currency)")}}}
+   if !customFields.isEmpty {Section("Custom fields"){ForEach(Array(customFields.enumerated()),id:\.offset){_,field in LabeledContent(field.0,value:field.1)}}}\n   if let pixel=PixelKnowledgeStore.match(name:device.name,model:device.model){Section("Google device history"){PixelInsightsView(model:pixel)};if let latest=pixel.latestApi,latest > (device.apiLevel ?? 0),let version=AndroidVersionCatalog.version(for:latest){Section("Latest supported Android"){LabeledContent("Latest version",value:"Android \(version)");Button("Mark device as updated",systemImage:"checkmark.circle"){var entries=device.upgradeEntries;entries.append(DeviceUpgrade(from:device.androidVersion,to:version,note:"Marked as latest supported release"));if let data=try? JSONEncoder().encode(entries),let json=String(data:data,encoding:.utf8){device.upgradesJSON=json};device.androidVersion=version;device.apiLevel=latest;device.updatedAt = .now;try? context.save()}}}}
    Section("Upgrade history") {
     if device.upgradeEntries.isEmpty{Text("No upgrades recorded").foregroundStyle(.secondary)}
     ForEach(device.upgradeEntries){u in VStack(alignment:.leading,spacing:4){Text("\(u.from) → \(u.to)").font(.headline);Text(u.date.formatted(date:.abbreviated,time:.omitted)).font(.caption).foregroundStyle(.secondary);if !u.note.isEmpty{Text(u.note).font(.subheadline)}}}
@@ -83,7 +98,7 @@ struct DeviceDetailView:View {
     Button("Attach files",systemImage:"paperclip"){importing=true}
    }
    if !device.notes.isEmpty{Section("Notes"){Text(device.notes)}}
-   Section{Button("Edit device",systemImage:"pencil",action:onEdit);Button("Move to deleted",systemImage:"trash",role:.destructive,action:onDelete)}
+   Section{ShareLink(item:shareSummary){Label("Share device",systemImage:"square.and.arrow.up")};Button("Edit device",systemImage:"pencil",action:onEdit);Button("Move to deleted",systemImage:"trash",role:.destructive,action:onDelete)}
   }
   .navigationTitle(device.name.isEmpty ? "Device":device.name)
   .navigationBarTitleDisplayMode(.inline)
