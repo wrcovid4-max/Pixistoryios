@@ -21,7 +21,7 @@ struct ShelfView:View {
      }.foregroundStyle(.white).padding(.top,16)
      TabView(selection:$currentIndex) {
       ForEach(Array(owned.enumerated()),id:\.element.id){index,device in
-       ShelfDeviceCard(device:device).tag(index).padding(.horizontal,18)
+       ShelfDeviceCard(device:device,matchColor:shelfMatchColor).tag(index).padding(.horizontal,18)
       }
      }.tabViewStyle(.page(indexDisplayMode:.never)).frame(maxHeight:.infinity)
      HStack(spacing:22) {
@@ -60,7 +60,7 @@ private struct ShelfDeviceCard:View {
     HStack(spacing:8){Text(device.deviceType.label);if !device.androidVersion.isEmpty{Text("·");Text("Android \(device.androidVersion)")};if let year=device.releaseYear{Text("·");Text(String(year))}}.font(.caption).foregroundStyle(.white.opacity(0.68))
    }.foregroundStyle(.white)
    if !device.notes.isEmpty{Text(device.notes).font(.subheadline).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).lineLimit(3).padding(.horizontal,20)}
-  }.padding(22).frame(maxWidth:520).frame(maxWidth:.infinity,maxHeight:.infinity).background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:30)).overlay(RoundedRectangle(cornerRadius:30).stroke(.white.opacity(0.13),lineWidth:1))
+  }.padding(22).frame(maxWidth:520).frame(maxWidth:.infinity,maxHeight:.infinity).background((matchColor && !device.colorHex.isEmpty ? Color(hex:device.colorHex).opacity(0.22) : Color.white.opacity(0.08)),in:RoundedRectangle(cornerRadius:30)).overlay(RoundedRectangle(cornerRadius:30).stroke(.white.opacity(0.13),lineWidth:1))
  }
 }
 struct AnalysisView:View {
@@ -175,7 +175,7 @@ struct SettingsView:View {
  @AppStorage("patchAlerts") private var patchAlerts=false
  @AppStorage("patchAlertDays") private var patchAlertDays=180
  @AppStorage("assetPrefix") private var assetPrefix="PX"
- @AppStorage("assetDigits") private var assetDigits=4
+ @AppStorage("assetDigits") private var assetDigits=4\n @AppStorage("nextAssetNumber") private var nextAssetNumber=1\n @AppStorage("shelfMatchColor") private var shelfMatchColor=true
  @AppStorage("assetUseCategory") private var assetUseCategory=true
  @State private var importing=false
  @State private var importMessage:String?
