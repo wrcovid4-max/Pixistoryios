@@ -43,25 +43,12 @@ struct SettingsView:View {
  @Query private var drawings:[SavedDrawing]
  @Query private var messages:[ChatMessageRecord]
  @Query private var files:[DeviceFileRecord]
+ private var newline:String {String(UnicodeScalar(10)!)}
  var body:some View {
   Form {
-   Section("Pixistory") {
-    LabeledContent("Platform",value:"iOS and iPadOS")
-    LabeledContent("Storage",value:"SwiftData")
-    LabeledContent("Apple Pencil",value:"PencilKit")
-    LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")
-   }
-   Section("Export collection") {
-    ShareLink(item:exportJSON,preview:SharePreview("Pixistory collection.json")){Label("Export JSON",systemImage:"curlybraces")}
-    ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")}
-    ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}
-   }
-   Section("Data management") {
-    LabeledContent("Saved drawings",value:"\(drawings.count)")
-    LabeledContent("Attachments",value:"\(files.count)")
-    LabeledContent("Ask Pixi messages",value:"\(messages.count)")
-    Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}
-   }
+   Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
+   Section("Export collection"){ShareLink(item:exportJSON,preview:SharePreview("Pixistory collection.json")){Label("Export JSON",systemImage:"curlybraces")};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
+   Section("Data management"){LabeledContent("Saved drawings",value:"\(drawings.count)");LabeledContent("Attachments",value:"\(files.count)");LabeledContent("Ask Pixi messages",value:"\(messages.count)");Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}}
   }.navigationTitle("Settings")
  }
  private var exportJSON:Data {
@@ -73,14 +60,10 @@ struct SettingsView:View {
  private var exportCSV:String {
   let header="Name,Brand,Model,Type,Status,Release year,Android version,API level,Security patch,Storage GB,RAM GB,Price,Currency,Condition,Asset tag,Notes"
   let rows=devices.map{d in [d.name,d.brand,d.model,d.type,d.status,d.releaseYear.map(String.init) ?? "",d.androidVersion,d.apiLevel.map(String.init) ?? "",d.securityPatch,d.storageGb.map(String.init) ?? "",d.ramGb.map(String.init) ?? "",d.price.map(String.init) ?? "",d.currency,d.condition,d.assetTag,d.notes].map(csv).joined(separator:",")}
-  return ([header]+rows).joined(separator:"
-")
+  return ([header]+rows).joined(separator:newline)
  }
  private var exportText:String {
-  devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)
-\($0.notes)"}.joined(separator:"
-
-")
+  devices.map{"\($0.name) — \($0.brand) \($0.model) | \($0.deviceType.label) | \($0.deviceStatus.label)"+newline+$0.notes}.joined(separator:newline+newline)
  }
  private func csv(_ value:String)->String{"\""+value.replacingOccurrences(of:"\"",with:"\"\"")+"\""}
 }
