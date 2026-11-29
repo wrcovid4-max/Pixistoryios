@@ -28,3 +28,11 @@ struct LocalizedText:Decodable{let en:String?;let ur:String?;var display:String{
 struct PixelDrop:Decodable,Identifiable{let id:String;let date:String;let title:LocalizedText;let tie:LocalizedText?;let summary:LocalizedText;let features:[LocalizedText];let devices:[String]?;let note:LocalizedText?}
 struct PixelDropsFile:Decodable{let drops:[PixelDrop]}
 struct CatalogDevice:Decodable,Identifiable{let name:String;let brand:String;let type:String;let year:Int?;var id:String{name}}
+
+@Model final class ChatMessageRecord {
+ @Attribute(.unique) var id:String
+ var role:String
+ var text:String
+ var createdAt:Date
+ init(role:String,text:String,createdAt:Date = .now){id=UUID().uuidString;self.role=role;self.text=text;self.createdAt=createdAt}
+}
