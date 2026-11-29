@@ -176,6 +176,11 @@ struct SettingsView:View {
  @AppStorage("appTheme") private var appTheme="system"
  @AppStorage("patchAlerts") private var patchAlerts=false
  @AppStorage("patchAlertDays") private var patchAlertDays=180
+ @AppStorage("notifDrops") private var notifDrops=false
+ @AppStorage("notifDevices") private var notifDevices=false
+ @AppStorage("notifLeaks") private var notifLeaks=false
+ @AppStorage("notifKilled") private var notifKilled=false
+ @AppStorage("notifAvailability") private var notifAvailability=false
  @AppStorage("assetPrefix") private var assetPrefix="PX"
  @AppStorage("assetDigits") private var assetDigits=4
  @AppStorage("nextAssetNumber") private var nextAssetNumber=1
@@ -191,6 +196,7 @@ struct SettingsView:View {
    Section("Shelf display"){Toggle("Match card tint to device colour",isOn:$shelfMatchColor)}
    Section("Cloud sync"){Text("Cloud sync is not configured in this iOS target. The Android app uses Firebase Authentication and Firestore; an iOS Firebase project configuration is required before account sync can be enabled.").font(.footnote).foregroundStyle(.secondary)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
+   Section("News notifications"){Toggle("Pixel Drops",isOn:$notifDrops);Toggle("New devices",isOn:$notifDevices);Toggle("Leaks and reports",isOn:$notifLeaks);Toggle("Discontinued products",isOn:$notifKilled);Toggle("Feature availability",isOn:$notifAvailability);Text("Checks the public Pixistory news feed when the app opens. The first check records existing entries without sending old alerts.").font(.footnote).foregroundStyle(.secondary)}
    Section("Pixistory"){LabeledContent("Platform",value:"iOS and iPadOS");LabeledContent("Storage",value:"SwiftData");LabeledContent("Apple Pencil",value:"PencilKit");LabeledContent("Devices",value:"\(devices.filter{!$0.deleted}.count)")}
    Section("Export and restore"){ShareLink(item:ShareablePNG(data:exportCard.pngData() ?? Data()),preview:SharePreview("Pixistory collection card",image:Image(uiImage:exportCard))){Label("Share collection card",systemImage:"photo")};ShareLink(item:exportJSON,preview:SharePreview("Pixistory full backup.json")){Label("Export full backup",systemImage:"square.and.arrow.up")};Button("Restore from backup",systemImage:"arrow.down.doc"){importing=true};if let importMessage{Text(importMessage).font(.caption).foregroundStyle(.secondary)};ShareLink(item:exportCSV,preview:SharePreview("Pixistory collection.csv")){Label("Export CSV",systemImage:"tablecells")};ShareLink(item:exportPDF,preview:SharePreview("Pixistory collection.pdf")){Label("Export PDF",systemImage:"doc.richtext")};ShareLink(item:exportLabels,preview:SharePreview("Pixistory asset labels.pdf")){Label("Export asset labels",systemImage:"barcode")};ShareLink(item:exportText,preview:SharePreview("Pixistory collection.txt")){Label("Export text",systemImage:"doc.text")}}
    Section("Local data"){LabeledContent("Saved drawings",value:"\(drawings.count)");LabeledContent("Attachments",value:"\(files.count)");LabeledContent("Ask Pixi messages",value:"\(messages.count)");Button("Delete all devices",role:.destructive){devices.forEach{$0.deleted=true};try? context.save()}}
@@ -200,11 +206,11 @@ struct SettingsView:View {
    do{let url=try result.get().first ?? {throw CocoaError(.fileReadNoSuchFile)}();let access=url.startAccessingSecurityScopedResource();defer{if access{url.stopAccessingSecurityScopedResource()}};try restore(Data(contentsOf:url));importMessage="Backup restored successfully."}
    catch{importMessage="Could not restore backup: \(error.localizedDescription)"}
   }
-  .task{updatePatchReminder()}
+  .task{updatePatchReminder();await NewsAlerts.check()}\n  .onChange(of:newsAlertsEnabled){_,enabled in if enabled{requestNewsPermission()}}
   .onChange(of:patchAlerts){_,_ in updatePatchReminder()}
   .onChange(of:patchAlertDays){_,_ in updatePatchReminder()}
  }
- private func updatePatchReminder(){
+ private var newsAlertsEnabled:Bool{notifDrops || notifDevices || notifLeaks || notifKilled || notifAvailability}\n private func requestNewsPermission(){Task{let granted=(try? await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound,.badge])) ?? false;if granted{await NewsAlerts.check()}}}\n private func updatePatchReminder(){
   let center=UNUserNotificationCenter.current()
   guard patchAlerts else{center.removePendingNotificationRequests(withIdentifiers:["pixistory.patch-reminder"]);return}
   Task {
@@ -361,5 +367,35 @@ struct ShareablePNG:Transferable {
  let data:Data
  static var transferRepresentation:some TransferRepresentation {
   DataRepresentation(exportedContentType:.png){item in item.data}
+ }
+}
+
+
+private struct PixelNewsFeed:Decodable {let items:[PixelNewsItem]}
+private struct PixelNewsItem:Decodable {let id:String;let type:String;let title:String;let body:String;let url:String?}
+enum NewsAlerts {
+ static func check() async {
+  let prefs=UserDefaults.standard
+  let enabled=["notifDrops","notifDevices","notifLeaks","notifKilled","notifAvailability"].contains{prefs.bool(forKey:$0)}
+  guard enabled,let url=URL(string:"https://raw.githubusercontent.com/wrcovid4-max/PixistoryAS/main/feed/news.json"),
+        let (data,_)=try? await URLSession.shared.data(from:url),
+        let feed=try? JSONDecoder().decode(PixelNewsFeed.self,from:data) else{return}
+  let current=Set(feed.items.map{$0.id})
+  let seen=Set(prefs.stringArray(forKey:"seenNewsIDs") ?? [])
+  if !prefs.bool(forKey:"newsFeedInitialized") {
+   prefs.set(Array(current),forKey:"seenNewsIDs");prefs.set(true,forKey:"newsFeedInitialized");return
+  }
+  let center=UNUserNotificationCenter.current()
+  for item in feed.items where !seen.contains(item.id) {
+   let wanted:Bool
+   switch item.type {case "drop":wanted=prefs.bool(forKey:"notifDrops");case "device":wanted=prefs.bool(forKey:"notifDevices");case "leak":wanted=prefs.bool(forKey:"notifLeaks");case "killed":wanted=prefs.bool(forKey:"notifKilled");case "availability":wanted=prefs.bool(forKey:"notifAvailability");default:wanted=false}
+   if wanted {
+    let content=UNMutableNotificationContent();content.title=item.title;content.body=item.body;content.sound = .default
+    if let url=item.url,!url.isEmpty{content.userInfo=["url":url]}
+    let request=UNNotificationRequest(identifier:"pixistory.news."+item.id,content:content,trigger:nil)
+    try? await center.add(request)
+   }
+  }
+  prefs.set(Array(seen.union(current)).sorted(),forKey:"seenNewsIDs")
  }
 }

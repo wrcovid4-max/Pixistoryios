@@ -28,7 +28,7 @@ struct ContentView:View {
   }
   .sheet(isPresented:$showNew){DeviceEditorView(device:DeviceRecord(currency:defaultCurrency),isNew:true)}
   .sheet(item:$editing){DeviceEditorView(device:$0,isNew:false)}
-  .onChange(of:section){_,s in if s != .devices{selection=nil}}
+  .onChange(of:section){_,s in if s != .devices{selection=nil}}\n  .task{await NewsAlerts.check()}
  }
  @ViewBuilder private var contentColumn:some View {
   switch section ?? .devices {
