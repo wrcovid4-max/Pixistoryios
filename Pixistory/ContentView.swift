@@ -117,7 +117,7 @@ private struct UpgradeEntryEditor:View {
  }
 }
 
-private func assetBarcode(_ value:String)->UIImage? {
+func assetBarcode(_ value:String)->UIImage? {
  let filter=CIFilter.code128BarcodeGenerator()
  filter.message=Data(value.utf8)
  filter.quietSpace=10
