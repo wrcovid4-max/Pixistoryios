@@ -206,7 +206,8 @@ struct SettingsView:View {
    do{let url=try result.get().first ?? {throw CocoaError(.fileReadNoSuchFile)}();let access=url.startAccessingSecurityScopedResource();defer{if access{url.stopAccessingSecurityScopedResource()}};try restore(Data(contentsOf:url));importMessage="Backup restored successfully."}
    catch{importMessage="Could not restore backup: \(error.localizedDescription)"}
   }
-  .task{updatePatchReminder();await NewsAlerts.check()}\n  .onChange(of:newsAlertsEnabled){_,enabled in if enabled{requestNewsPermission()}}
+  .task{updatePatchReminder();await NewsAlerts.check()}
+  .onChange(of:newsAlertsEnabled){_,enabled in if enabled{requestNewsPermission()}}
   .onChange(of:patchAlerts){_,_ in updatePatchReminder()}
   .onChange(of:patchAlertDays){_,_ in updatePatchReminder()}
  }
