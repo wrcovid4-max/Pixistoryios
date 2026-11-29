@@ -1740,6 +1740,476 @@
           }
         }
       }
+    },
+    "Device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلہ"
+          }
+        }
+      }
+    },
+    "Upgrade history": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپ گریڈ کی تاریخ"
+          }
+        }
+      }
+    },
+    "No upgrades recorded": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوئی اپ گریڈ ریکارڈ نہیں"
+          }
+        }
+      }
+    },
+    "Log an upgrade": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپ گریڈ درج کریں"
+          }
+        }
+      }
+    },
+    "No attached files": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوئی فائل منسلک نہیں"
+          }
+        }
+      }
+    },
+    "Attach files": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فائلیں منسلک کریں"
+          }
+        }
+      }
+    },
+    "Share device": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلہ شیئر کریں"
+          }
+        }
+      }
+    },
+    "Move to deleted": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف شدہ میں منتقل کریں"
+          }
+        }
+      }
+    },
+    "Google device history": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوگل ڈیوائس کی تاریخ"
+          }
+        }
+      }
+    },
+    "Latest supported Android": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تازہ ترین معاون اینڈرائیڈ"
+          }
+        }
+      }
+    },
+    "Latest version": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تازہ ترین ورژن"
+          }
+        }
+      }
+    },
+    "Mark device as updated": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلے کو اپ ڈیٹ شدہ نشان زد کریں"
+          }
+        }
+      }
+    },
+    "From version": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پچھلا ورژن"
+          }
+        }
+      }
+    },
+    "To version": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نیا ورژن"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاریخ"
+          }
+        }
+      }
+    },
+    "Log upgrade": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپ گریڈ درج کریں"
+          }
+        }
+      }
+    },
+    "Loading Pixel Drops": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسل ڈراپس لوڈ ہو رہے ہیں"
+          }
+        }
+      }
+    },
+    "Could not load Pixel Drops": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسل ڈراپس لوڈ نہیں ہو سکے"
+          }
+        }
+      }
+    },
+    "Open listing": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فہرست کھولیں"
+          }
+        }
+      }
+    },
+    "No description supplied.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوئی تفصیل فراہم نہیں کی گئی۔"
+          }
+        }
+      }
+    },
+    "Availability varies by device, language, account or region.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دستیابی آلے، زبان، اکاؤنٹ یا خطے کے لحاظ سے مختلف ہو سکتی ہے۔"
+          }
+        }
+      }
+    },
+    "Pixi": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پکسی"
+          }
+        }
+      }
+    },
+    "Add a Gemini or Anthropic API key in the Xcode build settings to enable Ask Pixi.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Pixi فعال کرنے کے لیے Xcode کی build settings میں Gemini یا Anthropic API key شامل کریں۔"
+          }
+        }
+      }
+    },
+    "Request failed": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "درخواست ناکام ہو گئی"
+          }
+        }
+      }
+    },
+    "No Gemini model responded.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کسی Gemini ماڈل نے جواب نہیں دیا۔"
+          }
+        }
+      }
+    },
+    "returned an empty reply": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خالی جواب موصول ہوا"
+          }
+        }
+      }
+    },
+    "Sort": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتیب"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نام"
+          }
+        }
+      }
+    },
+    "Newest": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نئے ترین"
+          }
+        }
+      }
+    },
+    "Oldest": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قدیم ترین"
+          }
+        }
+      }
+    },
+    "Recently added": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حال ہی میں شامل"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمام"
+          }
+        }
+      }
+    },
+    "Owned": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملکیت میں"
+          }
+        }
+      }
+    },
+    "Sold": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فروخت شدہ"
+          }
+        }
+      }
+    },
+    "Type:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قسم:"
+          }
+        }
+      }
+    },
+    "Sort:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتیب:"
+          }
+        }
+      }
+    },
+    "Asset tag digits:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اثاثہ ٹیگ کے ہندسے:"
+          }
+        }
+      }
+    },
+    "Next asset tag number:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اگلا اثاثہ ٹیگ نمبر:"
+          }
+        }
+      }
+    },
+    "Android version (custom)": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اینڈرائیڈ ورژن (حسبِ ضرورت)"
+          }
+        }
+      }
+    },
+    "Custom:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسبِ ضرورت:"
+          }
+        }
+      }
+    },
+    "Data retrieved:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈیٹا حاصل کرنے کی تاریخ:"
+          }
+        }
+      }
+    },
+    "Availability in": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میں دستیابی"
+          }
+        }
+      }
+    },
+    "Collection card": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلیکشن کارڈ"
+          }
+        }
+      }
+    },
+    "Backup restored successfully.": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیک اپ کامیابی سے بحال ہو گیا۔"
+          }
+        }
+      }
+    },
+    "Could not restore backup:": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیک اپ بحال نہیں ہو سکا:"
+          }
+        }
+      }
+    },
+    "Review your device security patches": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپنے آلے کے سیکیورٹی پیچ کا جائزہ لیں"
+          }
+        }
+      }
+    },
+    "Urdu": {
+      "localizations": {
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اردو"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
