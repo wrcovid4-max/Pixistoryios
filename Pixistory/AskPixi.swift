@@ -87,7 +87,7 @@ struct AskPixiView:View {
    }
    if let error{Text(error).font(.caption).foregroundStyle(.red).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal)}
    Divider()
-   HStack(alignment:.bottom,spacing:10){TextField("Message Pixi…",text:$draft,axis:.vertical).lineLimit(1...5).textFieldStyle(.roundedBorder).onSubmit{send()};Button{send()}{Image(systemName:"arrow.up.circle.fill").font(.system(size:30))}.disabled(busy || draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)}.padding()
+   HStack(alignment:.bottom,spacing:10){TextField("Message Pixi…",text:$draft,axis:.vertical).lineLimit(1...5).textFieldStyle(.roundedBorder).onSubmit{send()};Button(action:send){Image(systemName:"arrow.up.circle.fill").font(.system(size:30))}.disabled(busy || draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)}.padding()
   }
   .navigationTitle("Ask Pixi")
   .toolbar{ToolbarItem(placement:.primaryAction){Button("Clear chat",systemImage:"trash",role:.destructive){messages.forEach(context.delete);try? context.save()}.disabled(messages.isEmpty || busy)}}

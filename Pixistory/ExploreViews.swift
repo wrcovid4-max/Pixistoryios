@@ -24,7 +24,7 @@ struct CatalogView:View {
 }
 struct DrawingLibraryView:View {
  @Environment(\.modelContext) private var context;@Query(sort:\SavedDrawing.createdAt,order:.reverse) private var drawings:[SavedDrawing];@State private var showCanvas=false
- var body:some View{List{ForEach(drawings){d in NavigationLink(d.title){SavedDrawingView(drawing:d)}}.onDelete{offsets in offsets.map{drawings[$0]}.forEach(context.delete)}}.navigationTitle("Drawings").toolbar{Button{showCanvas=true}{Label("New drawing",systemImage:"plus")}}.sheet(isPresented:$showCanvas){PhoneSketchView()}}
+ var body:some View{List{ForEach(drawings){d in NavigationLink(d.title){SavedDrawingView(drawing:d)}}.onDelete{offsets in offsets.map{drawings[$0]}.forEach(context.delete)}}.navigationTitle("Drawings").toolbar{Button(action:{showCanvas=true}){Label("New drawing",systemImage:"plus")}}.sheet(isPresented:$showCanvas){PhoneSketchView()}}
 }
 struct SavedDrawingView:View {
  let drawing:SavedDrawing
