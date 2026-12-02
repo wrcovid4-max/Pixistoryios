@@ -2480,6 +2480,96 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12",
+   "date": "2026-12-01",
+   "title": {
+    "en": "December 2026 Android Drop",
+    "ur": "دسمبر 2026 اینڈرائیڈ ڈراپ"
+   },
+   "tie": {
+    "en": "December Android Drop",
+    "ur": "دسمبر اینڈرائیڈ ڈراپ"
+   },
+   "summary": {
+    "en": "Google's December Android Drop adds seven features across Android and Google services. Availability varies by feature, device, Android version, region and rollout; this is not a Pixel-exclusive release.",
+    "ur": "گوگل کے دسمبر اینڈرائیڈ ڈراپ میں اینڈرائیڈ اور گوگل سروسز کے لیے سات سہولیات شامل ہیں۔ دستیابی ہر سہولت، ڈیوائس، اینڈرائیڈ ورژن، خطے اور مرحلہ وار اجرا کے مطابق مختلف ہے؛ یہ صرف پکسل کے لیے مخصوص ریلیز نہیں۔"
+   },
+   "features": [
+    {
+     "en": "Tap to Share expands to more Android phones; Pixel 6 and newer support it, including sharing directly from Google Photos.",
+     "ur": "ٹیپ ٹو شیئر مزید اینڈرائیڈ فونز تک پھیل رہا ہے؛ پکسل 6 اور نئے فونز اس کی سہولت رکھتے ہیں، بشمول گوگل فوٹوز سے براہ راست شیئرنگ۔"
+    },
+    {
+     "en": "Gemini in Android Auto can check Gmail, summarize long emails, star important messages and reschedule calendar events by voice (Android 11+, supported countries).",
+     "ur": "اینڈرائیڈ آٹو میں جیمنائی جی میل دیکھ سکتا ہے، طویل ای میلز کا خلاصہ بنا سکتا ہے، اہم پیغامات کو اسٹار کر سکتا ہے اور آواز سے کیلنڈر ایونٹس کا وقت بدل سکتا ہے (اینڈرائیڈ 11+، معاون ممالک)۔"
+    },
+    {
+     "en": "Ask Family Link adds a conversational assistant for parents; its initial rollout is US-only in English.",
+     "ur": "Ask Family Link والدین کے لیے گفتگو پر مبنی معاون شامل کرتا ہے؛ اس کا ابتدائی اجرا صرف امریکہ میں انگریزی زبان میں ہے۔"
+    },
+    {
+     "en": "Family Hub brings family locations, shared subscriptions and Google One storage into Android Settings; global rollout.",
+     "ur": "Family Hub خاندان کے افراد کے مقامات، مشترکہ سبسکرپشنز اور گوگل ون اسٹوریج کو اینڈرائیڈ سیٹنگز میں لاتا ہے؛ عالمی اجرا۔"
+    },
+    {
+     "en": "Google Photos Video Maker creates beat-synced videos from selected clips, templates and soundtracks; available globally.",
+     "ur": "گوگل فوٹوز ویڈیو میکر منتخب کلپس، ٹیمپلیٹس اور ساؤنڈ ٹریکس سے موسیقی کی تال کے مطابق ویڈیوز بناتا ہے؛ عالمی سطح پر دستیاب۔"
+    },
+    {
+     "en": "Gboard Sign-to-Text transcribes one- or two-handed American Sign Language and fingerspelling on select Pixel, Motorola and Samsung phones with Gemini Intelligence and Android 17.",
+     "ur": "جی بورڈ سائن ٹو ٹیکسٹ منتخب پکسل، موٹرولا اور سام سنگ فونز پر جیمنائی انٹیلی جنس اور اینڈرائیڈ 17 کے ساتھ امریکی اشاروں کی زبان اور انگلیوں سے ہجے کو متن میں بدلتا ہے۔"
+    },
+    {
+     "en": "Hundreds of redesigned 3D emoji arrive on select phones running Android 17; the complete eligible model list has not been published.",
+     "ur": "اینڈرائیڈ 17 والے منتخب فونز پر سینکڑوں نئے تھری ڈی ایموجیز آ رہے ہیں؛ اہل ماڈلز کی مکمل فہرست جاری نہیں کی گئی۔"
+    }
+   ],
+   "devices": [],
+   "note": {
+    "en": "This is a broader Android and Google-services release, not a Pixel-only update. Tap to Share is documented for Pixel 6 and newer. Sign-to-Text and redesigned 3D emoji are limited to select Android 17 devices. Ask Family Link initially rolls out in the US in English. Feature availability can vary by country and staged rollout.",
+    "ur": "یہ اینڈرائیڈ اور گوگل سروسز کی وسیع ریلیز ہے، صرف پکسل کے لیے اپ ڈیٹ نہیں۔ ٹیپ ٹو شیئر پکسل 6 اور نئے فونز کے لیے درج ہے۔ سائن ٹو ٹیکسٹ اور نئے تھری ڈی ایموجیز صرف منتخب اینڈرائیڈ 17 ڈیوائسز تک محدود ہیں۔ Ask Family Link کا ابتدائی اجرا امریکہ میں انگریزی زبان میں ہے۔ دستیابی ملک اور مرحلہ وار اجرا کے مطابق بدل سکتی ہے۔"
+   }
+  },
+  {
+   "id": "2026-12-android17",
+   "date": "2026-12-01",
+   "title": {
+    "en": "Android 17 December Release",
+    "ur": "اینڈرائیڈ 17 دسمبر ریلیز"
+   },
+   "tie": {
+    "en": "Android 17 December update",
+    "ur": "اینڈرائیڈ 17 دسمبر اپ ڈیٹ"
+   },
+   "summary": {
+    "en": "Google's Android 17 December release adds four platform updates: more precise colour controls, Auracast voice broadcasting, expanded Advanced Protection controls and hearing-aid controls from the lock screen and Gemini. Availability depends on supported devices, hardware, region and rollout.",
+    "ur": "گوگل کی اینڈرائیڈ 17 دسمبر ریلیز میں چار اہم اپ ڈیٹس شامل ہیں: رنگوں پر مزید باریک کنٹرول، اوراکاسٹ وائس براڈکاسٹنگ، ایڈوانسڈ پروٹیکشن کے اضافی حفاظتی اختیارات، اور لاک اسکرین و جیمنائی سے سماعت کے آلات کا کنٹرول۔ دستیابی معاون ڈیوائس، ہارڈویئر، خطے اور مرحلہ وار اجرا پر منحصر ہے۔"
+   },
+   "features": [
+    {
+     "en": "Custom colour controls add a hue slider and four intensity styles: Natural, Soft, Bright and Bold. Supported apps can adapt to light and dark wallpaper themes.",
+     "ur": "کسٹم کلر کنٹرولز میں رنگت کے لیے سلائیڈر اور شدت کے چار انداز شامل ہیں: نیچرل، سوفٹ، برائٹ اور بولڈ۔ معاون ایپس لائٹ اور ڈارک وال پیپر تھیمز کے مطابق ڈھل سکتی ہیں۔"
+    },
+    {
+     "en": "Auracast voice broadcast is in preview. Use the phone microphone or a connected wired-headset microphone to broadcast to nearby compatible Auracast headphones, hearing devices or Android phones. Listeners can join through Quick Settings, QR codes or NFC; Live Captions and translation can appear on-screen.",
+     "ur": "اوراکاسٹ وائس براڈکاسٹ پری ویو میں ہے۔ فون کے مائیکروفون یا منسلک وائرڈ ہیڈسیٹ کے مائیکروفون سے قریبی معاون اوراکاسٹ ہیڈفونز، سماعت کے آلات یا اینڈرائیڈ فونز پر آواز نشر کی جا سکتی ہے۔ سننے والے کوئیک سیٹنگز، کیو آر کوڈ یا این ایف سی سے شامل ہو سکتے ہیں؛ لائیو کیپشنز اور ترجمہ اسکرین پر دکھائے جا سکتے ہیں۔"
+    },
+    {
+     "en": "Advanced Protection adds optional expert controls including USB protection and the ability to disable automatic reconnection to unsecured Wi-Fi. It can be paused for three hours before automatically reactivating.",
+     "ur": "ایڈوانسڈ پروٹیکشن میں اختیاری اضافی کنٹرولز شامل ہیں، جن میں یو ایس بی پروٹیکشن اور غیر محفوظ وائی فائی سے خودکار دوبارہ کنکشن بند کرنے کا اختیار شامل ہے۔ اسے تین گھنٹوں کے لیے عارضی طور پر روکا جا سکتا ہے، جس کے بعد یہ خودکار طور پر دوبارہ فعال ہو جاتا ہے۔"
+    },
+    {
+     "en": "Compatible hearing aids can be controlled directly from the lock screen or through hands-free Gemini commands.",
+     "ur": "معاون سماعت کے آلات کو براہ راست لاک اسکرین سے یا جیمنائی کے ہینڈز فری وائس کمانڈز کے ذریعے کنٹرول کیا جا سکتا ہے۔"
+    }
+   ],
+   "devices": [],
+   "note": {
+    "en": "This is an Android 17 platform release, not a Pixel-exclusive feature drop. Google says it is rolling out to supported phones and tablets over the coming months. Auracast requires compatible hardware and is in preview; hearing-aid controls require compatible hearing devices. Google has not published a complete Pixel-by-Pixel eligibility list for every feature.",
+    "ur": "یہ اینڈرائیڈ 17 پلیٹ فارم ریلیز ہے، صرف پکسل کے لیے مخصوص فیچر ڈراپ نہیں۔ گوگل کے مطابق یہ آئندہ مہینوں میں معاون فونز اور ٹیبلٹس پر مرحلہ وار جاری ہوگی۔ اوراکاسٹ کے لیے مطابقت رکھنے والا ہارڈویئر درکار ہے اور یہ پری ویو میں ہے؛ سماعت کے آلات کے کنٹرول کے لیے مطابقت رکھنے والے ہیئرنگ ایڈز ضروری ہیں۔ گوگل نے ہر فیچر کے لیے پکسل ماڈل کے لحاظ سے مکمل اہلیت کی فہرست جاری نہیں کی۔"
+   }
   }
  ]
 }
