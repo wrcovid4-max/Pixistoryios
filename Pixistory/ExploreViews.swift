@@ -71,6 +71,7 @@ struct ShelfView:View {
    }.foregroundStyle(foreground).frame(maxWidth:.infinity,maxHeight:.infinity)
   }
   .ignoresSafeArea()
+  .statusBarHidden(true)
   .toolbar(.hidden,for:.navigationBar)
   .sheet(isPresented:$showingSettings){ShelfSettingsView(isMyShelf:false,devices:devices).presentationDetents([.large]).presentationDragIndicator(.visible)}
   .onAppear{audio.play(path:musicPath)}
