@@ -11,6 +11,7 @@ import BackgroundTasks
 struct ShelfView:View {
  let devices:[DeviceRecord]
  var onExit:()->Void = {}
+ var onOpenDevice:(DeviceRecord)->Void = {_ in}
  @AppStorage("animatedShelfMatchColor") private var matchColor=true
  @AppStorage("animatedShelfBackground") private var background="midnight"
  @AppStorage("animatedShelfBackgroundPath") private var backgroundPath=""
@@ -37,7 +38,7 @@ struct ShelfView:View {
    ZStack {
     shelfBackdrop(background,backgroundPath,fallback:backgroundColor)
     if showingMyShelf {
-     MyShelfView(devices:devices,onBack:{showingMyShelf=false})
+     MyShelfView(devices:devices,onBack:{showingMyShelf=false},onOpenDevice:onOpenDevice)
     } else {
      VStack(spacing:geometry.size.width > 700 ? 28 : 18) {
       HStack(spacing:16) {
@@ -55,7 +56,7 @@ struct ShelfView:View {
        }.foregroundStyle(foreground)
        TabView(selection:$currentIndex) {
         ForEach(Array(visible.enumerated()),id:\.element.id){index,device in
-         ShelfDeviceCard(device:device,matchColor:matchColor,fontName:fontName,fontSize:fontSize * (geometry.size.width > 700 ? 1.35 : 1),fontColor:foreground,isPad:geometry.size.width > 700).tag(index).padding(.horizontal,geometry.size.width > 700 ? 54 : 18)
+         Button{onOpenDevice(device)}label{ShelfDeviceCard(device:device,matchColor:matchColor,fontName:fontName,fontSize:fontSize * (geometry.size.width > 700 ? 1.35 : 1),fontColor:foreground,isPad:geometry.size.width > 700)}.buttonStyle(.plain).tag(index).padding(.horizontal,geometry.size.width > 700 ? 54 : 18)
         }
        }.tabViewStyle(.page(indexDisplayMode:.never)).frame(maxHeight:.infinity)
        HStack(spacing:geometry.size.width > 700 ? 32 : 22) {
@@ -95,6 +96,7 @@ struct ShelfView:View {
 private struct MyShelfView:View {
  let devices:[DeviceRecord]
  var onBack:()->Void
+ var onOpenDevice:(DeviceRecord)->Void
  @AppStorage("myShelfMatchColor") private var matchColor=true
  @AppStorage("myShelfBackground") private var background="midnight"
  @AppStorage("myShelfBackgroundPath") private var backgroundPath=""
@@ -131,6 +133,7 @@ private struct MyShelfView:View {
       ScrollView {
        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:geometry.size.width > 700 ? 22 : 12),count:geometry.size.width > 700 ? max(4,columns) : max(1,columns)),spacing:geometry.size.width > 700 ? 22 : 12) {
         ForEach(visible){device in
+         Button{onOpenDevice(device)}label{
          VStack(spacing:geometry.size.width > 700 ? 14 : 8) {
           if displayMode == "photo",let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:geometry.size.width > 700 ? 190 : 120,maxHeight:geometry.size.width > 700 ? 190 : 120)}
           else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:geometry.size.width > 700 ? 72 : 44,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:geometry.size.width > 700 ? 190 : 120)}
@@ -140,6 +143,7 @@ private struct MyShelfView:View {
           if shownSpecs.contains("ram"),let value=device.ramGb{Text("\(value) GB RAM").font(.system(size:fontSize * 0.43,design:design))}
           if shownSpecs.contains("year"){Text("Added \(Calendar.current.component(.year,from:device.purchaseDate ?? device.createdAt))").font(.system(size:fontSize * 0.43,design:design))}
          }.foregroundStyle(foreground).frame(maxWidth:.infinity,minHeight:geometry.size.width > 700 ? 300 : 210).padding(geometry.size.width > 700 ? 20 : 12).background(matchColor && !device.colorHex.isEmpty ? Color(hex:device.colorHex).opacity(0.25) : Color.white.opacity(0.09),in:RoundedRectangle(cornerRadius:geometry.size.width > 700 ? 26 : 18)).overlay(RoundedRectangle(cornerRadius:geometry.size.width > 700 ? 26 : 18).stroke(.white.opacity(0.12),lineWidth:1))
+         }.buttonStyle(.plain)
         }
        }
        .padding(.horizontal,geometry.size.width > 700 ? 38 : 16)
