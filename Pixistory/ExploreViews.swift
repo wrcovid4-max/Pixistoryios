@@ -29,7 +29,7 @@ struct ShelfView:View {
  @State private var showingSettings=false
  @StateObject private var audio=ShelfAudioPlayer()
  private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
- private var visible:[DeviceRecord]{visibleIDs == "*" ? owned : owned.filter{visibleIDs.split(separator:",").contains(Substring($0.id))}}
+ private var visible:[DeviceRecord]{if visibleIDs == "*" { return owned }; let allowed=Set(visibleIDs.split(separator:",").map(String.init)); return owned.filter{allowed.contains($0.id)}}
  private var foreground:Color{Color(hex:fontColor)}
  private var design:Font.Design{switch fontName{case "serif":.serif;case "monospaced":.monospaced;case "rounded":.rounded;default:.default}}
  private var backgroundColor:Color{switch background{case "ocean":Color(red:0.02,green:0.28,blue:0.48);case "forest":Color(red:0.06,green:0.28,blue:0.18);case "sunset":Color(red:0.48,green:0.16,blue:0.08);case "plain":Color(white:0.13);default:Color(red:0.025,green:0.04,blue:0.09)}}
@@ -76,7 +76,7 @@ struct ShelfView:View {
   .onAppear{audio.play(path:musicPath)}
   .onChange(of:musicPath){_,path in audio.play(path:path)}
   .task(id:autoAdvance) {
-   guard autoAdvance,visible.count>1 else{return}
+   guard autoAdvance,visible.count>0 else{return}
    while !Task.isCancelled {
     try? await Task.sleep(for:.seconds(cycleSeconds))
     if Task.isCancelled{return}
@@ -112,7 +112,7 @@ private struct MyShelfView:View {
  @State private var showingSettings=false
  @StateObject private var audio=ShelfAudioPlayer()
  private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
- private var visible:[DeviceRecord]{let rows=visibleIDs == "*" ? owned : owned.filter{visibleIDs.split(separator:",").contains(Substring($0.id))};switch sortMode{case "category":return rows.sorted{$0.deviceType.label<$1.deviceType.label};case "status":return rows.sorted{$0.deviceStatus.label<$1.deviceStatus.label};default:return rows.sorted{($0.purchaseDate ?? $0.createdAt) > ($1.purchaseDate ?? $1.createdAt)}}}
+ private var visible:[DeviceRecord]{let rows:[DeviceRecord];if visibleIDs == "*" { rows=owned } else { let allowed=Set(visibleIDs.split(separator:",").map(String.init)); rows=owned.filter{allowed.contains($0.id)} };switch sortMode{case "category":return rows.sorted{$0.deviceType.label<$1.deviceType.label};case "status":return rows.sorted{$0.deviceStatus.label<$1.deviceStatus.label};default:return rows.sorted{($0.purchaseDate ?? $0.createdAt) > ($1.purchaseDate ?? $1.createdAt)}}}
  private var shownSpecs:Set<String>{Set(specs.split(separator:",").map(String.init))}
  private var foreground:Color{Color(hex:fontColor)}
  private var design:Font.Design{switch fontName{case "serif":.serif;case "monospaced":.monospaced;case "rounded":.rounded;default:.default}}
@@ -228,7 +228,7 @@ private struct ShelfSettingsView:View {
  @State private var importingImage=false
  @State private var importingMusic=false
  private var match:Binding<Bool>{Binding(get:{isMyShelf ? mMatch:aMatch},set:{if isMyShelf{mMatch=$0;if syncCustomization{aMatch=$0}}else{aMatch=$0;if syncCustomization{mMatch=$0}}})}
- private var background:Binding<String>{Binding(get:{isMyShelf ? mBackground:aBackground},set:{if isMyShelf{mBackground=$0;if syncCustomization{aBackground=$0}}else{aBackground=$0;if syncCustomization{mBackground=$0}}})}
+ private var background:Binding<String>{Binding(get:{isMyShelf ? mBackground:aBackground},set:{if isMyShelf{mBackground=$0;mBackgroundPath="";if syncCustomization{aBackground=$0;aBackgroundPath=""}}else{aBackground=$0;aBackgroundPath="";if syncCustomization{mBackground=$0;mBackgroundPath=""}}})}
  private var backgroundPath:Binding<String>{Binding(get:{isMyShelf ? mBackgroundPath:aBackgroundPath},set:{if isMyShelf{mBackgroundPath=$0;if syncCustomization{aBackgroundPath=$0}}else{aBackgroundPath=$0;if syncCustomization{mBackgroundPath=$0}}})}
  private var musicPath:Binding<String>{Binding(get:{isMyShelf ? mMusicPath:aMusicPath},set:{if isMyShelf{mMusicPath=$0;if syncCustomization{aMusicPath=$0}}else{aMusicPath=$0;if syncCustomization{mMusicPath=$0}}})}
  private var font:Binding<String>{Binding(get:{isMyShelf ? mFont:aFont},set:{if isMyShelf{mFont=$0;if syncCustomization{aFont=$0}}else{aFont=$0;if syncCustomization{mFont=$0}}})}
