@@ -12,7 +12,7 @@ struct ShelfView:View {
  let devices:[DeviceRecord]
  var onExit:()->Void = {}
  var onOpenDevice:(DeviceRecord)->Void = {_ in}
- @AppStorage("animatedShelfMatchColor") private var matchColor=true
+ @AppStorage("animatedShelfMatchColor") private var matchColor=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
  @AppStorage("animatedShelfBackground") private var background="midnight"
  @AppStorage("animatedShelfBackgroundPath") private var backgroundPath=""
  @AppStorage("animatedShelfMusicPath") private var musicPath=""
@@ -97,7 +97,7 @@ private struct MyShelfView:View {
  let devices:[DeviceRecord]
  var onBack:()->Void
  var onOpenDevice:(DeviceRecord)->Void
- @AppStorage("myShelfMatchColor") private var matchColor=true
+ @AppStorage("myShelfMatchColor") private var matchColor=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
  @AppStorage("myShelfBackground") private var background="midnight"
  @AppStorage("myShelfBackgroundPath") private var backgroundPath=""
  @AppStorage("myShelfMusicPath") private var musicPath=""
@@ -202,7 +202,7 @@ private struct ShelfSettingsView:View {
  let devices:[DeviceRecord]
  @Environment(\.dismiss) private var dismiss
  @AppStorage("syncShelfCustomization") private var syncCustomization=true
- @AppStorage("animatedShelfMatchColor") private var aMatch=true
+ @AppStorage("animatedShelfMatchColor") private var aMatch=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
  @AppStorage("animatedShelfBackground") private var aBackground="midnight"
  @AppStorage("animatedShelfBackgroundPath") private var aBackgroundPath=""
  @AppStorage("animatedShelfMusicPath") private var aMusicPath=""
@@ -213,7 +213,7 @@ private struct ShelfSettingsView:View {
  @AppStorage("animatedShelfCycleSeconds") private var aCycleSeconds=8.0
  @AppStorage("animatedShelfAutoMyShelf") private var aAutoMyShelf=true
  @AppStorage("animatedShelfMyShelfSeconds") private var aMyShelfSeconds=5.0
- @AppStorage("myShelfMatchColor") private var mMatch=true
+ @AppStorage("myShelfMatchColor") private var mMatch=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
  @AppStorage("myShelfBackground") private var mBackground="midnight"
  @AppStorage("myShelfBackgroundPath") private var mBackgroundPath=""
  @AppStorage("myShelfMusicPath") private var mMusicPath=""
