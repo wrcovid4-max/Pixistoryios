@@ -25,7 +25,7 @@ struct ContentView:View {
   NavigationSplitView(columnVisibility:$splitVisibility) {
    List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label(LocalizedStringKey($0.rawValue),systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog,.features]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.askPixi,.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
   } content:{contentColumn} detail:{
-   if section == .shelf { ShelfView(devices:devices,onExit:{section = .devices;selection=nil;splitVisibility = .all}) }
+   if section == .shelf { ShelfView(devices:devices,onExit:{section = .devices;selection=nil;splitVisibility = .all},onOpenDevice:{device in selection=device.id;section = .devices;splitVisibility = .all}) }
    else if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
    else{ContentUnavailableView("Select a device",systemImage:"iphone",description:Text("Choose an item or add a device."))}
   }
