@@ -27,7 +27,7 @@ struct ShelfView:View {
  @State private var autoAdvance=true
  @State private var showingMyShelf=false
  @State private var showingSettings=false
- @StateObject private var audio=ShelfAudioPlayer()
+ @StateObject private var audio=ShelfAudioController()
  private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
  private var visible:[DeviceRecord]{if visibleIDs == "*" { return owned }; let allowed=Set(visibleIDs.split(separator:",").map(String.init)); return owned.filter{allowed.contains($0.id)}}
  private var foreground:Color{Color(hex:fontColor)}
@@ -113,7 +113,7 @@ private struct MyShelfView:View {
  @AppStorage("myShelfDisplay") private var displayMode="photo"
  @AppStorage("myShelfSpecs") private var specs="model,storage,ram,year"
  @State private var showingSettings=false
- @StateObject private var audio=ShelfAudioPlayer()
+ @StateObject private var audio=ShelfAudioController()
  private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
  private var visible:[DeviceRecord]{let rows:[DeviceRecord];if visibleIDs == "*" { rows=owned } else { let allowed=Set(visibleIDs.split(separator:",").map(String.init)); rows=owned.filter{allowed.contains($0.id)} };switch sortMode{case "category":return rows.sorted{$0.deviceType.label<$1.deviceType.label};case "status":return rows.sorted{$0.deviceStatus.label<$1.deviceStatus.label};default:return rows.sorted{($0.purchaseDate ?? $0.createdAt) > ($1.purchaseDate ?? $1.createdAt)}}}
  private var shownSpecs:Set<String>{Set(specs.split(separator:",").map(String.init))}
@@ -264,7 +264,7 @@ private struct ShelfSettingsView:View {
   }
  }
 }
-private final class ShelfAudioPlayer:ObservableObject {
+private final class ShelfAudioController:ObservableObject {
  private var player:AVAudioPlayer?
  func play(path:String){stop();guard !path.isEmpty,let next=try? AVAudioPlayer(contentsOf:URL(fileURLWithPath:path))else{return};next.numberOfLoops = -1;next.prepareToPlay();next.play();player=next}
  func stop(){player?.stop();player=nil}
