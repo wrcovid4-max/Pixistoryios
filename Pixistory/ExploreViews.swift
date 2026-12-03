@@ -74,7 +74,9 @@ struct ShelfView:View {
   .toolbar(.hidden,for:.navigationBar)
   .sheet(isPresented:$showingSettings){ShelfSettingsView(isMyShelf:false,devices:devices).presentationDetents([.large]).presentationDragIndicator(.visible)}
   .onAppear{audio.play(path:musicPath)}
-  .onChange(of:musicPath){_,path in audio.play(path:path)}
+  .onChange(of:musicPath){_,path in if !showingMyShelf { audio.play(path:path) }}
+  .onChange(of:showingMyShelf){_,show in if show { audio.stop() } else { audio.play(path:musicPath) }}
+  .onDisappear{audio.stop()}
   .task(id:autoAdvance) {
    guard autoAdvance,visible.count>0 else{return}
    while !Task.isCancelled {
@@ -158,6 +160,7 @@ private struct MyShelfView:View {
   .sheet(isPresented:$showingSettings){ShelfSettingsView(isMyShelf:true,devices:devices).presentationDetents([.large]).presentationDragIndicator(.visible)}
   .onAppear{audio.play(path:musicPath)}
   .onChange(of:musicPath){_,path in audio.play(path:path)}
+  .onDisappear{audio.stop()}
  }
 }
 private struct ShelfDeviceCard:View {
@@ -262,7 +265,8 @@ private struct ShelfSettingsView:View {
 }
 private final class ShelfAudioPlayer:ObservableObject {
  private var player:AVAudioPlayer?
- func play(path:String){player?.stop();guard !path.isEmpty,let next=try? AVAudioPlayer(contentsOf:URL(fileURLWithPath:path))else{return};next.numberOfLoops = -1;next.prepareToPlay();next.play();player=next}
+ func play(path:String){stop();guard !path.isEmpty,let next=try? AVAudioPlayer(contentsOf:URL(fileURLWithPath:path))else{return};next.numberOfLoops = -1;next.prepareToPlay();next.play();player=next}
+ func stop(){player?.stop();player=nil}
 }
 struct AnalysisView:View {
  let devices:[DeviceRecord]
