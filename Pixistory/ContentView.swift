@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import SwiftData
 import UniformTypeIdentifiers
 import CoreImage.CIFilterBuiltins
@@ -8,7 +9,7 @@ struct ContentView:View {
  @AppStorage("defaultCurrency") private var defaultCurrency="PKR"
  @AppStorage("appLanguage") private var appLanguage="en"
  @Query(filter:#Predicate<DeviceRecord>{!$0.deleted},sort:\DeviceRecord.name) private var devices:[DeviceRecord]
- @State private var section:AppSection? = .devices;@State private var selection:String?;@State private var search="";@State private var showNew=false;@State private var editing:DeviceRecord?;@State private var statusFilter="All";@State private var typeFilter="All";@State private var sortOrder="Name"
+ @State private var section:AppSection? = .devices;@State private var splitVisibility:NavigationSplitViewVisibility = .all;@State private var selection:String?;@State private var search="";@State private var showNew=false;@State private var editing:DeviceRecord?;@State private var statusFilter="All";@State private var typeFilter="All";@State private var sortOrder="Name"
  private var filtered:[DeviceRecord] {
   let matching=devices.filter{d in
    let statusOK:Bool
@@ -21,15 +22,19 @@ struct ContentView:View {
  }
  private var selected:DeviceRecord?{devices.first{$0.id==selection}}
  var body:some View {
-  NavigationSplitView {
+  NavigationSplitView(columnVisibility:$splitVisibility) {
    List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label(LocalizedStringKey($0.rawValue),systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog,.features]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.askPixi,.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
   } content:{contentColumn} detail:{
-   if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
+   if section == .shelf { ShelfView(devices:devices,onExit:{section = .devices;selection=nil;splitVisibility = .all},onOpenDevice:{device in selection=device.id;section = .devices;splitVisibility = .all}) }
+   else if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
    else{ContentUnavailableView("Select a device",systemImage:"iphone",description:Text("Choose an item or add a device."))}
   }
   .sheet(isPresented:$showNew){DeviceEditorView(device:DeviceRecord(currency:defaultCurrency),isNew:true)}
   .sheet(item:$editing){DeviceEditorView(device:$0,isNew:false)}
-  .onChange(of:section){_,s in if s != .devices{selection=nil}}
+  .onChange(of:section){_,s in
+   if s != .devices{selection=nil}
+   if UIDevice.current.userInterfaceIdiom == .pad { splitVisibility = s == .shelf ? .detailOnly : .all }
+  }
   .task{_ = await NewsAlerts.check()}
   .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))
   .environment(\.layoutDirection,appLanguage == "ur" ? .rightToLeft : .leftToRight)
@@ -48,7 +53,7 @@ struct ContentView:View {
     .searchable(text:$search,prompt:"Search your devices")
    }
    .navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}}}
-  case .shelf:ShelfView(devices:devices)
+  case .shelf:ContentUnavailableView("Shelf",systemImage:"square.grid.2x2")
   case .drops:PixelDropsView()
   case .catalog:CatalogView{item in let d=DeviceRecord(name:item.name,brand:item.brand,type:DeviceType(rawValue:item.type) ?? .phone,currency:defaultCurrency);context.insert(d);selection=d.id;section = .devices}
   case .features:FeaturesView()

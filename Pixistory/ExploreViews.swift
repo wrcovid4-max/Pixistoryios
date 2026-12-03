@@ -1,4 +1,6 @@
 import SwiftUI
+import AVFoundation
+import UniformTypeIdentifiers
 import Charts
 import SwiftData
 import PencilKit
@@ -8,63 +10,264 @@ import UserNotifications
 import BackgroundTasks
 struct ShelfView:View {
  let devices:[DeviceRecord]
+ var onExit:()->Void = {}
+ var onOpenDevice:(DeviceRecord)->Void = {_ in}
+ @AppStorage("animatedShelfMatchColor") private var matchColor=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
+ @AppStorage("animatedShelfBackground") private var background="midnight"
+ @AppStorage("animatedShelfBackgroundPath") private var backgroundPath=""
+ @AppStorage("animatedShelfMusicPath") private var musicPath=""
+ @AppStorage("animatedShelfFont") private var fontName="rounded"
+ @AppStorage("animatedShelfFontSize") private var fontSize=30.0
+ @AppStorage("animatedShelfFontColor") private var fontColor="#FFFFFF"
+ @AppStorage("animatedShelfVisibleIDs") private var visibleIDs="*"
+ @AppStorage("animatedShelfCycleSeconds") private var cycleSeconds=8.0
+ @AppStorage("animatedShelfAutoMyShelf") private var autoMyShelf=true
+ @AppStorage("animatedShelfMyShelfSeconds") private var myShelfSeconds=5.0
  @State private var currentIndex=0
  @State private var autoAdvance=true
- @AppStorage("shelfMatchColor") private var shelfMatchColor=true
+ @State private var showingMyShelf=false
+ @State private var showingSettings=false
+ @StateObject private var audio=ShelfAudioController()
  private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
+ private var visible:[DeviceRecord]{if visibleIDs == "*" { return owned }; let allowed=Set(visibleIDs.split(separator:",").map(String.init)); return owned.filter{allowed.contains($0.id)}}
+ private var foreground:Color{Color(hex:fontColor)}
+ private var design:Font.Design{switch fontName{case "serif":.serif;case "monospaced":.monospaced;case "rounded":.rounded;default:.default}}
+ private var backgroundColor:Color{switch background{case "ocean":Color(red:0.02,green:0.28,blue:0.48);case "forest":Color(red:0.06,green:0.28,blue:0.18);case "sunset":Color(red:0.48,green:0.16,blue:0.08);case "plain":Color(white:0.13);default:Color(red:0.025,green:0.04,blue:0.09)}}
  var body:some View {
-  ZStack {
-   LinearGradient(colors:[Color(red:0.025,green:0.04,blue:0.09),Color(red:0.08,green:0.12,blue:0.25),Color(red:0.12,green:0.08,blue:0.22)],startPoint:.topLeading,endPoint:.bottomTrailing).ignoresSafeArea()
-   if owned.isEmpty {ContentUnavailableView("Your shelf is empty",systemImage:"square.grid.2x2",description:Text("Add an owned device to display it here.")).foregroundStyle(.white)}
-   else {
-    VStack(spacing:18) {
-     TimelineView(.periodic(from:.now,by:1)){context in
-      VStack(spacing:3){Text(context.date.formatted(date:.omitted,time:.shortened)).font(.system(size:48,weight:.light,design:.rounded)).monospacedDigit();Text(context.date.formatted(date:.complete,time:.omitted)).font(.subheadline).foregroundStyle(.white.opacity(0.72))}
-     }.foregroundStyle(.white).padding(.top,16)
-     TabView(selection:$currentIndex) {
-      ForEach(Array(owned.enumerated()),id:\.element.id){index,device in
-       ShelfDeviceCard(device:device,matchColor:shelfMatchColor).tag(index).padding(.horizontal,18)
+  GeometryReader{geometry in
+   ZStack {
+    shelfBackdrop(background,backgroundPath,fallback:backgroundColor)
+    if showingMyShelf {
+     MyShelfView(devices:devices,onBack:{showingMyShelf=false},onOpenDevice:onOpenDevice)
+    } else {
+     VStack(spacing:geometry.size.width > 700 ? 28 : 18) {
+      HStack(spacing:16) {
+       Button(action:onExit){Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 25 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
+       VStack(alignment:.leading,spacing:3){Text("Animated Shelf").font(.system(size:geometry.size.width > 700 ? 30 : 21,weight:.semibold,design:design));Text("Your owned devices").font(.system(size:geometry.size.width > 700 ? 16 : 12)).foregroundStyle(foreground.opacity(0.7))}
+       Spacer()
+       Button(action: { showingMyShelf = true }) { Label("My Shelf",systemImage:"square.grid.2x2").font(.system(size:geometry.size.width > 700 ? 18 : 14,weight:.medium)).padding(.horizontal,14).padding(.vertical,12).background(.white.opacity(0.12),in:Capsule())}
+       Button(action: { showingSettings = true }) { Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
+      }.foregroundStyle(foreground).padding(.horizontal,geometry.size.width > 700 ? 40 : 18).padding(.top,geometry.safeAreaInsets.top + 10)
+      if visible.isEmpty {
+       ContentUnavailableView("Your shelf is empty",systemImage:"square.grid.2x2",description:Text("Add owned devices or change the device visibility in Shelf Settings.")).foregroundStyle(foreground)
+      } else {
+       TimelineView(.periodic(from:.now,by:1)){context in
+        VStack(spacing:4){Text(context.date.formatted(date:.omitted,time:.shortened)).font(.system(size:geometry.size.width > 700 ? 72 : 48,weight:.light,design:design)).monospacedDigit();Text(context.date.formatted(date:.complete,time:.omitted)).font(.system(size:geometry.size.width > 700 ? 19 : 13)).foregroundStyle(foreground.opacity(0.72))}
+       }.foregroundStyle(foreground)
+       TabView(selection:$currentIndex) {
+        ForEach(Array(visible.enumerated()),id:\.element.id){index,device in
+         Button(action: { onOpenDevice(device) }) { ShelfDeviceCard(device:device,matchColor:matchColor,fontName:fontName,fontSize:fontSize * (geometry.size.width > 700 ? 1.35 : 1),fontColor:foreground,isPad:geometry.size.width > 700)}.buttonStyle(.plain).tag(index).padding(.horizontal,geometry.size.width > 700 ? 54 : 18)
+        }
+       }.tabViewStyle(.page(indexDisplayMode:.never)).frame(maxHeight:.infinity)
+       HStack(spacing:geometry.size.width > 700 ? 32 : 22) {
+        Button(action: { withAnimation { currentIndex = (currentIndex - 1 + visible.count) % visible.count } }) { Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 28 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 68 : 48,height:geometry.size.width > 700 ? 68 : 48).background(.white.opacity(0.12),in:Circle())}.disabled(visible.count<2)
+        Button(action: { autoAdvance.toggle() }) { Image(systemName:autoAdvance ? "pause.fill":"play.fill").font(.system(size:geometry.size.width > 700 ? 30 : 20)).frame(width:geometry.size.width > 700 ? 82 : 56,height:geometry.size.width > 700 ? 82 : 56).background(.white.opacity(0.18),in:Circle())}
+        Button(action: { withAnimation { currentIndex = (currentIndex + 1) % visible.count } }) { Image(systemName:"chevron.right").font(.system(size:geometry.size.width > 700 ? 28 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 68 : 48,height:geometry.size.width > 700 ? 68 : 48).background(.white.opacity(0.12),in:Circle())}.disabled(visible.count<2)
+       }.buttonStyle(.plain).foregroundStyle(foreground)
+       Text("\(min(currentIndex+1,visible.count)) of \(visible.count) devices").font(.system(size:geometry.size.width > 700 ? 16 : 12)).foregroundStyle(foreground.opacity(0.65)).padding(.bottom,geometry.size.width > 700 ? 24 : 12)
       }
-     }.tabViewStyle(.page(indexDisplayMode:.never)).frame(maxHeight:.infinity)
-     HStack(spacing:22) {
-      Button{withAnimation{currentIndex=(currentIndex-1+owned.count)%owned.count}}label:{Image(systemName:"chevron.left").font(.title3).frame(width:48,height:48).background(.white.opacity(0.12),in:Circle())}.disabled(owned.count<2)
-      Button{autoAdvance.toggle()}label:{Image(systemName:autoAdvance ? "pause.fill":"play.fill").font(.title3).frame(width:56,height:56).background(.white.opacity(0.18),in:Circle())}
-      Button{withAnimation{currentIndex=(currentIndex+1)%owned.count}}label:{Image(systemName:"chevron.right").font(.title3).frame(width:48,height:48).background(.white.opacity(0.12),in:Circle())}.disabled(owned.count<2)
-     }.buttonStyle(.plain).foregroundStyle(.white).padding(.bottom,20)
-     Text("\(currentIndex+1) of \(owned.count) devices").font(.caption).foregroundStyle(.white.opacity(0.65)).padding(.bottom,10)
-    }.padding(.horizontal,12)
-   }
+     }
+    }
+   }.foregroundStyle(foreground).frame(maxWidth:.infinity,maxHeight:.infinity)
   }
-  .navigationTitle("Shelf")
-  .navigationBarTitleDisplayMode(.inline)
-  .toolbarColorScheme(.dark,for:.navigationBar)
+  .ignoresSafeArea()
+  .statusBarHidden(true)
+  .toolbar(.hidden,for:.navigationBar)
+  .sheet(isPresented:$showingSettings){ShelfSettingsView(isMyShelf:false,devices:devices).presentationDetents([.large]).presentationDragIndicator(.visible)}
+  .onAppear{audio.play(path:musicPath)}
+  .onChange(of:musicPath){_,path in if !showingMyShelf { audio.play(path:path) }}
+  .onChange(of:showingMyShelf){_,show in if show { audio.stop() } else { audio.play(path:musicPath) }}
+  .onDisappear{audio.stop()}
   .task(id:autoAdvance) {
-   guard autoAdvance,owned.count>1 else{return}
+   guard autoAdvance,visible.count>0 else{return}
    while !Task.isCancelled {
-    try? await Task.sleep(for:.seconds(7.6))
+    try? await Task.sleep(for:.seconds(cycleSeconds))
     if Task.isCancelled{return}
-    withAnimation(.easeInOut(duration:0.6)){currentIndex=(currentIndex+1)%owned.count}
+    withAnimation(.easeInOut(duration:0.6)){currentIndex=(currentIndex+1)%visible.count}
+    if autoMyShelf && currentIndex == visible.count-1 {
+     try? await Task.sleep(for:.milliseconds(500))
+     showingMyShelf=true
+     try? await Task.sleep(for:.seconds(myShelfSeconds))
+     if Task.isCancelled{return}
+     showingMyShelf=false
+    }
    }
   }
-  .onAppear{UIApplication.shared.isIdleTimerDisabled=true}
-  .onDisappear{UIApplication.shared.isIdleTimerDisabled=false}
+  .onChange(of:visible.count){_,count in currentIndex=min(currentIndex,max(0,count-1))}
+ }
+}
+private struct MyShelfView:View {
+ let devices:[DeviceRecord]
+ var onBack:()->Void
+ var onOpenDevice:(DeviceRecord)->Void
+ @AppStorage("myShelfMatchColor") private var matchColor=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
+ @AppStorage("myShelfBackground") private var background="midnight"
+ @AppStorage("myShelfBackgroundPath") private var backgroundPath=""
+ @AppStorage("myShelfMusicPath") private var musicPath=""
+ @AppStorage("myShelfFont") private var fontName="rounded"
+ @AppStorage("myShelfFontSize") private var fontSize=30.0
+ @AppStorage("myShelfFontColor") private var fontColor="#FFFFFF"
+ @AppStorage("myShelfVisibleIDs") private var visibleIDs="*"
+ @AppStorage("myShelfColumns") private var columns=3
+ @AppStorage("myShelfSort") private var sortMode="year"
+ @AppStorage("myShelfDisplay") private var displayMode="photo"
+ @AppStorage("myShelfSpecs") private var specs="model,storage,ram,year"
+ @State private var showingSettings=false
+ @StateObject private var audio=ShelfAudioController()
+ private var owned:[DeviceRecord]{devices.filter{$0.deviceStatus == .owned}}
+ private var visible:[DeviceRecord]{let rows:[DeviceRecord];if visibleIDs == "*" { rows=owned } else { let allowed=Set(visibleIDs.split(separator:",").map(String.init)); rows=owned.filter{allowed.contains($0.id)} };switch sortMode{case "category":return rows.sorted{$0.deviceType.label<$1.deviceType.label};case "status":return rows.sorted{$0.deviceStatus.label<$1.deviceStatus.label};default:return rows.sorted{($0.purchaseDate ?? $0.createdAt) > ($1.purchaseDate ?? $1.createdAt)}}}
+ private var shownSpecs:Set<String>{Set(specs.split(separator:",").map(String.init))}
+ private var foreground:Color{Color(hex:fontColor)}
+ private var design:Font.Design{switch fontName{case "serif":.serif;case "monospaced":.monospaced;case "rounded":.rounded;default:.default}}
+ var body:some View {
+  GeometryReader{geometry in
+   ZStack {
+    shelfBackdrop(background,backgroundPath,fallback:background == "ocean" ? Color.blue.opacity(0.55) : background == "forest" ? Color.green.opacity(0.35) : background == "sunset" ? Color.orange.opacity(0.3) : Color(red:0.025,green:0.04,blue:0.09))
+    VStack(spacing:geometry.size.width > 700 ? 24 : 14) {
+     HStack {
+      Button(action:onBack){Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 25 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
+      Text("My Shelf").font(.system(size:fontSize * (geometry.size.width > 700 ? 1.2 : 0.85),weight:.semibold,design:design))
+      Spacer()
+      Text("#\(owned.count)").font(.system(size:geometry.size.width > 700 ? 22 : 16,weight:.bold,design:design))
+      Button(action: { showingSettings = true }) { Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
+     }.foregroundStyle(foreground).padding(.horizontal,geometry.size.width > 700 ? 42 : 18).padding(.top,geometry.safeAreaInsets.top + 10)
+     if visible.isEmpty {ContentUnavailableView("Your collection is empty",systemImage:"square.grid.2x2",description:Text("Add owned devices or change My Shelf Settings." )).foregroundStyle(foreground).frame(maxHeight:.infinity)}
+     else {
+      ScrollView {
+       LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:geometry.size.width > 700 ? 22 : 12),count:geometry.size.width > 700 ? max(4,columns) : max(1,columns)),spacing:geometry.size.width > 700 ? 22 : 12) {
+        ForEach(visible){device in
+         Button(action: { onOpenDevice(device) }) {
+         VStack(spacing:geometry.size.width > 700 ? 14 : 8) {
+          if displayMode == "photo",let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:geometry.size.width > 700 ? 190 : 120,maxHeight:geometry.size.width > 700 ? 190 : 120)}
+          else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:geometry.size.width > 700 ? 72 : 44,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:geometry.size.width > 700 ? 190 : 120)}
+          Text(device.name.isEmpty ? device.model : device.name).font(.system(size:fontSize * (geometry.size.width > 700 ? 0.78 : 0.56),weight:.semibold,design:design)).multilineTextAlignment(.center).lineLimit(2)
+          if shownSpecs.contains("model") && !device.model.isEmpty {Text(device.model).font(.system(size:fontSize * 0.43,design:design)).lineLimit(1)}
+          if shownSpecs.contains("storage"),let value=device.storageGb{Text("\(value) GB storage").font(.system(size:fontSize * 0.43,design:design))}
+          if shownSpecs.contains("ram"),let value=device.ramGb{Text("\(value) GB RAM").font(.system(size:fontSize * 0.43,design:design))}
+          if shownSpecs.contains("year"){Text("Added \(Calendar.current.component(.year,from:device.purchaseDate ?? device.createdAt))").font(.system(size:fontSize * 0.43,design:design))}
+         }.foregroundStyle(foreground).frame(maxWidth:.infinity,minHeight:geometry.size.width > 700 ? 300 : 210).padding(geometry.size.width > 700 ? 20 : 12).background(matchColor && !device.colorHex.isEmpty ? Color(hex:device.colorHex).opacity(0.25) : Color.white.opacity(0.09),in:RoundedRectangle(cornerRadius:geometry.size.width > 700 ? 26 : 18)).overlay(RoundedRectangle(cornerRadius:geometry.size.width > 700 ? 26 : 18).stroke(.white.opacity(0.12),lineWidth:1))
+         }.buttonStyle(.plain)
+        }
+       }
+       .padding(.horizontal,geometry.size.width > 700 ? 38 : 16)
+       .padding(.bottom,30)
+      }
+     }
+    }
+   }.frame(maxWidth:.infinity,maxHeight:.infinity)
+  }
+  .ignoresSafeArea()
+  .toolbar(.hidden,for:.navigationBar)
+  .sheet(isPresented:$showingSettings){ShelfSettingsView(isMyShelf:true,devices:devices).presentationDetents([.large]).presentationDragIndicator(.visible)}
+  .onAppear{audio.play(path:musicPath)}
+  .onChange(of:musicPath){_,path in audio.play(path:path)}
+  .onDisappear{audio.stop()}
  }
 }
 private struct ShelfDeviceCard:View {
  let device:DeviceRecord
  let matchColor:Bool
+ let fontName:String
+ let fontSize:Double
+ let fontColor:Color
+ let isPad:Bool
+ private var design:Font.Design{switch fontName{case "serif":.serif;case "monospaced":.monospaced;case "rounded":.rounded;default:.default}}
  var body:some View {
-  VStack(spacing:16) {
-   if let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:360,maxHeight:300).clipShape(RoundedRectangle(cornerRadius:24))}
-   else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:110,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:270)}
-   VStack(spacing:6) {
-    Text(device.name.isEmpty ? device.model : device.name).font(.system(size:30,weight:.semibold,design:.rounded)).multilineTextAlignment(.center)
-    Text([device.brand,device.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.white.opacity(0.7))
-    HStack(spacing:8){Text(device.deviceType.label);if !device.androidVersion.isEmpty{Text("·");Text("Android \(device.androidVersion)")};if let year=device.releaseYear{Text("·");Text(String(year))}}.font(.caption).foregroundStyle(.white.opacity(0.68))
-   }.foregroundStyle(.white)
-   if !device.notes.isEmpty{Text(device.notes).font(.subheadline).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).lineLimit(3).padding(.horizontal,20)}
-  }.padding(22).frame(maxWidth:520).frame(maxWidth:.infinity,maxHeight:.infinity).background((matchColor && !device.colorHex.isEmpty ? Color(hex:device.colorHex).opacity(0.22) : Color.white.opacity(0.08)),in:RoundedRectangle(cornerRadius:30)).overlay(RoundedRectangle(cornerRadius:30).stroke(.white.opacity(0.13),lineWidth:1))
+  VStack(spacing:isPad ? 26 : 16) {
+   if let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:isPad ? 560 : 360,maxHeight:isPad ? 470 : 300).clipShape(RoundedRectangle(cornerRadius:isPad ? 34 : 24))}
+   else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:isPad ? 190 : 110,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:isPad ? 430 : 270)}
+   VStack(spacing:8) {
+    Text(device.name.isEmpty ? device.model : device.name).font(.system(size:fontSize,weight:.semibold,design:design)).multilineTextAlignment(.center)
+    Text([device.brand,device.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.system(size:fontSize * 0.5)).foregroundStyle(fontColor.opacity(0.7))
+    HStack(spacing:8){Text(device.deviceType.label);if !device.androidVersion.isEmpty{Text("·");Text("Android \(device.androidVersion)")};if let year=device.releaseYear{Text("·");Text(String(year))}}.font(.system(size:fontSize * 0.42)).foregroundStyle(fontColor.opacity(0.68))
+   }.foregroundStyle(fontColor)
+   if !device.notes.isEmpty{Text(device.notes).font(.system(size:fontSize * 0.48)).foregroundStyle(fontColor.opacity(0.8)).multilineTextAlignment(.center).lineLimit(3).padding(.horizontal,20)}
+  }.padding(isPad ? 34 : 22).frame(maxWidth:isPad ? 1050 : 650).frame(maxWidth:.infinity,maxHeight:.infinity).background((matchColor && !device.colorHex.isEmpty ? Color(hex:device.colorHex).opacity(0.22) : Color.white.opacity(0.08)),in:RoundedRectangle(cornerRadius:isPad ? 38 : 30)).overlay(RoundedRectangle(cornerRadius:isPad ? 38 : 30).stroke(.white.opacity(0.13),lineWidth:1))
  }
+}
+private struct ShelfAudioPlayer {
+ static func play(_ path:String)->AVAudioPlayer? {
+  guard !path.isEmpty else{return nil}
+  let player=try? AVAudioPlayer(contentsOf:URL(fileURLWithPath:path))
+  player?.numberOfLoops = -1
+  player?.prepareToPlay()
+  player?.play()
+  return player
+ }
+}
+private func shelfBackdrop(_ preset:String,_ path:String,fallback:Color)->some View {
+ ZStack {
+  LinearGradient(colors:[fallback,fallback.opacity(0.72),Color.black.opacity(0.88)],startPoint:.topLeading,endPoint:.bottomTrailing)
+  if !path.isEmpty,let image=UIImage(contentsOfFile:path){Image(uiImage:image).resizable().scaledToFill().overlay(.black.opacity(0.32))}
+ }.ignoresSafeArea()
+}
+private struct ShelfSettingsView:View {
+ let isMyShelf:Bool
+ let devices:[DeviceRecord]
+ @Environment(\.dismiss) private var dismiss
+ @AppStorage("syncShelfCustomization") private var syncCustomization=true
+ @AppStorage("animatedShelfMatchColor") private var aMatch=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
+ @AppStorage("animatedShelfBackground") private var aBackground="midnight"
+ @AppStorage("animatedShelfBackgroundPath") private var aBackgroundPath=""
+ @AppStorage("animatedShelfMusicPath") private var aMusicPath=""
+ @AppStorage("animatedShelfFont") private var aFont="rounded"
+ @AppStorage("animatedShelfFontSize") private var aFontSize=30.0
+ @AppStorage("animatedShelfFontColor") private var aFontColor="#FFFFFF"
+ @AppStorage("animatedShelfVisibleIDs") private var aVisibleIDs="*"
+ @AppStorage("animatedShelfCycleSeconds") private var aCycleSeconds=8.0
+ @AppStorage("animatedShelfAutoMyShelf") private var aAutoMyShelf=true
+ @AppStorage("animatedShelfMyShelfSeconds") private var aMyShelfSeconds=5.0
+ @AppStorage("myShelfMatchColor") private var mMatch=(UserDefaults.standard.object(forKey:"shelfMatchColor") as? Bool) ?? true
+ @AppStorage("myShelfBackground") private var mBackground="midnight"
+ @AppStorage("myShelfBackgroundPath") private var mBackgroundPath=""
+ @AppStorage("myShelfMusicPath") private var mMusicPath=""
+ @AppStorage("myShelfFont") private var mFont="rounded"
+ @AppStorage("myShelfFontSize") private var mFontSize=30.0
+ @AppStorage("myShelfFontColor") private var mFontColor="#FFFFFF"
+ @AppStorage("myShelfVisibleIDs") private var mVisibleIDs="*"
+ @AppStorage("myShelfColumns") private var mColumns=3
+ @AppStorage("myShelfSort") private var mSort="year"
+ @AppStorage("myShelfDisplay") private var mDisplay="photo"
+ @AppStorage("myShelfSpecs") private var mSpecs="model,storage,ram,year"
+ @State private var importingImage=false
+ @State private var importingMusic=false
+ private var match:Binding<Bool>{Binding(get:{isMyShelf ? mMatch:aMatch},set:{if isMyShelf{mMatch=$0;if syncCustomization{aMatch=$0}}else{aMatch=$0;if syncCustomization{mMatch=$0}}})}
+ private var background:Binding<String>{Binding(get:{isMyShelf ? mBackground:aBackground},set:{if isMyShelf{mBackground=$0;mBackgroundPath="";if syncCustomization{aBackground=$0;aBackgroundPath=""}}else{aBackground=$0;aBackgroundPath="";if syncCustomization{mBackground=$0;mBackgroundPath=""}}})}
+ private var backgroundPath:Binding<String>{Binding(get:{isMyShelf ? mBackgroundPath:aBackgroundPath},set:{if isMyShelf{mBackgroundPath=$0;if syncCustomization{aBackgroundPath=$0}}else{aBackgroundPath=$0;if syncCustomization{mBackgroundPath=$0}}})}
+ private var musicPath:Binding<String>{Binding(get:{isMyShelf ? mMusicPath:aMusicPath},set:{if isMyShelf{mMusicPath=$0;if syncCustomization{aMusicPath=$0}}else{aMusicPath=$0;if syncCustomization{mMusicPath=$0}}})}
+ private var font:Binding<String>{Binding(get:{isMyShelf ? mFont:aFont},set:{if isMyShelf{mFont=$0;if syncCustomization{aFont=$0}}else{aFont=$0;if syncCustomization{mFont=$0}}})}
+ private var fontSize:Binding<Double>{Binding(get:{isMyShelf ? mFontSize:aFontSize},set:{if isMyShelf{mFontSize=$0;if syncCustomization{aFontSize=$0}}else{aFontSize=$0;if syncCustomization{mFontSize=$0}}})}
+ private var fontColor:Binding<String>{Binding(get:{isMyShelf ? mFontColor:aFontColor},set:{if isMyShelf{mFontColor=$0;if syncCustomization{aFontColor=$0}}else{aFontColor=$0;if syncCustomization{mFontColor=$0}}})}
+ private var visibleIDs:Binding<String>{Binding(get:{isMyShelf ? mVisibleIDs:aVisibleIDs},set:{if isMyShelf{mVisibleIDs=$0;if syncCustomization{aVisibleIDs=$0}}else{aVisibleIDs=$0;if syncCustomization{mVisibleIDs=$0}}})}
+ private func visibleBinding(_ id:String)->Binding<Bool>{Binding(get:{let raw=visibleIDs.wrappedValue;return raw == "*" || raw.split(separator:",").contains(Substring(id))},set:{enabled in var ids=visibleIDs.wrappedValue == "*" ? Set(devices.filter{$0.deviceStatus == .owned}.map{$0.id}):Set(visibleIDs.wrappedValue.split(separator:",").map(String.init));if enabled{ids.insert(id)}else{ids.remove(id)};let all=Set(devices.filter{$0.deviceStatus == .owned}.map{$0.id});visibleIDs.wrappedValue=ids == all ? "*":ids.sorted().joined(separator:",")})}
+ private func syncFromCurrent(){if isMyShelf{aMatch=mMatch;aBackground=mBackground;aBackgroundPath=mBackgroundPath;aMusicPath=mMusicPath;aFont=mFont;aFontSize=mFontSize;aFontColor=mFontColor;aVisibleIDs=mVisibleIDs}else{mMatch=aMatch;mBackground=aBackground;mBackgroundPath=aBackgroundPath;mMusicPath=aMusicPath;mFont=aFont;mFontSize=aFontSize;mFontColor=aFontColor;mVisibleIDs=aVisibleIDs}}
+ private func saveImported(_ url:URL,image:Bool){let access=url.startAccessingSecurityScopedResource();defer{if access{url.stopAccessingSecurityScopedResource()}};do{let directory=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("ShelfMedia",isDirectory:true);try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true);let destination=directory.appendingPathComponent(UUID().uuidString).appendingPathExtension(url.pathExtension.isEmpty ? (image ? "jpg":"mp3"):url.pathExtension);try FileManager.default.copyItem(at:url,to:destination);if image{backgroundPath.wrappedValue=destination.path}else{musicPath.wrappedValue=destination.path}}catch{}}
+ var body:some View {
+  NavigationStack {
+   Form {
+    Section("Customization"){Toggle("Sync Customization",isOn:$syncCustomization).onChange(of:syncCustomization){_,enabled in if enabled{syncFromCurrent()}};Text("When enabled, appearance, music, typography and device visibility changes are shared by both shelves.").font(.footnote).foregroundStyle(.secondary)}
+    Section("Appearance"){Toggle("Tint cards using device colour",isOn:match);Picker("Background",selection:background){Text("Midnight").tag("midnight");Text("Ocean").tag("ocean");Text("Forest").tag("forest");Text("Sunset").tag("sunset");Text("Plain").tag("plain")};Button(backgroundPath.wrappedValue.isEmpty ? "Choose background image":"Change background image"){importingImage=true};if !backgroundPath.wrappedValue.isEmpty{Button("Remove custom background",role:.destructive){backgroundPath.wrappedValue=""}}}
+    Section("Music"){Button(musicPath.wrappedValue.isEmpty ? "Choose MP3":"Change MP3"){importingMusic=true};if !musicPath.wrappedValue.isEmpty{Button("Remove music",role:.destructive){musicPath.wrappedValue=""}};Text("Selected audio loops while this shelf is open.").font(.footnote).foregroundStyle(.secondary)}
+    Section("Typography"){Picker("Font",selection:font){Text("System").tag("system");Text("Rounded").tag("rounded");Text("Serif").tag("serif");Text("Monospaced").tag("monospaced")};Slider(value:fontSize,in:16...48,step:1){Text("Font size: \(Int(fontSize.wrappedValue)) pt")};Picker("Font colour",selection:fontColor){Text("White").tag("#FFFFFF");Text("Gold").tag("#FFD166");Text("Ice blue").tag("#B8D8FF");Text("Mint").tag("#B7F7C1");Text("Coral").tag("#FFB4A2")}}
+    Section("Visible devices"){ForEach(devices.filter{$0.deviceStatus == .owned}){device in Toggle(device.name.isEmpty ? device.model:device.name,isOn:visibleBinding(device.id))}}
+    if isMyShelf {
+     Section("Collection layout"){Stepper("Devices per row: \(mColumns)",value:$mColumns,in:1...6);Picker("Organize collection",selection:$mSort){Text("By year").tag("year");Text("By category").tag("category");Text("Active / archived").tag("status")};Picker("Device image",selection:$mDisplay){Text("Device photo").tag("photo");Text("Emoji / icon").tag("emoji")};ForEach(["model","storage","ram","year"],id:\.self){key in Toggle(key == "year" ? "Acquisition year":key.uppercased(),isOn:Binding(get:{mSpecs.split(separator:",").contains(Substring(key))},set:{enabled in var set=Set(mSpecs.split(separator:",").map(String.init));if enabled{set.insert(key)}else{set.remove(key)};mSpecs=set.sorted().joined(separator:",")}))}}
+    } else {
+     Section("Animation"){Slider(value:$aCycleSeconds,in:4...20,step:1){Text("Time per device: \(Int(aCycleSeconds)) seconds")};Toggle("Show My Shelf after each animation cycle",isOn:$aAutoMyShelf);if aAutoMyShelf{Slider(value:$aMyShelfSeconds,in:1...30,step:1){Text("My Shelf display time: \(Int(aMyShelfSeconds)) seconds")}}}
+    }
+   }
+   .navigationTitle(isMyShelf ? "My Shelf Settings":"Animated Shelf Settings")
+   .navigationBarTitleDisplayMode(.inline)
+   .toolbar{ToolbarItem(placement:.confirmationAction){Button("Done"){dismiss()}}}
+   .fileImporter(isPresented:$importingImage,allowedContentTypes:[.image]){result in if case .success(let url)=result{saveImported(url,image:true)}}
+   .fileImporter(isPresented:$importingMusic,allowedContentTypes:[.audio]){result in if case .success(let url)=result{saveImported(url,image:false)}}
+  }
+ }
+}
+private final class ShelfAudioController:ObservableObject {
+ private var player:AVAudioPlayer?
+ func play(path:String){stop();guard !path.isEmpty,let next=try? AVAudioPlayer(contentsOf:URL(fileURLWithPath:path))else{return};next.numberOfLoops = -1;next.prepareToPlay();next.play();player=next}
+ func stop(){player?.stop();player=nil}
 }
 struct AnalysisView:View {
  let devices:[DeviceRecord]
@@ -185,7 +388,6 @@ struct SettingsView:View {
  @AppStorage("assetPrefix") private var assetPrefix="PX"
  @AppStorage("assetDigits") private var assetDigits=4
  @AppStorage("nextAssetNumber") private var nextAssetNumber=1
- @AppStorage("shelfMatchColor") private var shelfMatchColor=true
  @AppStorage("assetUseCategory") private var assetUseCategory=true
  @State private var importing=false
  @State private var importMessage:String?
@@ -194,7 +396,6 @@ struct SettingsView:View {
   Form {
    Section("Appearance"){Picker("Theme",selection:$appTheme){Text("System").tag("system");Text("Light").tag("light");Text("Dark").tag("dark")};Picker("App language",selection:$appLanguage){Text("English").tag("en");Text("اردو").tag("ur")}}
    Section("Collection preferences"){Picker("Default currency",selection:$defaultCurrency){ForEach(["PKR","USD","EUR","GBP","SAR","AED","INR","CNY","IRR","IRT","TRY","RUB","JPY","CAD","AUD"],id:\.self){code in Text(code == "IRT" ? "Iranian Toman (IRT)" : code).tag(code)}};TextField("Asset tag prefix",text:$assetPrefix);Stepper("Asset tag digits: \(assetDigits)",value:$assetDigits,in:1...8);Stepper("Next asset tag number: \(nextAssetNumber)",value:$nextAssetNumber,in:1...999999);Toggle("Include device category in asset tags",isOn:$assetUseCategory)}
-   Section("Shelf display"){Toggle("Match card tint to device colour",isOn:$shelfMatchColor)}
    Section("Cloud sync"){Text("Cloud sync is not configured in this iOS target. The Android app uses Firebase Authentication and Firestore; an iOS Firebase project configuration is required before account sync can be enabled.").font(.footnote).foregroundStyle(.secondary)}
    Section("Security patch reminders"){Toggle("Remind me about old security patches",isOn:$patchAlerts);if patchAlerts{Picker("Remind when older than",selection:$patchAlertDays){Text("90 days").tag(90);Text("180 days").tag(180);Text("270 days").tag(270);Text("365 days").tag(365)}};Text("Pixistory checks the security patch dates recorded in your collection and schedules a daily local reminder when any owned device is overdue.").font(.caption).foregroundStyle(.secondary)}
    Section("News notifications"){Toggle("Pixel Drops",isOn:$notifDrops);Toggle("New devices",isOn:$notifDevices);Toggle("Leaks and reports",isOn:$notifLeaks);Toggle("Discontinued products",isOn:$notifKilled);Toggle("Feature availability",isOn:$notifAvailability);Text("Pixistory checks for new stories periodically when iOS grants background refresh time. Keep Background App Refresh enabled in iOS Settings for the best chance of timely updates. You can also refresh by opening the app. The first check records existing entries without sending old alerts.").font(.footnote).foregroundStyle(.secondary)}
