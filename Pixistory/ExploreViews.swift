@@ -45,8 +45,8 @@ struct ShelfView:View {
        Button(action:onExit){Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 25 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
        VStack(alignment:.leading,spacing:3){Text("Animated Shelf").font(.system(size:geometry.size.width > 700 ? 30 : 21,weight:.semibold,design:design));Text("Your owned devices").font(.system(size:geometry.size.width > 700 ? 16 : 12)).foregroundStyle(foreground.opacity(0.7))}
        Spacer()
-       Button{showingMyShelf=true}{Label("My Shelf",systemImage:"square.grid.2x2").font(.system(size:geometry.size.width > 700 ? 18 : 14,weight:.medium)).padding(.horizontal,14).padding(.vertical,12).background(.white.opacity(0.12),in:Capsule())}
-       Button{showingSettings=true}{Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
+       Button(action: { showingMyShelf = true }) { Label("My Shelf",systemImage:"square.grid.2x2").font(.system(size:geometry.size.width > 700 ? 18 : 14,weight:.medium)).padding(.horizontal,14).padding(.vertical,12).background(.white.opacity(0.12),in:Capsule())}
+       Button(action: { showingSettings = true }) { Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
       }.foregroundStyle(foreground).padding(.horizontal,geometry.size.width > 700 ? 40 : 18).padding(.top,geometry.safeAreaInsets.top + 10)
       if visible.isEmpty {
        ContentUnavailableView("Your shelf is empty",systemImage:"square.grid.2x2",description:Text("Add owned devices or change the device visibility in Shelf Settings.")).foregroundStyle(foreground)
@@ -56,13 +56,13 @@ struct ShelfView:View {
        }.foregroundStyle(foreground)
        TabView(selection:$currentIndex) {
         ForEach(Array(visible.enumerated()),id:\.element.id){index,device in
-         Button{onOpenDevice(device)}label{ShelfDeviceCard(device:device,matchColor:matchColor,fontName:fontName,fontSize:fontSize * (geometry.size.width > 700 ? 1.35 : 1),fontColor:foreground,isPad:geometry.size.width > 700)}.buttonStyle(.plain).tag(index).padding(.horizontal,geometry.size.width > 700 ? 54 : 18)
+         Button(action: { onOpenDevice(device) }) { ShelfDeviceCard(device:device,matchColor:matchColor,fontName:fontName,fontSize:fontSize * (geometry.size.width > 700 ? 1.35 : 1),fontColor:foreground,isPad:geometry.size.width > 700)}.buttonStyle(.plain).tag(index).padding(.horizontal,geometry.size.width > 700 ? 54 : 18)
         }
        }.tabViewStyle(.page(indexDisplayMode:.never)).frame(maxHeight:.infinity)
        HStack(spacing:geometry.size.width > 700 ? 32 : 22) {
-        Button{withAnimation{currentIndex=(currentIndex-1+visible.count)%visible.count}}label{Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 28 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 68 : 48,height:geometry.size.width > 700 ? 68 : 48).background(.white.opacity(0.12),in:Circle())}.disabled(visible.count<2)
-        Button{autoAdvance.toggle()}label{Image(systemName:autoAdvance ? "pause.fill":"play.fill").font(.system(size:geometry.size.width > 700 ? 30 : 20)).frame(width:geometry.size.width > 700 ? 82 : 56,height:geometry.size.width > 700 ? 82 : 56).background(.white.opacity(0.18),in:Circle())}
-        Button{withAnimation{currentIndex=(currentIndex+1)%visible.count}}label{Image(systemName:"chevron.right").font(.system(size:geometry.size.width > 700 ? 28 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 68 : 48,height:geometry.size.width > 700 ? 68 : 48).background(.white.opacity(0.12),in:Circle())}.disabled(visible.count<2)
+        Button(action: { withAnimation { currentIndex = (currentIndex - 1 + visible.count) % visible.count } }) { Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 28 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 68 : 48,height:geometry.size.width > 700 ? 68 : 48).background(.white.opacity(0.12),in:Circle())}.disabled(visible.count<2)
+        Button(action: { autoAdvance.toggle() }) { Image(systemName:autoAdvance ? "pause.fill":"play.fill").font(.system(size:geometry.size.width > 700 ? 30 : 20)).frame(width:geometry.size.width > 700 ? 82 : 56,height:geometry.size.width > 700 ? 82 : 56).background(.white.opacity(0.18),in:Circle())}
+        Button(action: { withAnimation { currentIndex = (currentIndex + 1) % visible.count } }) { Image(systemName:"chevron.right").font(.system(size:geometry.size.width > 700 ? 28 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 68 : 48,height:geometry.size.width > 700 ? 68 : 48).background(.white.opacity(0.12),in:Circle())}.disabled(visible.count<2)
        }.buttonStyle(.plain).foregroundStyle(foreground)
        Text("\(min(currentIndex+1,visible.count)) of \(visible.count) devices").font(.system(size:geometry.size.width > 700 ? 16 : 12)).foregroundStyle(foreground.opacity(0.65)).padding(.bottom,geometry.size.width > 700 ? 24 : 12)
       }
@@ -126,14 +126,14 @@ private struct MyShelfView:View {
       Text("My Shelf").font(.system(size:fontSize * (geometry.size.width > 700 ? 1.2 : 0.85),weight:.semibold,design:design))
       Spacer()
       Text("#\(owned.count)").font(.system(size:geometry.size.width > 700 ? 22 : 16,weight:.bold,design:design))
-      Button{showingSettings=true}{Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
+      Button(action: { showingSettings = true }) { Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
      }.foregroundStyle(foreground).padding(.horizontal,geometry.size.width > 700 ? 42 : 18).padding(.top,geometry.safeAreaInsets.top + 10)
      if visible.isEmpty {ContentUnavailableView("Your collection is empty",systemImage:"square.grid.2x2",description:Text("Add owned devices or change My Shelf Settings." )).foregroundStyle(foreground).frame(maxHeight:.infinity)}
      else {
       ScrollView {
        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:geometry.size.width > 700 ? 22 : 12),count:geometry.size.width > 700 ? max(4,columns) : max(1,columns)),spacing:geometry.size.width > 700 ? 22 : 12) {
         ForEach(visible){device in
-         Button{onOpenDevice(device)}label{
+         Button(action: { onOpenDevice(device) }) {
          VStack(spacing:geometry.size.width > 700 ? 14 : 8) {
           if displayMode == "photo",let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:geometry.size.width > 700 ? 190 : 120,maxHeight:geometry.size.width > 700 ? 190 : 120)}
           else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:geometry.size.width > 700 ? 72 : 44,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:geometry.size.width > 700 ? 190 : 120)}
