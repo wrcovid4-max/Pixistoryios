@@ -5,7 +5,7 @@ private struct PixiTurn { let role:String; let text:String }
 private enum PixiError:Error,LocalizedError {
  case missingKey
  case provider(String)
- var errorDescription:String? {switch self{case .missingKey:"Add a Gemini or Anthropic API key in the Xcode build settings to enable Ask Pixi.";case .provider(let s):s}}
+ var errorDescription:String? {switch self{case .missingKey:"Ask Pixi is not configured in this build.";case .provider(let s):s}}
 }
 private enum PixiAI {
  static func key(_ name:String)->String {
@@ -13,10 +13,9 @@ private enum PixiAI {
   return v.hasPrefix("$(") ? "" : v
  }
  static func ask(devices:[DeviceRecord],history:[PixiTurn]) async throws -> String {
-  let claude=key("ANTHROPIC_API_KEY"),gemini=key("GEMINI_API_KEY")
-  guard !claude.isEmpty || !gemini.isEmpty else{throw PixiError.missingKey}
+  let gemini=key("GEMINI_API_KEY")
+  guard !gemini.isEmpty else{throw PixiError.missingKey}
   let system=prompt(devices)
-  if !claude.isEmpty{return try await anthropic(claude,key("ANTHROPIC_MODEL").isEmpty ? "claude-sonnet-5-5":key("ANTHROPIC_MODEL"),system,history)}
   let chosen=key("GEMINI_MODEL")
   let models=([chosen].filter{!$0.isEmpty && $0 != "gemini-2.5-flash"}+["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"]).reduce(into:[String]()){if !$0.contains($1){$0.append($1)}}
   var last:Error?
@@ -36,12 +35,6 @@ private enum PixiAI {
    return v.joined(separator:" | ")
   }
   return "You are Pixi, the assistant inside Pixistory, a device collection app. Answer questions about the user's own collection and Android hardware. Reply in the language the user uses (English or Urdu). Be concise and honest; never invent collection facts. Collection data:\n"+(lines.isEmpty ? "(empty)" : lines.joined(separator:"\n"))
- }
- private static func anthropic(_ apiKey:String,_ model:String,_ system:String,_ turns:[PixiTurn]) async throws -> String {
-  let body:[String:Any]=["model":model,"max_tokens":1500,"system":system,"messages":turns.map{["role":$0.role,"content":$0.text]}]
-  var r=URLRequest(url:URL(string:"https://api.anthropic.com/v1/messages")!)
-  r.httpMethod="POST";r.setValue("application/json",forHTTPHeaderField:"Content-Type");r.setValue(apiKey,forHTTPHeaderField:"x-api-key");r.setValue("2023-06-01",forHTTPHeaderField:"anthropic-version");r.httpBody=try JSONSerialization.data(withJSONObject:body)
-  return try await perform(r,"Anthropic"){j in (j["content"] as? [[String:Any]] ?? []).compactMap{$0["text"] as? String}.joined(separator:"\n")}
  }
  private static func geminiRequest(_ apiKey:String,_ model:String,_ system:String,_ turns:[PixiTurn]) async throws -> String {
   let contents=turns.map{["role":$0.role == "assistant" ? "model":"user","parts":[["text":$0.text]]]} as [[String:Any]]
