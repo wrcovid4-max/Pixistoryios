@@ -65,7 +65,7 @@ struct AskPixiView:View {
  private let suggestions=["Which devices need a software update?","Summarise my collection.","Which Android versions am I missing?","What is my oldest device?"]
  var body:some View {
   VStack(spacing:0) {
-   Text("AI experience by Gemini (Gemini Hydrogen) by Google Inc.").font(.caption2).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal).padding(.vertical,4)
+   Text("AI experience by Pixistory, powered by Google Gemini").font(.caption2).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal).padding(.vertical,4)
    if messages.isEmpty {
     ContentUnavailableView("Ask Pixi",systemImage:"sparkles",description:Text("Your collection-aware assistant for devices and Android."))
     ScrollView(.horizontal,showsIndicators:false){HStack{ForEach(suggestions,id:\.self){s in Button(s){draft=s}.buttonStyle(.bordered).tint(.secondary)}}.padding(.horizontal)}
