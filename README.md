@@ -15,4 +15,4 @@ Open Pixistory.xcodeproj in Xcode 15 or later. Minimum deployment target: iOS/iP
 
 ## Ask Pixi API configuration
 
-Ask Pixi uses Gemini only. Set `GEMINI_API_KEY` as an Xcode build setting or in a private, untracked xcconfig file (CI uses the `GEMINI_API_KEY` repository secret). Optional: `GEMINI_MODEL`. Never commit API keys to this repository. There is no key field in the app.
+Ask Pixi uses Gemini only. Set `GEMINI_API_KEY` as an Xcode build setting or in a private, untracked xcconfig file (CI uses the `GEMINI_API_KEY` repository secret). The model (`gemini-3.7-flash`) is set in code; there is no model setting. Never commit API keys to this repository. There is no key field in the app.

@@ -16,8 +16,7 @@ private enum PixiAI {
   let gemini=key("GEMINI_API_KEY")
   guard !gemini.isEmpty else{throw PixiError.missingKey}
   let system=prompt(devices)
-  let chosen=key("GEMINI_MODEL")
-  let models=([chosen].filter{!$0.isEmpty && $0 != "gemini-2.5-flash"}+["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"]).reduce(into:[String]()){if !$0.contains($1){$0.append($1)}}
+  let models=(["gemini-3.7-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"]).reduce(into:[String]()){if !$0.contains($1){$0.append($1)}}
   var last:Error?
   for model in models{do{return try await geminiRequest(gemini,model,system,history)}catch{last=error}}
   throw last ?? PixiError.provider("No Gemini model responded.")
@@ -66,6 +65,7 @@ struct AskPixiView:View {
  private let suggestions=["Which devices need a software update?","Summarise my collection.","Which Android versions am I missing?","What is my oldest device?"]
  var body:some View {
   VStack(spacing:0) {
+   Text("AI experience by Gemini (gemini-3.7-flash) by Google Inc.").font(.caption2).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal).padding(.vertical,4)
    if messages.isEmpty {
     ContentUnavailableView("Ask Pixi",systemImage:"sparkles",description:Text("Your collection-aware assistant for devices and Android."))
     ScrollView(.horizontal,showsIndicators:false){HStack{ForEach(suggestions,id:\.self){s in Button(s){draft=s}.buttonStyle(.bordered).tint(.secondary)}}.padding(.horizontal)}
