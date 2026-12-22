@@ -362,12 +362,23 @@ struct SavedDrawingView:View {
 }
 struct PhoneSketchView:View {
  @Environment(\.modelContext) private var context;@Environment(\.dismiss) private var dismiss;@State private var canvas=PKCanvasView();@State private var title="Phone sketch"
- var body:some View{NavigationStack{VStack(spacing:12){TextField("Drawing title",text:$title).textFieldStyle(.roundedBorder).padding(.horizontal);PencilCanvas(canvas:canvas).clipShape(RoundedRectangle(cornerRadius:14)).padding()}.navigationTitle("Draw a phone").toolbar{ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}};ToolbarItem(placement:.confirmationAction){Button("Save"){context.insert(SavedDrawing(title:title,drawingData:canvas.drawing.dataRepresentation()));try? context.save();dismiss()}.disabled(canvas.drawing.strokes.isEmpty)}}}.frame(minWidth:500,minHeight:500)}
+ var body:some View{NavigationStack{VStack(spacing:12){TextField("Drawing title",text:$title).textFieldStyle(.roundedBorder).padding(.horizontal);PencilOnlyToggle();PencilCanvas(canvas:canvas).clipShape(RoundedRectangle(cornerRadius:14)).padding()}.navigationTitle("Draw a phone").toolbar{ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}};ToolbarItem(placement:.confirmationAction){Button("Save"){context.insert(SavedDrawing(title:title,drawingData:canvas.drawing.dataRepresentation()));try? context.save();dismiss()}.disabled(canvas.drawing.strokes.isEmpty)}}}.frame(minWidth:500,minHeight:500)}
 }
 struct PencilCanvas:UIViewRepresentable {
  let canvas:PKCanvasView
- func makeUIView(context:Context)->PKCanvasView{canvas.drawingPolicy = .anyInput;canvas.backgroundColor = .secondarySystemBackground;canvas.isOpaque=true;return canvas}
- func updateUIView(_ view:PKCanvasView,context:Context){}
+ @AppStorage("pencilOnly") private var pencilOnly=false
+ func makeCoordinator()->PKToolPicker{PKToolPicker()}
+ func makeUIView(context:Context)->PKCanvasView{
+  canvas.backgroundColor = .secondarySystemBackground; canvas.isOpaque=true
+  context.coordinator.addObserver(canvas); context.coordinator.setVisible(true,forFirstResponder:canvas)
+  DispatchQueue.main.async{canvas.becomeFirstResponder()}
+  return canvas
+ }
+ func updateUIView(_ view:PKCanvasView,context:Context){view.drawingPolicy = pencilOnly ? .pencilOnly : .anyInput}
+}
+struct PencilOnlyToggle:View {
+ @AppStorage("pencilOnly") private var pencilOnly=false
+ var body:some View{Toggle("Draw with Apple Pencil only",isOn:$pencilOnly).padding(.horizontal)}
 }
 struct SettingsView:View {
  @Environment(\.modelContext) private var context
