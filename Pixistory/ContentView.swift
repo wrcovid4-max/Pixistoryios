@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import SwiftData
+import CoreSpotlight
 import UniformTypeIdentifiers
 import CoreImage.CIFilterBuiltins
 enum AppSection:String,CaseIterable,Identifiable {case devices="Devices",shelf="Shelf",drops="Pixel Drops",catalog="Discover",features="Features",askPixi="Ask Pixi",analysis="Analysis",drawings="Drawings",settings="Settings";var id:String{rawValue};var symbol:String{switch self{case .devices:"iphone.gen3";case .shelf:"square.grid.2x2";case .drops:"sparkles";case .catalog:"magnifyingglass";case .features:"globe";case .askPixi:"sparkles";case .analysis:"chart.bar.xaxis";case .drawings:"pencil.tip.crop.circle";case .settings:"gearshape"}}}
@@ -26,7 +27,7 @@ struct ContentView:View {
    List(selection:$section){Section("Collection"){ForEach([AppSection.devices,.shelf,.analysis]){Label(LocalizedStringKey($0.rawValue),systemImage:$0.symbol).tag($0)}};Section("Explore"){ForEach([AppSection.drops,.catalog,.features]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}};Section("Personal"){ForEach([AppSection.askPixi,.drawings,.settings]){Label($0.rawValue,systemImage:$0.symbol).tag($0)}}}.navigationTitle("Pixistory").listStyle(.sidebar)
   } content:{contentColumn} detail:{
    if section == .shelf { ShelfView(devices:devices,onExit:{section = .devices;selection=nil;splitVisibility = .all},onOpenDevice:{device in selection=device.id;section = .devices;splitVisibility = .all}) }
-   else if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()})}
+   else if let selected{DeviceDetailView(device:selected,onEdit:{editing=selected},onDelete:{selected.deleted=true;selected.updatedAt = .now;selection=nil;try? context.save()}).modifier(DeviceExtras(device:selected))}
    else{ContentUnavailableView("Select a device",systemImage:"iphone",description:Text("Choose an item or add a device."))}
   }
   .sheet(isPresented:$showNew){DeviceEditorView(device:DeviceRecord(currency:defaultCurrency),isNew:true)}
@@ -36,6 +37,8 @@ struct ContentView:View {
    if UIDevice.current.userInterfaceIdiom == .pad { splitVisibility = s == .shelf ? .detailOnly : .all }
   }
   .task{_ = await NewsAlerts.check()}
+  .task(id:devices.map(\.updatedAt)){Spotlight.index(devices)}
+  .onContinueUserActivity(CSSearchableItemActionType){if let id=$0.userInfo?[CSSearchableItemActivityIdentifier] as? String{section = .devices;selection=id}}
   .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))
   .environment(\.layoutDirection,appLanguage == "ur" ? .rightToLeft : .leftToRight)
  }
