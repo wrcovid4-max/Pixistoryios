@@ -36,7 +36,7 @@ struct ContentView:View {
    if s != .devices{selection=nil}
    if UIDevice.current.userInterfaceIdiom == .pad { splitVisibility = s == .shelf ? .detailOnly : .all }
   }
-  .task{_ = await NewsAlerts.check()}
+  .task{_ = await NewsAlerts.check();await PatchReminder.check(devices)}
   .task(id:devices.map(\.updatedAt)){Spotlight.index(devices)}
   .onContinueUserActivity(CSSearchableItemActionType){if let id=$0.userInfo?[CSSearchableItemActivityIdentifier] as? String{section = .devices;selection=id}}
   .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))
@@ -55,7 +55,7 @@ struct ContentView:View {
     List(selection:$selection){ForEach(filtered){d in NavigationLink(value:d.id){HStack(spacing:12){Image(systemName:d.deviceType == .phone ? "iphone":"shippingbox").font(.title2).frame(width:40,height:44).background(.quaternary,in:RoundedRectangle(cornerRadius:10));VStack(alignment:.leading){Text(d.name.isEmpty ? "Unnamed device":d.name).font(.headline);Text([d.brand,d.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.secondary)};Spacer();if d.favorite{Image(systemName:"star.fill").foregroundStyle(.yellow)}}.padding(.vertical,3)}.tag(d.id)}}
     .searchable(text:$search,prompt:"Search your devices")
    }
-   .navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}}}
+   .navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}.keyboardShortcut("n")}}
   case .shelf:ContentUnavailableView("Shelf",systemImage:"square.grid.2x2")
   case .drops:PixelDropsView()
   case .catalog:CatalogView{item in let d=DeviceRecord(name:item.name,brand:item.brand,type:DeviceType(rawValue:item.type) ?? .phone,currency:defaultCurrency);context.insert(d);selection=d.id;section = .devices}

@@ -3,6 +3,8 @@ import SwiftData
 import AppIntents
 import CoreSpotlight
 import Translation
+import ActivityKit
+import UserNotifications
 #if canImport(FoundationModels)
 import FoundationModels
 #endif
@@ -45,6 +47,8 @@ struct DeviceExtras:ViewModifier {
    .toolbar{
     Menu("Smart tools",systemImage:"sparkles"){
      Button("Translate",systemImage:"translate"){translating=true}
+     Button("Pin to Dynamic Island",systemImage:"pin"){_ = try? Activity.request(attributes:DeviceActivity(name:device.name),content:.init(state:.init(detail:"\(device.brand) \(device.model)"),staleDate:nil))}
+     Button("Unpin",systemImage:"pin.slash"){Task{for a in Activity<DeviceActivity>.activities{await a.end(nil,dismissalPolicy:.immediate)}}}
      Button("AI insight",systemImage:"brain"){Task{await summarise()}}
     }
    }
@@ -66,5 +70,20 @@ private struct Translate:ViewModifier {
  @Binding var shown:Bool; let text:String
  func body(content:Content)->some View {
   if #available(iOS 17.4,*) { content.translationPresentation(isPresented:$shown,text:text) } else { content }
+ }
+}
+
+enum PatchReminder {
+ static func check(_ devices:[DeviceRecord]) async {
+  let f=DateFormatter(); f.locale=Locale(identifier:"en_US_POSIX"); f.dateFormat="yyyy-MM-dd"
+  let limit=Date.now.addingTimeInterval(-90*86400)
+  let old=devices.filter{d in d.deviceStatus == .owned && (f.date(from:d.securityPatch).map{$0<limit} ?? false)}
+  let center=UNUserNotificationCenter.current(), today=f.string(from:.now)
+  guard !old.isEmpty, UserDefaults.standard.string(forKey:"patchReminderDay") != today,
+        (try? await center.requestAuthorization(options:[.alert])) == true else { return }
+  let c=UNMutableNotificationContent(); c.title="Old security patches"
+  c.body="\(old.count) owned device(s) have patches over 90 days old."
+  try? await center.add(UNNotificationRequest(identifier:"patch",content:c,trigger:nil))
+  UserDefaults.standard.set(today,forKey:"patchReminderDay")
  }
 }
