@@ -37,6 +37,7 @@ struct ContentView:View {
    if UIDevice.current.userInterfaceIdiom == .pad { splitVisibility = s == .shelf ? .detailOnly : .all }
   }
   .task{_ = await NewsAlerts.check();await PatchReminder.check(devices)}
+  .modifier(SiriOpen(section:$section,selection:$selection))
   .task(id:devices.map(\.updatedAt)){Spotlight.index(devices)}
   .onContinueUserActivity(CSSearchableItemActionType){if let id=$0.userInfo?[CSSearchableItemActivityIdentifier] as? String{section = .devices;selection=id}}
   .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))

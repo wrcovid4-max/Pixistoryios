@@ -11,13 +11,10 @@ import FoundationModels
 
 enum Spotlight {
  static func index(_ devices:[DeviceRecord]) {
-  let items=devices.map{d in
-   let a=CSSearchableItemAttributeSet(contentType:.content)
-   a.title=d.name; a.contentDescription="\(d.brand) \(d.model)"
-   return CSSearchableItem(uniqueIdentifier:d.id,domainIdentifier:"devices",attributeSet:a)
-  }
-  CSSearchableIndex.default().deleteSearchableItems(withDomainIdentifiers:["devices"]){_ in
-   CSSearchableIndex.default().indexSearchableItems(items)
+  let items=devices.filter{!$0.deleted}.map{DeviceEntity(id:$0.id,name:$0.name,brand:$0.brand)}
+  Task{
+   try? await CSSearchableIndex.default().deleteAppEntities(ofType:DeviceEntity.self)
+   try? await CSSearchableIndex.default().indexAppEntities(items)
   }
  }
 }
@@ -85,5 +82,34 @@ enum PatchReminder {
   c.body="\(old.count) owned device(s) have patches over 90 days old."
   try? await center.add(UNNotificationRequest(identifier:"patch",content:c,trigger:nil))
   UserDefaults.standard.set(today,forKey:"patchReminderDay")
+ }
+}
+
+struct DeviceEntity:AppEntity,IndexedEntity {
+ static var typeDisplayRepresentation:TypeDisplayRepresentation="Device"
+ static var defaultQuery=DeviceQuery()
+ let id:String; let name:String; let brand:String
+ var displayRepresentation:DisplayRepresentation{DisplayRepresentation(title:"\(name)",subtitle:"\(brand)")}
+}
+struct DeviceQuery:EntityStringQuery {
+ @MainActor private func all() throws -> [DeviceEntity] {
+  let c=try ModelContainer(for:DeviceRecord.self,SavedDrawing.self,ChatMessageRecord.self,DeviceFileRecord.self)
+  return try c.mainContext.fetch(FetchDescriptor<DeviceRecord>()).filter{!$0.deleted}.map{DeviceEntity(id:$0.id,name:$0.name,brand:$0.brand)}
+ }
+ func entities(for ids:[String]) async throws -> [DeviceEntity] { try await all().filter{ids.contains($0.id)} }
+ func entities(matching s:String) async throws -> [DeviceEntity] { try await all().filter{$0.name.localizedCaseInsensitiveContains(s)} }
+ func suggestedEntities() async throws -> [DeviceEntity] { try await all() }
+}
+struct OpenDeviceIntent:OpenIntent {
+ static var title:LocalizedStringResource="Open device"
+ @Parameter(title:"Device") var target:DeviceEntity
+ func perform() async throws -> some IntentResult { UserDefaults.standard.set(target.id,forKey:"openDevice"); return .result() }
+}
+struct SiriOpen:ViewModifier {
+ @AppStorage("openDevice") private var requested=""
+ @Binding var section:AppSection?
+ @Binding var selection:String?
+ func body(content:Content)->some View {
+  content.task(id:requested){ guard !requested.isEmpty else {return}; section = .devices; selection=requested; requested="" }
  }
 }
