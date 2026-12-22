@@ -350,7 +350,7 @@ private struct PixelDropDetailView:View {
 }
 struct CatalogView:View {
  var onAdd:(CatalogDevice)->Void;@State private var items:[CatalogDevice]=[];@State private var query=""
- var body:some View{List(items.filter{$0.name.localizedCaseInsensitiveContains(query)}){item in HStack{VStack(alignment:.leading){Text(item.name).font(.headline);Text("\(item.brand) · \(item.year.map(String.init) ?? "—")").font(.caption).foregroundStyle(.secondary)};Spacer();Button("Add"){onAdd(item)}.buttonStyle(.bordered)}}.searchable(text:$query,prompt:"Find a device").navigationTitle("Discover").task{guard let u=Bundle.main.url(forResource:"catalog",withExtension:"json"),let d=try? Data(contentsOf:u),let list=try? JSONDecoder().decode([CatalogDevice].self,from:d)else{return};items=list}}
+ var body:some View{List(items.filter{$0.name.localizedCaseInsensitiveContains(query)}){item in HStack{VStack(alignment:.leading){Text(item.name).font(.headline);Text("\(item.brand) · \(item.year.map(String.init) ?? "—")").font(.caption).foregroundStyle(.secondary)};Spacer();Button("Add"){onAdd(item)}.buttonStyle(.bordered)}}.searchable(text:$query,prompt:"Find a device").navigationTitle("Discover").toolbar{AccountMenu()}.task{guard let u=Bundle.main.url(forResource:"catalog",withExtension:"json"),let d=try? Data(contentsOf:u),let list=try? JSONDecoder().decode([CatalogDevice].self,from:d)else{return};items=list}}
 }
 struct DrawingLibraryView:View {
  @Environment(\.modelContext) private var context;@Query(sort:\SavedDrawing.createdAt,order:.reverse) private var drawings:[SavedDrawing];@State private var showCanvas=false
