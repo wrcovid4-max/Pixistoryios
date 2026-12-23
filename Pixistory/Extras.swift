@@ -113,3 +113,28 @@ struct SiriOpen:ViewModifier {
   content.task(id:requested){ guard !requested.isEmpty else {return}; section = .devices; selection=requested; requested="" }
  }
 }
+
+/// Android parity: one tap saves the device the app is running on.
+struct AddThisDevice:View {
+ @Environment(\.modelContext) private var context
+ @Query private var devices:[DeviceRecord]
+ @State private var message:String?
+ var body:some View {
+  Button("Add this device",systemImage:"iphone.badge.plus"){add()}
+   .alert(message ?? "",isPresented:Binding(get:{message != nil},set:{if !$0{message=nil}})){Button("OK"){}}
+ }
+ private func add() {
+  var info=utsname(); uname(&info)
+  let model=withUnsafeBytes(of:info.machine){String(decoding:$0.prefix{$0 != 0},as:UTF8.self)}
+  guard !devices.contains(where:{$0.model==model && !$0.deleted}) else { message="This device is already saved."; return }
+  let kind=UIDevice.current.model
+  let device=DeviceRecord(name:"My \(kind)",brand:"Apple",model:model,type:.phone)
+  if UIDevice.current.userInterfaceIdiom == .pad, let tablet=DeviceType.allCases.first(where:{"\($0)".lowercased()=="tablet"}) { device.type=tablet.rawValue }
+  device.ramGb=Int((Double(ProcessInfo.processInfo.physicalMemory)/1_073_741_824).rounded(.up))
+  if let bytes=try? URL.documentsDirectory.resourceValues(forKeys:[.volumeTotalCapacityKey]).volumeTotalCapacity {
+   device.storageGb=[64,128,256,512,1000,2000].first{Double($0) >= Double(bytes)/1_000_000_000}
+  }
+  device.notes="Added from this device, running \(UIDevice.current.systemName) \(UIDevice.current.systemVersion)."
+  context.insert(device); try? context.save(); message="Added \(model)."
+ }
+}
