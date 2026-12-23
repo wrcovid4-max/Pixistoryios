@@ -148,7 +148,15 @@ private struct UpgradeEntryEditor:View {
  }
 }
 
+/// Barcodes are cached so scrolling does not redraw them.
+let barcodeCache=NSCache<NSString,UIImage>()
 func assetBarcode(_ value:String)->UIImage? {
+ if let hit=barcodeCache.object(forKey:value as NSString) { return hit }
+ guard let image=makeBarcode(value) else { return nil }
+ barcodeCache.setObject(image,forKey:value as NSString)
+ return image
+}
+func makeBarcode(_ value:String)->UIImage? {
  let filter=CIFilter.code128BarcodeGenerator()
  filter.message=Data(value.utf8)
  filter.quietSpace=10
