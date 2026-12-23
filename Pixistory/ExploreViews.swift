@@ -362,7 +362,7 @@ struct SavedDrawingView:View {
 }
 struct PhoneSketchView:View {
  @Environment(\.modelContext) private var context;@Environment(\.dismiss) private var dismiss;@State private var canvas=PKCanvasView();@State private var title="Phone sketch"
- var body:some View{NavigationStack{VStack(spacing:12){TextField("Drawing title",text:$title).textFieldStyle(.roundedBorder).padding(.horizontal);PencilOnlyToggle();PencilCanvas(canvas:canvas).clipShape(RoundedRectangle(cornerRadius:14)).padding()}.navigationTitle("Draw a phone").toolbar{ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}};ToolbarItem(placement:.confirmationAction){Button("Save"){context.insert(SavedDrawing(title:title,drawingData:canvas.drawing.dataRepresentation()));try? context.save();dismiss()}.disabled(canvas.drawing.strokes.isEmpty)}}}.frame(minWidth:500,minHeight:500)}
+ var body:some View{NavigationStack{DrawingLayout(title:$title,canvas:canvas).navigationTitle("Draw a phone").toolbar{ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}};ToolbarItem(placement:.confirmationAction){Button("Save"){context.insert(SavedDrawing(title:title,drawingData:canvas.drawing.dataRepresentation()));try? context.save();dismiss()}.disabled(canvas.drawing.strokes.isEmpty)}}}.frame(minWidth:500,minHeight:500)}
 }
 struct PencilCanvas:UIViewRepresentable {
  let canvas:PKCanvasView
@@ -625,4 +625,24 @@ enum NewsAlerts {
   prefs.set(Array(seen.union(current)).sorted(),forKey:"seenNewsIDs")
   return true
  }
+}
+
+/// On a partly folded iPhone Duo the canvas and controls move to opposite halves (iOS 27.1).
+struct DrawingLayout:View {
+ @Binding var title:String
+ let canvas:PKCanvasView
+ @Environment(\.horizontalSizeClass) private var width
+ @Environment(\.verticalSizeClass) private var height
+ var body:some View {
+  if #available(iOS 27.1,*), width == .regular, height == .regular {
+   ArrangementView { pad } secondary: { VStack { controls; Spacer() } }.arrangementViewStyle(.split)
+  } else {
+   VStack { controls; pad }
+  }
+ }
+ @ViewBuilder private var controls:some View {
+  TextField("Drawing title",text:$title).textFieldStyle(.roundedBorder).padding(.horizontal)
+  PencilOnlyToggle()
+ }
+ private var pad:some View { PencilCanvas(canvas:canvas).clipShape(RoundedRectangle(cornerRadius:14)).padding() }
 }
