@@ -15,8 +15,9 @@ struct Discover:View {
 }
 struct BrandList:View {
  let brand:String; let items:[Item]
+ @State private var query=""
  var body:some View {
-  List(items.sorted{($0.year ?? 0)>($1.year ?? 0)}){i in
+  List(items.filter{query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)}.sorted{($0.year ?? 0)>($1.year ?? 0)}){i in
    NavigationLink(i.name){
     ScrollView{VStack(spacing:6){
      Image(systemName:"iphone").font(.largeTitle)
@@ -25,6 +26,6 @@ struct BrandList:View {
      if let y=i.year{Text(String(y)).foregroundStyle(.secondary)}
     }}
    }
-  }.navigationTitle(brand)
+  }.navigationTitle(brand).searchable(text:$query)
  }
 }
