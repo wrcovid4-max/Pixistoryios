@@ -22,7 +22,7 @@ enum Spotlight {
 struct CollectionSummaryIntent:AppIntent {
  static var title:LocalizedStringResource="Summarise my devices"
  @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
-  let c=try ModelContainer(for:DeviceRecord.self,SavedDrawing.self,ChatMessageRecord.self,DeviceFileRecord.self)
+  let c=try SharedStore.container()
   let all=try c.mainContext.fetch(FetchDescriptor<DeviceRecord>()).filter{!$0.deleted}
   let owned=all.filter{$0.deviceStatus == .owned}.count
   return .result(dialog:"You have \(all.count) devices in Pixistory, \(owned) owned.")
@@ -93,7 +93,7 @@ struct DeviceEntity:AppEntity,IndexedEntity {
 }
 struct DeviceQuery:EntityStringQuery {
  @MainActor private func all() throws -> [DeviceEntity] {
-  let c=try ModelContainer(for:DeviceRecord.self,SavedDrawing.self,ChatMessageRecord.self,DeviceFileRecord.self)
+  let c=try SharedStore.container()
   return try c.mainContext.fetch(FetchDescriptor<DeviceRecord>()).filter{!$0.deleted}.map{DeviceEntity(id:$0.id,name:$0.name,brand:$0.brand)}
  }
  func entities(for ids:[String]) async throws -> [DeviceEntity] { try await all().filter{ids.contains($0.id)} }
@@ -136,5 +136,15 @@ struct AddThisDevice:View {
   }
   device.notes="Added from this device, running \(UIDevice.current.systemName) \(UIDevice.current.systemVersion)."
   context.insert(device); try? context.save(); message="Added \(model)."
+ }
+}
+
+/// One database container reused by every Siri request.
+@MainActor enum SharedStore {
+ private static var cached:ModelContainer?
+ static func container() throws -> ModelContainer {
+  if let cached { return cached }
+  let c=try ModelContainer(for:DeviceRecord.self,SavedDrawing.self,ChatMessageRecord.self,DeviceFileRecord.self)
+  cached=c; return c
  }
 }
