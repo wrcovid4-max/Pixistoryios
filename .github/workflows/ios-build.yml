@@ -18,3 +18,7 @@ jobs:
           set -o pipefail
           echo "::notice::SDK $(xcrun --sdk iphonesimulator --show-sdk-version)"
           xcodebuild -project Pixistory.xcodeproj -scheme Pixistory -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log || { grep -E 'error:' build.log | sort -u | head -8 | sed 's/^/::error::/'; exit 1; }
+      - name: Build visionOS app
+        run: |
+          set -o pipefail
+          xcodebuild -project Pixistory.xcodeproj -scheme Pixistory -destination 'generic/platform=visionOS Simulator' CODE_SIGNING_ALLOWED=NO build 2>&1 | tee vision.log || { grep -E 'error:|error ' vision.log | sort -u | head -8 | sed 's/^/::error::/'; exit 1; }

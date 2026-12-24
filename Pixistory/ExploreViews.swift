@@ -71,7 +71,7 @@ struct ShelfView:View {
    }.foregroundStyle(foreground).frame(maxWidth:.infinity,maxHeight:.infinity)
   }
   .ignoresSafeArea()
-  .statusBarHidden(true)
+  .pixiStatusBar(hidden:true)
   .toolbar(.hidden,for:.navigationBar)
   .sheet(isPresented:$showingSettings){ShelfSettingsView(isMyShelf:false,devices:devices).presentationDetents([.large]).presentationDragIndicator(.visible)}
   .onAppear{audio.play(path:musicPath)}
@@ -350,7 +350,7 @@ private struct PixelDropDetailView:View {
 }
 struct CatalogView:View {
  var onAdd:(CatalogDevice)->Void;@State private var items:[CatalogDevice]=[];@State private var query=""
- var body:some View{List(items.filter{$0.name.localizedCaseInsensitiveContains(query)}){item in HStack{VStack(alignment:.leading){Text(item.name).font(.headline);Text("\(item.brand) · \(item.year.map(String.init) ?? "—")").font(.caption).foregroundStyle(.secondary)};Spacer();Button("Add"){onAdd(item)}.buttonStyle(.glass)}}.searchable(text:$query,prompt:"Find a device").navigationTitle("Discover").toolbar{AccountMenu()}.task{guard let u=Bundle.main.url(forResource:"catalog",withExtension:"json"),let d=try? Data(contentsOf:u),let list=try? JSONDecoder().decode([CatalogDevice].self,from:d)else{return};items=list}}
+ var body:some View{List(items.filter{$0.name.localizedCaseInsensitiveContains(query)}){item in HStack{VStack(alignment:.leading){Text(item.name).font(.headline);Text("\(item.brand) · \(item.year.map(String.init) ?? "—")").font(.caption).foregroundStyle(.secondary)};Spacer();Button("Add"){onAdd(item)}.pixiButton()}}.searchable(text:$query,prompt:"Find a device").navigationTitle("Discover").toolbar{AccountMenu()}.task{guard let u=Bundle.main.url(forResource:"catalog",withExtension:"json"),let d=try? Data(contentsOf:u),let list=try? JSONDecoder().decode([CatalogDevice].self,from:d)else{return};items=list}}
 }
 struct DrawingLibraryView:View {
  @Environment(\.modelContext) private var context;@Query(sort:\SavedDrawing.createdAt,order:.reverse) private var drawings:[SavedDrawing];@State private var showCanvas=false
@@ -634,11 +634,15 @@ struct DrawingLayout:View {
  @Environment(\.horizontalSizeClass) private var width
  @Environment(\.verticalSizeClass) private var height
  var body:some View {
+#if os(iOS)
   if #available(iOS 27.1,*), width == .regular, height == .regular {
    ArrangementView { pad } secondary: { VStack { controls; Spacer() } }.arrangementViewStyle(.split)
   } else {
    VStack { controls; pad }
   }
+#else
+  VStack { controls; pad }
+#endif
  }
  @ViewBuilder private var controls:some View {
   TextField("Drawing title",text:$title).textFieldStyle(.roundedBorder).padding(.horizontal)

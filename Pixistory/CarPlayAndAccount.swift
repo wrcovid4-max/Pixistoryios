@@ -1,5 +1,8 @@
 import SwiftUI
+#if os(iOS)
 import CarPlay
+#endif
+#if os(iOS)
 final class CarPlayDelegate:UIResponder,CPTemplateApplicationSceneDelegate {
  var controller:CPInterfaceController?
  func templateApplicationScene(_ scene:CPTemplateApplicationScene,didConnect controller:CPInterfaceController) {
@@ -19,6 +22,7 @@ final class CarPlayDelegate:UIResponder,CPTemplateApplicationSceneDelegate {
   controller.setRootTemplate(CPListTemplate(title:"Discover",sections:[CPListSection(items:rows)]),animated:false,completion:nil)
  }
 }
+#endif
 /// Placeholders: both need a paid Apple Developer capability.
 struct AccountMenu:View {
  var body:some View {

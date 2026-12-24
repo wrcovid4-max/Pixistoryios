@@ -68,7 +68,7 @@ struct AskPixiView:View {
    Text("AI experience by Pixistory, powered by Google Gemini").font(.caption2).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal).padding(.vertical,4)
    if messages.isEmpty {
     ContentUnavailableView("Ask Pixi",systemImage:"sparkles",description:Text("Your collection-aware assistant for devices and Android."))
-    ScrollView(.horizontal,showsIndicators:false){HStack{ForEach(suggestions,id:\.self){s in Button(s){draft=s}.buttonStyle(.glass).tint(.secondary)}}.padding(.horizontal)}
+    ScrollView(.horizontal,showsIndicators:false){HStack{ForEach(suggestions,id:\.self){s in Button(s){draft=s}.pixiButton().tint(.secondary)}}.padding(.horizontal)}
    } else {
     ScrollViewReader{proxy in ScrollView{LazyVStack(alignment:.leading,spacing:12){ForEach(messages){m in
      HStack(alignment:.top){

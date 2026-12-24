@@ -2,8 +2,12 @@ import SwiftUI
 import SwiftData
 import AppIntents
 import CoreSpotlight
+#if os(iOS)
 import Translation
+#endif
+#if os(iOS)
 import ActivityKit
+#endif
 import UserNotifications
 #if canImport(FoundationModels)
 import FoundationModels
@@ -47,9 +51,15 @@ struct DeviceExtras:ViewModifier {
    .userActivity("com.wrcovid.pixistory.viewDevice"){a in a.title=device.name; a.appEntityIdentifier=EntityIdentifier(for:DeviceEntity.self,identifier:device.id)}
    .toolbar{
     Menu("Smart tools",systemImage:"sparkles"){
+#if os(iOS)
      Button("Translate",systemImage:"translate"){translating=true}
+#endif
+#if os(iOS)
      Button("Pin to Dynamic Island",systemImage:"pin"){_ = try? Activity.request(attributes:DeviceActivity(name:device.name),content:.init(state:.init(detail:"\(device.brand) \(device.model)"),staleDate:nil))}
+#endif
+#if os(iOS)
      Button("Unpin",systemImage:"pin.slash"){Task{for a in Activity<DeviceActivity>.activities{await a.end(nil,dismissalPolicy:.immediate)}}}
+#endif
      Button("AI insight",systemImage:"brain"){Task{await summarise()}}
     }
    }
@@ -70,7 +80,11 @@ struct DeviceExtras:ViewModifier {
 private struct Translate:ViewModifier {
  @Binding var shown:Bool; let text:String
  func body(content:Content)->some View {
+#if os(iOS)
   if #available(iOS 17.4,*) { content.translationPresentation(isPresented:$shown,text:text) } else { content }
+#else
+  content
+#endif
  }
 }
 
@@ -195,13 +209,16 @@ struct DevicePhotoButtons:View {
  let onChange:(Data?)->Void
  @State private var camera=false
  var body:some View {
+#if os(iOS)
   if UIImagePickerController.isSourceTypeAvailable(.camera) {
    Button("Take photo",systemImage:"camera"){camera=true}
     .fullScreenCover(isPresented:$camera){CameraPicker(onImage:{onChange($0)}).ignoresSafeArea()}
   }
+#endif
   if hasPhoto { Button("Remove custom image",systemImage:"trash",role:.destructive){onChange(nil)} }
  }
 }
+#if os(iOS)
 struct CameraPicker:UIViewControllerRepresentable {
  let onImage:(Data)->Void
  @Environment(\.dismiss) private var dismiss
@@ -221,6 +238,7 @@ struct CameraPicker:UIViewControllerRepresentable {
  }
 }
 
+#endif
 /// Lets Siri pass a device to other apps as text.
 extension DeviceEntity:Transferable {
  static var transferRepresentation:some TransferRepresentation {
@@ -254,5 +272,30 @@ struct SiriSearch:ViewModifier {
  @Binding var section:AppSection?
  func body(content:Content)->some View {
   content.task(id:term){ guard !term.isEmpty else {return}; section = .devices; search=term; term="" }
+ }
+}
+
+/// Liquid Glass where the platform has it; standard styles on Vision Pro.
+extension View {
+ @ViewBuilder func pixiButton(prominent:Bool=false)->some View {
+#if os(visionOS)
+  if prominent { buttonStyle(.borderedProminent) } else { buttonStyle(.bordered) }
+#else
+  if prominent { buttonStyle(.glassProminent) } else { buttonStyle(.glass) }
+#endif
+ }
+ @ViewBuilder func pixiPanel(in shape:some Shape)->some View {
+#if os(visionOS)
+  background(.regularMaterial,in:shape)
+#else
+  glassEffect(.regular,in:shape)
+#endif
+ }
+ @ViewBuilder func pixiStatusBar(hidden:Bool)->some View {
+#if os(visionOS)
+  self
+#else
+  statusBarHidden(hidden)
+#endif
  }
 }
