@@ -38,6 +38,7 @@ struct ContentView:View {
   }
   .task{_ = await NewsAlerts.check();await PatchReminder.check(devices)}
   .modifier(SiriOpen(section:$section,selection:$selection))
+  .modifier(SiriSearch(search:$search,section:$section))
   .task(id:devices.map(\.updatedAt)){Spotlight.index(devices)}
   .onContinueUserActivity(CSSearchableItemActionType){if let id=$0.userInfo?[CSSearchableItemActivityIdentifier] as? String{section = .devices;selection=id}}
   .environment(\.locale,Locale(identifier:appLanguage == "ur" ? "ur" : "en"))
@@ -53,7 +54,7 @@ struct ContentView:View {
      Spacer()
      Menu("Sort: \(sortOrder)") {ForEach(["Name","Newest","Oldest","Recently added"],id:\.self){option in Button(option){sortOrder=option}}}
     }.font(.subheadline).padding(.horizontal,16).padding(.vertical,6)
-    List(selection:$selection){ForEach(filtered){d in NavigationLink(value:d.id){HStack(spacing:12){Image(systemName:d.deviceType == .phone ? "iphone":"shippingbox").font(.title2).frame(width:40,height:44).background(.quaternary,in:RoundedRectangle(cornerRadius:10));VStack(alignment:.leading){Text(d.name.isEmpty ? "Unnamed device":d.name).font(.headline);Text([d.brand,d.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.secondary)};Spacer();if d.favorite{Image(systemName:"star.fill").foregroundStyle(.yellow)}}.padding(.vertical,3)}.tag(d.id)}}
+    List(selection:$selection){ForEach(filtered){d in NavigationLink(value:d.id){HStack(spacing:12){Image(systemName:d.deviceType == .phone ? "iphone":"shippingbox").font(.title2).frame(width:40,height:44).background(.quaternary,in:RoundedRectangle(cornerRadius:10));VStack(alignment:.leading){Text(d.name.isEmpty ? "Unnamed device":d.name).font(.headline);Text([d.brand,d.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.subheadline).foregroundStyle(.secondary)};Spacer();if d.favorite{Image(systemName:"star.fill").foregroundStyle(.yellow)}}.padding(.vertical,3)}.modifier(DeviceRowExtras(device:d)).tag(d.id)}}
     .searchable(text:$search,prompt:"Search your devices")
    }
    .navigationTitle("Devices").toolbar{ToolbarItem(placement:.primaryAction){Button(action:{showNew=true}){Label("Add device",systemImage:"plus")}.keyboardShortcut("n")

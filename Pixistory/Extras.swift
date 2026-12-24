@@ -33,6 +33,7 @@ struct PixistoryShortcuts:AppShortcutsProvider {
  static var appShortcuts:[AppShortcut] {
   AppShortcut(intent:CollectionSummaryIntent(),phrases:["Summarise my devices in \(.applicationName)"],shortTitle:"My devices",systemImageName:"iphone")
   AppShortcut(intent:OpenDeviceIntent(),phrases:["Open \(\.$target) in \(.applicationName)"],shortTitle:"Open device",systemImageName:"iphone.gen3")
+  AppShortcut(intent:SearchDevicesIntent(),phrases:["Search \(.applicationName)"],shortTitle:"Search devices",systemImageName:"magnifyingglass")
  }
 }
 
@@ -224,5 +225,34 @@ struct CameraPicker:UIViewControllerRepresentable {
 extension DeviceEntity:Transferable {
  static var transferRepresentation:some TransferRepresentation {
   ProxyRepresentation(exporting:{ "\($0.brand) \($0.name)" })
+ }
+}
+
+/// iPad: drag a device into another app, pointer highlight and a context menu.
+struct DeviceRowExtras:ViewModifier {
+ let device:DeviceRecord
+ func body(content:Content)->some View {
+  let summary="\(device.brand) \(device.name) \(device.model)"
+  content
+   .draggable(summary)
+   .hoverEffect()
+   .contextMenu {
+    Button("Copy details",systemImage:"doc.on.doc"){UIPasteboard.general.string=summary}
+    ShareLink(item:summary)
+   }
+ }
+}
+struct SearchDevicesIntent:ShowInAppSearchResultsIntent {
+ static var title:LocalizedStringResource="Search devices"
+ static var searchScopes:[StringSearchScope]=[.general]
+ @Parameter(title:"Search") var criteria:StringSearchCriteria
+ func perform() async throws -> some IntentResult { UserDefaults.standard.set(criteria.term,forKey:"siriSearch"); return .result() }
+}
+struct SiriSearch:ViewModifier {
+ @AppStorage("siriSearch") private var term=""
+ @Binding var search:String
+ @Binding var section:AppSection?
+ func body(content:Content)->some View {
+  content.task(id:term){ guard !term.isEmpty else {return}; section = .devices; search=term; term="" }
  }
 }
