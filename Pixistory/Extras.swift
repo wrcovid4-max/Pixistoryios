@@ -15,6 +15,7 @@ enum Spotlight {
   Task{
    try? await CSSearchableIndex.default().deleteAppEntities(ofType:DeviceEntity.self)
    try? await CSSearchableIndex.default().indexAppEntities(items)
+   PixistoryShortcuts.updateAppShortcutParameters()
   }
  }
 }
@@ -31,6 +32,7 @@ struct CollectionSummaryIntent:AppIntent {
 struct PixistoryShortcuts:AppShortcutsProvider {
  static var appShortcuts:[AppShortcut] {
   AppShortcut(intent:CollectionSummaryIntent(),phrases:["Summarise my devices in \(.applicationName)"],shortTitle:"My devices",systemImageName:"iphone")
+  AppShortcut(intent:OpenDeviceIntent(),phrases:["Open \(\.$target) in \(.applicationName)"],shortTitle:"Open device",systemImageName:"iphone.gen3")
  }
 }
 
