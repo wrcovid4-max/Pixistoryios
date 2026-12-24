@@ -43,6 +43,7 @@ struct DeviceExtras:ViewModifier {
  private var text:String{"\(device.name), \(device.brand) \(device.model). \(device.notes)"}
  func body(content:Content)->some View {
   content
+   .userActivity("com.wrcovid.pixistory.viewDevice"){a in a.title=device.name; a.appEntityIdentifier=EntityIdentifier(for:DeviceEntity.self,identifier:device.id)}
    .toolbar{
     Menu("Smart tools",systemImage:"sparkles"){
      Button("Translate",systemImage:"translate"){translating=true}
@@ -113,6 +114,11 @@ struct SiriOpen:ViewModifier {
  @Binding var selection:String?
  func body(content:Content)->some View {
   content.task(id:requested){ guard !requested.isEmpty else {return}; section = .devices; selection=requested; requested="" }
+   .background {
+    ForEach(Array(AppSection.allCases.prefix(9).enumerated()),id:\.offset){ index,item in
+     Button(item.rawValue){section=item}.keyboardShortcut(KeyEquivalent(Character("\(index+1)")),modifiers:.command)
+    }.opacity(0).accessibilityHidden(true)
+   }
  }
 }
 
@@ -179,5 +185,44 @@ struct LaunchSplash:ViewModifier {
     try? await Task.sleep(for:.seconds(2))
     visible=false
    }
+ }
+}
+
+/// Android parity: take a photo of a device, or remove its custom image.
+struct DevicePhotoButtons:View {
+ let hasPhoto:Bool
+ let onChange:(Data?)->Void
+ @State private var camera=false
+ var body:some View {
+  if UIImagePickerController.isSourceTypeAvailable(.camera) {
+   Button("Take photo",systemImage:"camera"){camera=true}
+    .fullScreenCover(isPresented:$camera){CameraPicker(onImage:{onChange($0)}).ignoresSafeArea()}
+  }
+  if hasPhoto { Button("Remove custom image",systemImage:"trash",role:.destructive){onChange(nil)} }
+ }
+}
+struct CameraPicker:UIViewControllerRepresentable {
+ let onImage:(Data)->Void
+ @Environment(\.dismiss) private var dismiss
+ func makeCoordinator()->Coordinator { Coordinator(self) }
+ func makeUIViewController(context:Context)->UIImagePickerController {
+  let picker=UIImagePickerController(); picker.sourceType = .camera; picker.delegate=context.coordinator; return picker
+ }
+ func updateUIViewController(_ controller:UIImagePickerController,context:Context) {}
+ final class Coordinator:NSObject,UIImagePickerControllerDelegate,UINavigationControllerDelegate {
+  let parent:CameraPicker
+  init(_ parent:CameraPicker){self.parent=parent}
+  func imagePickerController(_ picker:UIImagePickerController,didFinishPickingMediaWithInfo info:[UIImagePickerController.InfoKey:Any]) {
+   if let data=(info[.originalImage] as? UIImage)?.jpegData(compressionQuality:0.8) { parent.onImage(data) }
+   parent.dismiss()
+  }
+  func imagePickerControllerDidCancel(_ picker:UIImagePickerController) { parent.dismiss() }
+ }
+}
+
+/// Lets Siri pass a device to other apps as text.
+extension DeviceEntity:Transferable {
+ static var transferRepresentation:some TransferRepresentation {
+  ProxyRepresentation(exporting:{ "\($0.brand) \($0.name)" })
  }
 }
