@@ -150,3 +150,34 @@ struct AddThisDevice:View {
   cached=c; return c
  }
 }
+
+/// Android parity: a two-second splash, once per launch, skipped with a tap.
+struct LaunchSplash:ViewModifier {
+ @MainActor private static var shown=false
+ @State private var visible=true
+ func body(content:Content)->some View {
+  content
+   .overlay {
+    if visible {
+     VStack(spacing:16) {
+      Image(systemName:"iphone.gen3").font(.system(size:96))
+      Text("Pixistory").font(.largeTitle.bold())
+      Text("© WR COVID").font(.footnote)
+     }
+     .foregroundStyle(.white)
+     .frame(maxWidth:.infinity,maxHeight:.infinity)
+     .background(Color(red:23/255,green:42/255,blue:67/255))
+     .ignoresSafeArea()
+     .onTapGesture { visible=false }
+     .transition(.opacity)
+    }
+   }
+   .animation(.easeOut(duration:0.4),value:visible)
+   .task {
+    guard !Self.shown else { visible=false; return }
+    Self.shown=true
+    try? await Task.sleep(for:.seconds(2))
+    visible=false
+   }
+ }
+}

@@ -29,5 +29,5 @@ private final class PixistoryAppDelegate:NSObject,UIApplicationDelegate {
 @main struct PixistoryApp:App {
  @UIApplicationDelegateAdaptor(PixistoryAppDelegate.self) private var appDelegate
  @AppStorage("appTheme") private var appTheme="system"
- var body:some Scene {WindowGroup{ContentView().preferredColorScheme(appTheme == "light" ? .light : appTheme == "dark" ? .dark : nil)}.modelContainer(for:[DeviceRecord.self,SavedDrawing.self,ChatMessageRecord.self,DeviceFileRecord.self])}
+ var body:some Scene {WindowGroup{ContentView().modifier(LaunchSplash()).preferredColorScheme(appTheme == "light" ? .light : appTheme == "dark" ? .dark : nil)}.modelContainer(for:[DeviceRecord.self,SavedDrawing.self,ChatMessageRecord.self,DeviceFileRecord.self])}
 }
