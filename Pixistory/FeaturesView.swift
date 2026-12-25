@@ -74,9 +74,9 @@ struct FeaturesView:View {
    if let data {
     if let intro=data.intro{Section{Text(intro).font(.subheadline).foregroundStyle(.secondary)}}
     Section(title) {
-     ForEach(data.apps.filter{matches($0.name+" "+($0.category ?? "")+" "+($0.note ?? ""))}) { app in
+     ForEach(data.apps.filter{matches($0.name+" "+($0.category ?? "")+" "+($0.note ?? ""))}.sorted{!$0.steerAway && $1.steerAway}) { app in
       VStack(alignment:.leading,spacing:5) {
-       HStack{Text(app.name).font(.headline);Spacer();if let tag=app.tag{Text(tag).font(.caption2.weight(.semibold)).padding(5).background(.quaternary,in:Capsule())}else if let category=app.category{Text(category).font(.caption).foregroundStyle(.secondary)}}
+       HStack{Text(app.name).font(.headline);Spacer();if let tag=app.label{Text(tag).foregroundStyle(app.steerAway ? Color.orange : Color.primary).font(.caption2.weight(.semibold)).padding(5).background(.quaternary,in:Capsule())}else if let category=app.category{Text(category).font(.caption).foregroundStyle(.secondary)}}
        if let note=app.note{Text(note).font(.subheadline).foregroundStyle(.secondary)}
        Text([app.publisher,app.source].compactMap{$0}.joined(separator:" · ")).font(.caption).foregroundStyle(.tertiary)
        if let s=app.url,let u=URL(string:s){Link("Open listing",destination:u).font(.caption)}
@@ -119,5 +119,20 @@ private struct FeatureDetail:View {
    if let note=feature.note,!note.isEmpty{Section("Note"){Text(note)}}
    if let source,let u=URL(string:source){Section{Link("Availability data source",destination:u)}}
   }.navigationTitle(feature.name)
+ }
+}
+
+/// Android parity: readable desktop-compatibility tags, with warnings listed last.
+private extension DirectoryApp {
+ var steerAway:Bool { tag=="BETTER_WEB" || tag=="MOBILE" }
+ var label:String? {
+  switch tag {
+  case "MADE": "Made for desktop"
+  case "OPTIMIZED": "Optimized for desktop"
+  case "COMPATIBLE": "Compatible with desktop"
+  case "BETTER_WEB": "Better on the website"
+  case "MOBILE": "Built for mobile"
+  default: tag
+  }
  }
 }

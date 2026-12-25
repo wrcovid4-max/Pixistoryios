@@ -299,3 +299,40 @@ extension View {
 #endif
  }
 }
+
+/// Android parity: a shareable collection card.
+struct CollectionCard:View {
+ let lines:[String]
+ var body:some View {
+  VStack(alignment:.leading,spacing:12) {
+   Text("My Pixistory Collection").font(.largeTitle.bold())
+   ForEach(Array(lines.prefix(12).enumerated()),id:\.offset){ _,line in Text(line) }
+   Text("Made with Pixistory").font(.footnote).opacity(0.7)
+  }
+  .padding(40).frame(width:600,alignment:.leading)
+  .background(Color(red:23/255,green:42/255,blue:67/255))
+  .foregroundStyle(.white)
+ }
+}
+struct CollectionImage:Transferable {
+ let lines:[String]
+ static var transferRepresentation:some TransferRepresentation {
+  DataRepresentation(exportedContentType:.png){ file in await file.render() }
+ }
+ @MainActor func render()->Data {
+  let renderer=ImageRenderer(content:CollectionCard(lines:lines)); renderer.scale=2
+  return renderer.uiImage?.pngData() ?? Data()
+ }
+}
+struct CollectionShare:View {
+ let devices:[DeviceRecord]
+ private var lines:[String] {
+  let live=devices.filter{!$0.deleted}
+  let owned=live.filter{$0.deviceStatus == .owned}.count
+  let rows:[String]=live.map{"\($0.brand) \($0.name)"}
+  return ["\(owned) owned, \(live.count) in total"]+rows
+ }
+ var body:some View {
+  ShareLink(item:CollectionImage(lines:lines),preview:SharePreview("Collection card")){Label("Share collection card",systemImage:"photo")}
+ }
+}
