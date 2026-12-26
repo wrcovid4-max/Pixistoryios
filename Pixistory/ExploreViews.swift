@@ -43,7 +43,7 @@ struct ShelfView:View {
      VStack(spacing:geometry.size.width > 700 ? 28 : 18) {
       HStack(spacing:16) {
        Button(action:onExit){Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 25 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
-       VStack(alignment:.leading,spacing:3){Text("Animated Shelf").font(.system(size:geometry.size.width > 700 ? 30 : 21,weight:.semibold,design:design));Text("Your owned devices").font(.system(size:geometry.size.width > 700 ? 16 : 12)).foregroundStyle(foreground.opacity(0.7))}
+       VStack(alignment:.leading,spacing:3){Text("Animated Shelf").font(shelfFont(fontName,size:geometry.size.width > 700 ? 30 : 21,weight:.semibold,design:design));Text("Your owned devices").font(.system(size:geometry.size.width > 700 ? 16 : 12)).foregroundStyle(foreground.opacity(0.7))}
        Spacer()
        Button(action: { showingMyShelf = true }) { Label("My Shelf",systemImage:"square.grid.2x2").font(.system(size:geometry.size.width > 700 ? 18 : 14,weight:.medium)).padding(.horizontal,14).padding(.vertical,12).background(.white.opacity(0.12),in:Capsule())}
        Button(action: { showingSettings = true }) { Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
@@ -52,7 +52,7 @@ struct ShelfView:View {
        ContentUnavailableView("Your shelf is empty",systemImage:"square.grid.2x2",description:Text("Add owned devices or change the device visibility in Shelf Settings.")).foregroundStyle(foreground)
       } else {
        TimelineView(.periodic(from:.now,by:1)){context in
-        VStack(spacing:4){Text(context.date.formatted(date:.omitted,time:.shortened)).font(.system(size:geometry.size.width > 700 ? 72 : 48,weight:.light,design:design)).monospacedDigit();Text(context.date.formatted(date:.complete,time:.omitted)).font(.system(size:geometry.size.width > 700 ? 19 : 13)).foregroundStyle(foreground.opacity(0.72))}
+        VStack(spacing:4){Text(context.date.formatted(date:.omitted,time:.shortened)).font(shelfFont(fontName,size:geometry.size.width > 700 ? 72 : 48,weight:.light,design:design)).monospacedDigit();Text(context.date.formatted(date:.complete,time:.omitted)).font(.system(size:geometry.size.width > 700 ? 19 : 13)).foregroundStyle(foreground.opacity(0.72))}
        }.foregroundStyle(foreground)
        TabView(selection:$currentIndex) {
         ForEach(Array(visible.enumerated()),id:\.element.id){index,device in
@@ -126,9 +126,9 @@ private struct MyShelfView:View {
     VStack(spacing:geometry.size.width > 700 ? 24 : 14) {
      HStack {
       Button(action:onBack){Image(systemName:"chevron.left").font(.system(size:geometry.size.width > 700 ? 25 : 18,weight:.semibold)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
-      Text("My Shelf").font(.system(size:fontSize * (geometry.size.width > 700 ? 1.2 : 0.85),weight:.semibold,design:design))
+      Text("My Shelf").font(shelfFont(fontName,size:fontSize * (geometry.size.width > 700 ? 1.2 : 0.85),weight:.semibold,design:design))
       Spacer()
-      Text("#\(owned.count)").font(.system(size:geometry.size.width > 700 ? 22 : 16,weight:.bold,design:design))
+      Text("#\(owned.count)").font(shelfFont(fontName,size:geometry.size.width > 700 ? 22 : 16,weight:.bold,design:design))
       Button(action: { showingSettings = true }) { Image(systemName:"gearshape").font(.system(size:geometry.size.width > 700 ? 25 : 19)).frame(width:geometry.size.width > 700 ? 58 : 42,height:geometry.size.width > 700 ? 58 : 42).background(.white.opacity(0.12),in:Circle())}
      }.foregroundStyle(foreground).padding(.horizontal,geometry.size.width > 700 ? 42 : 18).padding(.top,geometry.safeAreaInsets.top + 10)
      if visible.isEmpty {ContentUnavailableView("Your collection is empty",systemImage:"square.grid.2x2",description:Text("Add owned devices or change My Shelf Settings." )).foregroundStyle(foreground).frame(maxHeight:.infinity)}
@@ -140,11 +140,11 @@ private struct MyShelfView:View {
          VStack(spacing:geometry.size.width > 700 ? 14 : 8) {
           if displayMode == "photo",let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:geometry.size.width > 700 ? 190 : 120,maxHeight:geometry.size.width > 700 ? 190 : 120)}
           else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:geometry.size.width > 700 ? 72 : 44,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:geometry.size.width > 700 ? 190 : 120)}
-          Text(device.name.isEmpty ? device.model : device.name).font(.system(size:fontSize * (geometry.size.width > 700 ? 0.78 : 0.56),weight:.semibold,design:design)).multilineTextAlignment(.center).lineLimit(2)
-          if shownSpecs.contains("model") && !device.model.isEmpty {Text(device.model).font(.system(size:fontSize * 0.43,design:design)).lineLimit(1)}
-          if shownSpecs.contains("storage"),let value=device.storageGb{Text("\(value) GB storage").font(.system(size:fontSize * 0.43,design:design))}
-          if shownSpecs.contains("ram"),let value=device.ramGb{Text("\(value) GB RAM").font(.system(size:fontSize * 0.43,design:design))}
-          if shownSpecs.contains("year"){Text("Added \(Calendar.current.component(.year,from:device.purchaseDate ?? device.createdAt))").font(.system(size:fontSize * 0.43,design:design))}
+          Text(device.name.isEmpty ? device.model : device.name).font(shelfFont(fontName,size:fontSize * (geometry.size.width > 700 ? 0.78 : 0.56),weight:.semibold,design:design)).multilineTextAlignment(.center).lineLimit(2)
+          if shownSpecs.contains("model") && !device.model.isEmpty {Text(device.model).font(shelfFont(fontName,size:fontSize * 0.43,design:design)).lineLimit(1)}
+          if shownSpecs.contains("storage"),let value=device.storageGb{Text("\(value) GB storage").font(shelfFont(fontName,size:fontSize * 0.43,design:design))}
+          if shownSpecs.contains("ram"),let value=device.ramGb{Text("\(value) GB RAM").font(shelfFont(fontName,size:fontSize * 0.43,design:design))}
+          if shownSpecs.contains("year"){Text("Added \(Calendar.current.component(.year,from:device.purchaseDate ?? device.createdAt))").font(shelfFont(fontName,size:fontSize * 0.43,design:design))}
          }.foregroundStyle(foreground).frame(maxWidth:.infinity,minHeight:geometry.size.width > 700 ? 300 : 210).padding(geometry.size.width > 700 ? 20 : 12).background(matchColor && !device.colorHex.isEmpty ? Color(hex:device.colorHex).opacity(0.25) : Color.white.opacity(0.09),in:RoundedRectangle(cornerRadius:geometry.size.width > 700 ? 26 : 18)).overlay(RoundedRectangle(cornerRadius:geometry.size.width > 700 ? 26 : 18).stroke(.white.opacity(0.12),lineWidth:1))
          }.buttonStyle(.plain)
         }
@@ -177,7 +177,7 @@ private struct ShelfDeviceCard:View {
    if let data=device.photoData,let image=UIImage(data:data){Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:isPad ? 560 : 360,maxHeight:isPad ? 470 : 300).clipShape(RoundedRectangle(cornerRadius:isPad ? 34 : 24))}
    else {Image(systemName:device.deviceType == .phone ? "iphone.gen3":"shippingbox").font(.system(size:isPad ? 190 : 110,weight:.ultraLight)).frame(maxWidth:.infinity).frame(height:isPad ? 430 : 270)}
    VStack(spacing:8) {
-    Text(device.name.isEmpty ? device.model : device.name).font(.system(size:fontSize,weight:.semibold,design:design)).multilineTextAlignment(.center)
+    Text(device.name.isEmpty ? device.model : device.name).font(shelfFont(fontName,size:fontSize,weight:.semibold,design:design)).multilineTextAlignment(.center)
     Text([device.brand,device.model].filter{!$0.isEmpty}.joined(separator:" · ")).font(.system(size:fontSize * 0.5)).foregroundStyle(fontColor.opacity(0.7))
     HStack(spacing:8){Text(device.deviceType.label);if !device.androidVersion.isEmpty{Text("·");Text("Android \(device.androidVersion)")};if let year=device.releaseYear{Text("·");Text(String(year))}}.font(.system(size:fontSize * 0.42)).foregroundStyle(fontColor.opacity(0.68))
    }.foregroundStyle(fontColor)
@@ -248,7 +248,7 @@ private struct ShelfSettingsView:View {
     Section("Customization"){Toggle("Sync Customization",isOn:$syncCustomization).onChange(of:syncCustomization){_,enabled in if enabled{syncFromCurrent()}};Text("When enabled, appearance, music, typography and device visibility changes are shared by both shelves.").font(.footnote).foregroundStyle(.secondary)}
     Section("Appearance"){Toggle("Tint cards using device colour",isOn:match);Picker("Background",selection:background){Text("Midnight").tag("midnight");Text("Ocean").tag("ocean");Text("Forest").tag("forest");Text("Sunset").tag("sunset");Text("Plain").tag("plain")};Button(backgroundPath.wrappedValue.isEmpty ? "Choose background image":"Change background image"){importingImage=true};if !backgroundPath.wrappedValue.isEmpty{Button("Remove custom background",role:.destructive){backgroundPath.wrappedValue=""}}}
     Section("Music"){Button(musicPath.wrappedValue.isEmpty ? "Choose MP3":"Change MP3"){importingMusic=true};if !musicPath.wrappedValue.isEmpty{Button("Remove music",role:.destructive){musicPath.wrappedValue=""}};Text("Selected audio loops while this shelf is open.").font(.footnote).foregroundStyle(.secondary)}
-    Section("Typography"){Picker("Font",selection:font){Text("System").tag("system");Text("Rounded").tag("rounded");Text("Serif").tag("serif");Text("Monospaced").tag("monospaced")};Slider(value:fontSize,in:16...48,step:1){Text("Font size: \(Int(fontSize.wrappedValue)) pt")};Picker("Font colour",selection:fontColor){Text("White").tag("#FFFFFF");Text("Gold").tag("#FFD166");Text("Ice blue").tag("#B8D8FF");Text("Mint").tag("#B7F7C1");Text("Coral").tag("#FFB4A2")}}
+    Section("Typography"){Picker("Font",selection:font){Text("System").tag("system");Text("Rounded").tag("rounded");Text("Serif").tag("serif");Text("Monospaced").tag("monospaced");Text("Cursive").tag("cursive")};Slider(value:fontSize,in:16...48,step:1){Text("Font size: \(Int(fontSize.wrappedValue)) pt")};Picker("Font colour",selection:fontColor){Text("White").tag("#FFFFFF");Text("Gold").tag("#FFD166");Text("Ice blue").tag("#B8D8FF");Text("Mint").tag("#B7F7C1");Text("Coral").tag("#FFB4A2")}}
     Section("Visible devices"){ForEach(devices.filter{$0.deviceStatus == .owned}){device in Toggle(device.name.isEmpty ? device.model:device.name,isOn:visibleBinding(device.id))}}
     if isMyShelf {
      Section("Collection layout"){Stepper("Devices per row: \(mColumns)",value:$mColumns,in:1...6);Picker("Organize collection",selection:$mSort){Text("By year").tag("year");Text("By category").tag("category");Text("Active / archived").tag("status")};Picker("Device image",selection:$mDisplay){Text("Device photo").tag("photo");Text("Emoji / icon").tag("emoji")};ForEach(["model","storage","ram","year"],id:\.self){key in Toggle(key == "year" ? "Acquisition year":key.uppercased(),isOn:Binding(get:{mSpecs.split(separator:",").contains(Substring(key))},set:{enabled in var set=Set(mSpecs.split(separator:",").map(String.init));if enabled{set.insert(key)}else{set.remove(key)};mSpecs=set.sorted().joined(separator:",")}))}}

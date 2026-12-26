@@ -336,3 +336,8 @@ struct CollectionShare:View {
   ShareLink(item:CollectionImage(lines:lines),preview:SharePreview("Collection card")){Label("Share collection card",systemImage:"photo")}
  }
 }
+
+/// Android parity: the shelf's cursive font.
+func shelfFont(_ name:String,size:CGFloat,weight:Font.Weight = .regular,design:Font.Design)->Font {
+ name=="cursive" ? .custom("SnellRoundhand",size:size).weight(weight) : .system(size:size,weight:weight,design:design)
+}
